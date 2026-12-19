@@ -9,6 +9,9 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="하이셀렉트 HIGHSELECT — 서울 하이엔드 분양 비교">
 <meta property="og:description" content="서울 핵심 입지 하이엔드 분양 현장의 규모·규제·입지·취득 체크포인트를 한곳에서 비교합니다.">
+<link rel="canonical" href="https://manwoo0731-dot.github.io/highselect/">
+<meta name="robots" content="index, follow">
+<meta property="og:url" content="https://manwoo0731-dot.github.io/highselect/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23144D38'/%3E%3Cpath d='M19 14v36M45 14v36M19 32h26' stroke='%23ffffff' stroke-width='5' fill='none'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -345,6 +348,7 @@ img,svg{display:block;max-width:100%}
 .form .btn--full{margin-top:20px}
 .form__demo{margin-top:14px;padding:10px 12px;border-radius:6px;background:var(--gray-50);font-size:12px;line-height:1.55;color:var(--muted)}
 .form__demo b{margin-right:4px;font-weight:800;letter-spacing:.04em;color:var(--green)}
+.form__error{margin-top:12px;font-size:13px;line-height:1.55;color:var(--error)}
 
 .form-success{padding:16px 0 8px;text-align:center}
 .success__icon{display:grid;place-items:center;width:56px;height:56px;margin:0 auto;border-radius:50%;background:var(--green);color:#fff}
@@ -1034,8 +1038,9 @@ body.modal-open{overflow:hidden}
             </details>
           </div>
 
-          <button class="btn btn--green btn--lg btn--full" type="submit">VIP 자료 · 상담 신청하기 <span class="btn__arrow" aria-hidden="true">→</span></button>
-          <p class="form__demo"><b>PREVIEW</b> 프로토타입 화면으로, 현재 실제 신청은 전송되지 않습니다. 서버 연동 후 활성화됩니다.</p>
+          <button class="btn btn--green btn--lg btn--full" type="submit" id="submitBtn">VIP 자료 · 상담 신청하기 <span class="btn__arrow" aria-hidden="true">→</span></button>
+          <p class="form__error" id="formSubmitError" role="alert" hidden></p>
+          <p class="form__demo"><b>안내</b> 접수하신 정보는 관심 현장 자료 발송과 상담 연락 목적으로만 사용됩니다.</p>
         </form>
 
         <div class="form-success" id="formSuccess" hidden aria-live="polite">
@@ -1045,7 +1050,7 @@ body.modal-open{overflow:hidden}
           <h3 class="success__title" id="successTitle" tabindex="-1">VIP 자료 신청이 접수되었습니다.</h3>
           <p class="success__desc">담당자가 확인 후 관심 현장별 자료와 상담 일정을 안내드립니다.</p>
           <dl class="success__summary" id="successSummary"></dl>
-          <p class="success__demo">PREVIEW — 프로토타입 시연 화면으로, 실제 서버 전송은 이루어지지 않았습니다.</p>
+          <p class="success__demo">접수하신 정보는 관심 현장 자료 발송과 상담 연락 목적으로만 사용됩니다.</p>
           <button class="btn btn--outline" type="button" id="resetForm">다시 작성하기</button>
         </div>
       </div>
@@ -1484,8 +1489,9 @@ body.modal-open{overflow:hidden}
   });
 
   /* -------------------------------------------------------------------
-     VIP form validation (prototype — no network submission)
+     VIP form validation + submission (Google Apps Script web app)
      ------------------------------------------------------------------- */
+  var WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxz66nhB7bXyhV_4J3E3S5lq7d9_G3YzNK3FBLw3vJXoIL2eAbvCOCIMfvaPZwHy2s/exec';
   var form = $('#vipForm');
   var successEl = $('#formSuccess');
   var nameInput = $('#fName');
@@ -1494,6 +1500,10 @@ body.modal-open{overflow:hidden}
   var fieldName = $('#fieldName');
   var fieldPhone = $('#fieldPhone');
   var consentArea = $('#consentArea');
+  var submitBtn = $('#submitBtn');
+  var submitError = $('#formSubmitError');
+  var submitLabel = submitBtn ? submitBtn.innerHTML : '';
+  var submitting = false;
 
   var PROJECT_NAMES = {
     parkside: '더 파크사이드 스위트',
@@ -1535,6 +1545,21 @@ body.modal-open{overflow:hidden}
   consentInput.addEventListener('change', function () {
     if (consentInput.checked) consentArea.classList.remove('has-error');
   });
+
+  function getLeadSource() {
+    try {
+      var q = new URLSearchParams(window.location.search);
+      var parts = [q.get('utm_source'), q.get('utm_medium'), q.get('utm_campaign')].filter(Boolean);
+      if (parts.length) return parts.join(' / ');
+    } catch (err) {}
+    if (document.referrer) {
+      try {
+        var host = new URL(document.referrer).hostname;
+        if (host && host !== window.location.hostname) return host;
+      } catch (err2) {}
+    }
+    return '직접 방문';
+  }
 
   function renderSuccess(payload) {
     var summary = $('#successSummary');
@@ -1603,11 +1628,41 @@ body.modal-open{overflow:hidden}
     });
     if (!selected.length) selected = ['추천 희망'];
 
-    renderSuccess({
+    if (submitting) return;
+
+    var payload = {
       name: name,
       phone: formatPhone(phoneDigits),
-      projects: selected
-    });
+      projects: selected,
+      source: getLeadSource()
+    };
+
+    submitError.hidden = true;
+    submitError.textContent = '';
+    submitting = true;
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '접수 중…';
+
+    var fd = new FormData();
+    fd.append('name', payload.name);
+    fd.append('phone', payload.phone);
+    fd.append('projects', payload.projects.join(', '));
+    fd.append('source', payload.source);
+
+    fetch(WEB_APP_URL, { method: 'POST', mode: 'no-cors', body: fd })
+      .then(function () {
+        submitting = false;
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = submitLabel;
+        renderSuccess(payload);
+      })
+      .catch(function () {
+        submitting = false;
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = submitLabel;
+        submitError.textContent = '접수 중 문제가 발생했습니다. 잠시 후 다시 시도하시거나 대표번호 1800-1887로 연락 주세요.';
+        submitError.hidden = false;
+      });
   });
 
   $('#resetForm').addEventListener('click', function () {
@@ -1616,6 +1671,8 @@ body.modal-open{overflow:hidden}
       syncPick(input.getAttribute('data-id'), false);
     });
     resetFieldErrors();
+    submitError.hidden = true;
+    submitError.textContent = '';
     successEl.hidden = true;
     form.hidden = false;
     nameInput.focus({ preventScroll: true });
