@@ -736,7 +736,7 @@ body.modal-open{overflow:hidden}
           <div class="card__foot">
             <div class="card__foot-left">
               <span class="card__more" aria-hidden="true">상세 보기 <i>→</i></span>
-              <a class="card__site" href="./clav60/" target="_blank" rel="noopener">전용 홈페이지 보기 <span aria-hidden="true">→</span></a>
+              <a class="card__site" href="./clav60/" target="_blank" rel="noopener">공식 홈페이지 <span aria-hidden="true">↗</span></a>
             </div>
             <label class="pick">
               <input class="pick__input" type="checkbox" data-id="clav60" id="pick-clav60" aria-label="더클라브60 워크앤 스테이 여의도 관심 현장 담기">
@@ -782,7 +782,7 @@ body.modal-open{overflow:hidden}
           <div class="card__foot">
             <div class="card__foot-left">
               <span class="card__more" aria-hidden="true">상세 보기 <i>→</i></span>
-              <a class="card__site" href="./banpo124/" target="_blank" rel="noopener">전용 홈페이지 보기 <span aria-hidden="true">→</span></a>
+              <a class="card__site" href="./banpo124/" target="_blank" rel="noopener">공식 홈페이지 <span aria-hidden="true">↗</span></a>
             </div>
             <label class="pick">
               <input class="pick__input" type="checkbox" data-id="banpo124" id="pick-banpo124" aria-label="디에이치 반포124 관심 현장 담기">
@@ -828,7 +828,7 @@ body.modal-open{overflow:hidden}
           <div class="card__foot">
             <div class="card__foot-left">
               <span class="card__more" aria-hidden="true">상세 보기 <i>→</i></span>
-              <a class="card__site" href="./cordia/" target="_blank" rel="noopener">전용 홈페이지 보기 <span aria-hidden="true">→</span></a>
+              <a class="card__site" href="./cordia/" target="_blank" rel="noopener">공식 홈페이지 <span aria-hidden="true">↗</span></a>
             </div>
             <label class="pick">
               <input class="pick__input" type="checkbox" data-id="cordia" id="pick-cordia" aria-label="코르디아 용산 관심 현장 담기">
@@ -1403,15 +1403,10 @@ body.modal-open{overflow:hidden}
 
     var site = $('#modalSite');
     if (p.site) {
-      var isExternal = /^https?:\/\//i.test(p.site);
       site.href = p.site;
       site.setAttribute('target', '_blank');
       site.setAttribute('rel', 'noopener');
-      if (isExternal) {
-        site.innerHTML = '공식 홈페이지 <span aria-hidden="true">↗</span>';
-      } else {
-        site.innerHTML = '전용 홈페이지 보기 <span aria-hidden="true">→</span>';
-      }
+      site.innerHTML = '공식 홈페이지 <span aria-hidden="true">↗</span>';
       site.hidden = false;
     } else {
       site.hidden = true;
