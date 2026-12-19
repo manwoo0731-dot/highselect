@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CORDIA 코르디아 — 서울드래곤시티가 직접 운영하는 프리미엄 호텔 하우스</title>
+<meta name="description" content="코르디아(CORDIA) 공식 홈페이지. 서울 용산구 한강로3가 2-8, 지하 8층~지상 27층 오피스텔 88세대. 전용 66.89~273.66㎡, 서부 T&amp;D 시행·서울드래곤시티 직영 운영. 관심고객 등록 및 상담 1800-1887.">
+<meta name="theme-color" content="#231f20">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://manwoo0731-dot.github.io/highselect/cordia/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CORDIA 코르디아">
+<meta property="og:title" content="CORDIA — The Only HOTEL HOUSE">
+<meta property="og:description" content="서울드래곤시티가 용산에서 선보이는 국내 최초의 프리미엄 호텔 하우스, 코르디아.">
+<meta property="og:url" content="https://manwoo0731-dot.github.io/highselect/cordia/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://manwoo0731-dot.github.io/highselect/cordia/images/main4-cg-after.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%234D3328'/%3E%3Ctext x='32' y='44' font-family='Georgia, serif' font-size='38' font-weight='700' text-anchor='middle' fill='%23dfd4c5'%3EC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+KR:wght@300;400;500;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* =====================================================================
+   CORDIA · SEOUL DRAGON CITY — 공식 홈페이지 톤 재현
+   ivory(#EEE7DF) · deep brown(#4D3328) · black(#231F20)
+   ===================================================================== */
+:root{
+  --ivory:#eee7df;
+  --ivory-2:#e3ddd4;
+  --ivory-3:#f6f2ec;
+  --brown:#4d3328;
+  --brown-2:#624537;
+  --brown-d:#2c1d16;
+  --cream:#dfd4c5;
+  --black:#070706;
+  --ink:#231f20;
+  --muted:#6d6057;
+  --line-d:rgba(35,31,32,.16);
+  --line-l:rgba(255,255,255,.2);
+  --f-kr:'Nanum Myeongjo', 'Batang', serif;
+  --f-en:'Cormorant Garamond', 'Nanum Myeongjo', serif;
+  --f-sans:'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  --f-cap:'Poppins', 'Noto Sans KR', sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--ivory);color:var(--ink);font-family:var(--f-sans);font-size:15px;line-height:1.85;font-weight:300;word-break:keep-all;overflow-x:hidden;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+h1,h2,h3,h4,p,dl,dd,dt,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit;text-decoration:none}
+button,input{font-family:inherit}
+img{display:block;max-width:100%}
+[hidden]{display:none !important}
+::selection{background:var(--brown);color:var(--ivory)}
+.wrap{width:100%;max-width:1360px;margin:0 auto;padding:0 44px}
+.fine{font-size:11.5px;line-height:1.75;color:rgba(35,31,32,.55)}
+.dark .fine{color:rgba(255,255,255,.45)}
+.skip-link{position:absolute;left:12px;top:-60px;z-index:200;background:var(--brown);color:#fff;padding:10px 16px;font-size:13px;text-decoration:none}
+.skip-link:focus{top:12px}
+:focus-visible{outline:2px solid var(--brown);outline-offset:2px}
+
+/* Buttons */
+.pill{display:inline-flex;align-items:center;justify-content:center;height:42px;padding:0 24px;border-radius:999px;border:1px solid var(--brown);background:var(--brown);color:var(--ivory-3);font-family:var(--f-cap);font-size:11.5px;font-weight:400;letter-spacing:.12em;white-space:nowrap;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}
+.pill:hover{background:var(--brown-2);border-color:var(--brown-2)}
+.pill--light{background:var(--ivory);border-color:var(--ivory);color:var(--ink)}
+.pill--light:hover{background:#fff;border-color:#fff}
+.pill--line{background:transparent;color:var(--ivory);border-color:rgba(255,255,255,.6)}
+.pill--line:hover{background:rgba(255,255,255,.12)}
+.pill--line-d{background:transparent;color:var(--brown);border-color:var(--brown)}
+.pill--line-d:hover{background:var(--brown);color:var(--ivory)}
+
+/* Header (ivory, official cordia style) */
+.hd{position:fixed;top:0;left:0;right:0;z-index:90;background:rgba(238,231,223,.96);border-bottom:1px solid rgba(35,31,32,.12);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.hd__in{max-width:1520px;margin:0 auto;padding:0 32px;height:78px;display:flex;align-items:center;justify-content:space-between;position:relative}
+.hd__side{display:flex;align-items:center;flex:1}
+.hd__side--r{justify-content:flex-end}
+.hd__side a{display:inline-block;padding:10px 15px;font-family:var(--f-cap);font-size:12px;font-weight:400;letter-spacing:.14em;color:var(--ink);white-space:nowrap;transition:color .15s}
+.hd__side a:hover{color:var(--brown-2)}
+.hd__logo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.hd__logo img{height:24px;width:auto}
+.hd__tel{font-family:var(--f-cap);font-size:14px;letter-spacing:.06em;color:var(--brown);white-space:nowrap;padding-left:10px}
+.hd__tel:hover{color:var(--brown-2)}
+.hd__vip{display:inline-flex;align-items:center;height:34px;padding:0 16px;border-radius:999px;background:var(--brown);color:var(--ivory-3);font-family:var(--f-cap);font-size:11px;letter-spacing:.1em;white-space:nowrap;margin-left:8px}
+.hd__vip:hover{background:var(--brown-2)}
+.menu-btn{display:none;width:40px;height:40px;border:0;background:transparent;color:var(--ink);position:relative;cursor:pointer;padding:0}
+.menu-btn span{position:absolute;left:8px;right:8px;height:1.5px;background:currentColor}
+.menu-btn span:nth-child(1){top:14px}.menu-btn span:nth-child(2){top:25px}
+.m-menu{display:none;background:var(--ivory);border-top:1px solid var(--line-d)}
+.m-menu:not([hidden]){display:block}
+.m-menu nav{display:flex;flex-direction:column;padding:10px 24px 24px}
+.m-menu a{padding:13px 2px;border-bottom:1px solid var(--line-d);font-family:var(--f-cap);font-size:13px;letter-spacing:.12em;color:var(--ink)}
+.m-menu .hd__vip{justify-content:center;margin:14px 0 0;color:var(--ivory-3);text-align:center}
+
+/* Hero (black, official title art) */
+.hero{position:relative;min-height:100vh;background:var(--black);color:var(--ivory);overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.hero__bg{position:absolute;inset:0;opacity:.5}
+.hero__bg img{width:100%;height:100%;object-fit:cover;object-position:center 70%;filter:brightness(.5) saturate(.85)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.55) 42%,rgba(0,0,0,.72) 100%)}
+.hero__in{position:relative;z-index:2;width:min(1080px,90%);padding:150px 0 120px;display:flex;flex-direction:column;align-items:center}
+.hero__ring{position:absolute;left:50%;top:46%;width:min(620px,74vw);aspect-ratio:1;border:1px solid rgba(223,212,197,.22);border-radius:50%;transform:translate(-50%,-50%);z-index:1;pointer-events:none}
+.hero__tit1{width:min(250px,46vw);height:auto}
+.hero__tit2{width:min(560px,70vw);margin-top:10px;height:auto}
+.hero__tit3{width:min(760px,88vw);margin-top:34px;height:auto;opacity:.95}
+.hero__cap{margin-top:26px;font-family:var(--f-cap);font-size:12px;letter-spacing:.24em;color:rgba(223,212,197,.85)}
+.hero__cta{position:relative;z-index:2;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+.hero__foot{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:0 44px 92px}
+.hero__film{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-cap);font-size:11.5px;letter-spacing:.22em;color:rgba(238,231,223,.82)}
+.hero__film i{display:grid;place-items:center;width:30px;height:30px;border:1px solid rgba(238,231,223,.6);border-radius:50%;font-style:normal;font-size:9px;padding-left:2px}
+.hero__film:hover{color:#fff}
+.hero__pills{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+
+/* Sections */
+.sec{padding:140px 0}
+.sec--ivory{background:var(--ivory)}
+.sec--white{background:#faf8f6}
+.sec--brown{background:var(--brown);color:var(--ivory)}
+.eyebrow{font-family:var(--f-cap);font-size:12px;letter-spacing:.26em;color:var(--brown-2);text-transform:uppercase}
+.sec--brown .eyebrow,.dark .eyebrow{color:var(--cream)}
+.h-serif{font-family:var(--f-kr);font-weight:700;font-size:clamp(28px,3.6vw,50px);line-height:1.42;letter-spacing:-.025em;color:var(--ink)}
+.sec--brown .h-serif,.dark .h-serif{color:var(--ivory)}
+.h-sub{margin-top:20px;font-family:var(--f-kr);font-size:clamp(17px,1.8vw,23px);font-weight:700;line-height:1.55;color:var(--brown)}
+.sec--brown .h-sub{color:var(--cream)}
+.body-txt{margin-top:22px;font-size:15px;line-height:2;color:#40362f}
+.sec--brown .body-txt{color:rgba(238,231,223,.82)}
+.center{text-align:center}
+.sec-head{margin-bottom:70px}
+.sec-head .body-txt{max-width:660px;margin-left:auto;margin-right:auto}
+
+/* About project */
+.about__top{text-align:center}
+.about__by{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-cap);font-size:11px;letter-spacing:.22em;color:var(--brown-2)}
+.about__by img{height:13px;width:auto}
+.about__top .h-serif{margin-top:22px}
+.about__top .body-txt{max-width:640px;margin:22px auto 0}
+.about__img{margin:64px 0 0;overflow:hidden}
+.about__img img{width:100%;height:auto}
+.about__specs{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:56px;border-top:1px solid var(--line-d);border-bottom:1px solid var(--line-d)}
+.about__specs li{padding:24px 24px 26px;border-left:1px solid var(--line-d)}
+.about__specs li:first-child{border-left:0;padding-left:0}
+.about__specs h3{font-family:var(--f-cap);font-size:11px;letter-spacing:.18em;color:var(--brown-2);font-weight:400}
+.about__specs p{margin-top:8px;font-size:14px;line-height:1.7;color:var(--ink)}
+.about__extra{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;margin-top:26px}
+.about__extra p{font-size:13.5px;line-height:1.8;color:#40362f}
+.about__extra strong{font-weight:500;color:var(--brown)}
+
+/* Future (aerial) */
+.future{position:relative;padding:0;background:#1a1f26}
+.future__in{display:grid;grid-template-columns:1fr 1fr;align-items:center}
+.future__txt{padding:120px 64px 120px 8vw}
+.future__figure{margin:0;position:relative;min-height:640px}
+.future__figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* Hotel house */
+.hotel__head{text-align:center}
+.hotel__head .body-txt{max-width:720px;margin:26px auto 0}
+.hotel__visual{position:relative;margin-top:64px;height:min(88vh,820px);min-height:480px;overflow:hidden;background:#000}
+.hotel__visual img{width:100%;height:100%;object-fit:cover}
+.hotel__visual::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15) 0%,rgba(0,0,0,.1) 40%,rgba(0,0,0,.62) 100%)}
+.hotel__list{position:absolute;right:6%;bottom:54px;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:0 56px;text-align:right}
+.hotel__list li{padding:7px 0;font-family:var(--f-cap);font-size:11px;letter-spacing:.18em;color:rgba(238,231,223,.86);border-bottom:1px solid rgba(238,231,223,.2)}
+.hotel__note{position:absolute;left:44px;bottom:26px;z-index:2;font-size:11px;letter-spacing:.02em;color:rgba(238,231,223,.66)}
+
+/* Developer / operator */
+.dev{display:grid;grid-template-columns:1fr 1fr;gap:70px}
+.dev__col h3{font-family:var(--f-cap);font-size:13px;letter-spacing:.22em;color:var(--brown-2);font-weight:400}
+.dev__col .h-sub{margin-top:16px;font-size:clamp(21px,2.2vw,30px)}
+.dev__col .body-txt{margin-top:18px}
+.timeline{margin-top:32px;border-top:1px solid var(--line-d)}
+.timeline li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line-d)}
+.timeline b{font-family:var(--f-cap);font-weight:400;font-size:13px;letter-spacing:.06em;color:var(--brown)}
+.timeline span{font-size:14.5px;color:var(--ink)}
+.timeline small{font-size:12.5px;color:var(--muted)}
+.brands{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.brands li{padding:7px 14px;border:1px solid var(--brown);border-radius:999px;font-family:var(--f-cap);font-size:11px;letter-spacing:.06em;color:var(--brown)}
+.dev__film{display:inline-flex;align-items:center;gap:10px;margin-top:30px;font-family:var(--f-cap);font-size:11.5px;letter-spacing:.2em;color:var(--brown)}
+.dev__film i{display:grid;place-items:center;width:30px;height:30px;border:1px solid var(--brown);border-radius:50%;font-style:normal;font-size:8px;padding-left:2px}
+.dev__visual{margin-top:80px;overflow:hidden}
+.dev__visual img{width:100%;height:auto}
+
+/* Spaces */
+.range{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:60px;align-items:end}
+.range__val{margin-top:18px;font-family:var(--f-en);font-size:clamp(44px,6vw,90px);line-height:1;letter-spacing:.01em;color:var(--brown)}
+.range__val small{font-family:var(--f-sans);font-size:.3em;margin:0 6px;letter-spacing:0}
+.usage{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--line-d)}
+.usage li{padding:18px 10px 18px 0;border-bottom:1px solid var(--line-d)}
+.usage b{display:block;font-family:var(--f-kr);font-weight:700;font-size:17px;color:var(--ink)}
+.usage span{display:block;margin-top:2px;font-size:13px;color:var(--muted)}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:70px}
+.gallery figure{position:relative;margin:0;aspect-ratio:16/11;overflow:hidden;background:#111}
+.gallery figure:first-child{grid-column:span 2;aspect-ratio:auto}
+.gallery img{width:100%;height:100%;object-fit:cover}
+.gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:36px 18px 14px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.68));color:#fff;font-family:var(--f-cap);font-size:11px;letter-spacing:.15em}
+.gallery figcaption span{display:block;font-family:var(--f-sans);font-size:11.5px;letter-spacing:0;margin-top:2px;color:rgba(255,255,255,.78)}
+
+/* Location */
+.loc{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:70px;align-items:center}
+.loc__map{position:relative;padding:20px;background:#fff;border:1px solid var(--line-d)}
+.loc__map svg{display:block;width:100%;height:auto}
+.loc__addr h3{font-family:var(--f-cap);font-size:12px;letter-spacing:.2em;color:var(--brown-2);font-weight:400}
+.loc__addr p{margin-top:6px;font-size:15px;line-height:1.8;color:var(--ink)}
+.loc__addr li{padding-bottom:18px}
+.loc__addr li+li{padding-top:18px;border-top:1px solid var(--line-d)}
+.loc__links{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.loc-list{display:grid;grid-template-columns:repeat(2,1fr);gap:0 36px;margin-top:60px;border-top:1px solid var(--line-d)}
+.loc-list li{padding:20px 0 22px;border-bottom:1px solid var(--line-d)}
+.loc-list h3{font-family:var(--f-kr);font-size:17px;font-weight:700;color:var(--brown)}
+.loc-list p{margin-top:6px;font-size:13.5px;line-height:1.75;color:#4a4038}
+.loc__gallery{margin-top:26px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.loc__gallery a{color:var(--brown);border-bottom:1px solid var(--brown)}
+
+/* FAQ */
+.faq{max-width:980px;margin:0 auto}
+.faq details{border-bottom:1px solid var(--line-d)}
+.faq details:first-child{border-top:1px solid var(--line-d)}
+.faq summary{position:relative;display:flex;gap:12px;padding:22px 50px 22px 2px;font-family:var(--f-sans);font-size:15.5px;font-weight:400;color:var(--ink);cursor:pointer;list-style:none;line-height:1.6}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:6px;top:50%;transform:translateY(-50%);font-size:22px;font-weight:300;color:var(--brown);line-height:1}
+.faq details[open] summary::after{content:"−"}
+.faq .q{flex:none;font-family:var(--f-en);color:var(--brown);font-size:20px;line-height:1.2}
+.faq .a{padding:0 0 24px 26px;font-size:14px;line-height:1.9;color:#4a4038}
+
+/* Apply */
+.apply{background:var(--brown);color:var(--ivory)}
+.apply .h-serif{color:var(--ivory)}
+.apply__grid{display:grid;grid-template-columns:minmax(0,1fr) 470px;gap:70px;align-items:start}
+.apply__desc{margin-top:20px;font-size:14.5px;line-height:2;color:rgba(238,231,223,.8);max-width:520px}
+.steps{display:flex;flex-direction:column;gap:14px;margin-top:32px;max-width:440px}
+.steps li{display:flex;gap:14px;align-items:flex-start}
+.steps__no{flex:none;display:grid;place-items:center;width:36px;height:36px;border:1px solid rgba(238,231,223,.4);border-radius:50%;font-family:var(--f-cap);font-size:11px;color:var(--ivory)}
+.steps strong{display:block;font-size:14.5px;font-weight:400;color:var(--ivory)}
+.steps p{font-size:13px;line-height:1.6;color:rgba(238,231,223,.65)}
+.apply__tel{display:block;margin-top:38px;font-family:var(--f-en);font-size:clamp(38px,4.4vw,58px);line-height:1;color:var(--ivory)}
+.apply__tel small{display:block;font-family:var(--f-cap);font-size:11px;letter-spacing:.2em;color:rgba(238,231,223,.6);margin-bottom:8px}
+.apply__meta{margin-top:12px;font-size:12.5px;line-height:1.8;color:rgba(238,231,223,.62)}
+.apply-card{padding:40px 36px 34px;background:#faf8f6;color:var(--ink)}
+.apply-card h3{font-family:var(--f-kr);font-size:22px;font-weight:700}
+.apply-card__sub{margin-top:6px;font-size:12.5px;color:var(--muted)}
+.field{margin-top:20px}
+.field label{display:block;margin-bottom:8px;font-size:12.5px;font-weight:400;color:#3b312b}
+.req{color:var(--brown-2)}
+.field input[type="text"],.field input[type="tel"]{width:100%;height:50px;padding:0 14px;border:1px solid #cfc4b8;background:#fff;font-size:15.5px;font-weight:300;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+.field input::placeholder{color:#a2978c}
+.field input:focus{outline:none;border-color:var(--brown);box-shadow:0 0 0 2px rgba(77,51,40,.16)}
+.field.has-error input{border-color:#b3261e}
+.field__err{margin-top:6px;font-size:12px;line-height:1.5;color:#b3261e}
+.field__err:empty{display:none}
+.consent{margin-top:18px;padding:14px 15px;border:1px solid #e2d8cd;background:var(--ivory-3)}
+.consent.has-error{border-color:#b3261e;background:#fdf3f2}
+.consent__label{display:flex;align-items:flex-start;gap:8px;font-size:12.5px;line-height:1.5;color:#2f2722;cursor:pointer}
+.consent__label input{flex:none;width:17px;height:17px;margin:2px 0 0;accent-color:var(--brown)}
+.consent__detail{margin-top:8px;padding-left:25px}
+.consent__detail summary{font-size:12px;color:var(--muted);cursor:pointer}
+.consent__detail div{margin-top:8px;font-size:11.5px;line-height:1.7;color:var(--muted)}
+.form__submit-error{margin-top:14px;padding:10px 12px;border:1px solid #f0c9c5;background:#fdf3f2;font-size:12.5px;line-height:1.55;color:#b3261e}
+.btn-submit{width:100%;height:54px;margin-top:20px;border:0;background:var(--brown);color:var(--ivory-3);font-size:15px;font-weight:400;letter-spacing:.04em;cursor:pointer;transition:background-color .2s}
+.btn-submit:hover{background:var(--brown-2)}
+.btn-submit:disabled{opacity:.6;cursor:default}
+.form__note{margin-top:12px;font-size:11.5px;line-height:1.6;color:var(--muted);text-align:center}
+.success{padding:6px 0 2px;text-align:center}
+.success__icon{display:grid;place-items:center;width:50px;height:50px;margin:0 auto;border-radius:50%;background:var(--ivory);color:var(--brown);font-size:22px}
+.success__title{margin-top:16px;font-family:var(--f-kr);font-size:21px;font-weight:700;color:var(--ink)}
+.success__title:focus{outline:none}
+.success__text{margin-top:8px;font-size:13.5px;line-height:1.65;color:var(--muted)}
+.success__summary{display:flex;flex-direction:column;margin-top:18px;border:1px solid #e2d8cd;text-align:left}
+.success__summary>div{display:grid;grid-template-columns:82px minmax(0,1fr);border-bottom:1px solid #eee6dc}
+.success__summary>div:last-child{border-bottom:0}
+.success__summary dt{padding:10px 14px;background:var(--ivory-3);font-size:12px;font-weight:400;color:#3b312b}
+.success__summary dd{padding:10px 14px;font-size:13px;color:var(--ink)}
+.success__note{margin-top:14px;font-size:11.5px;line-height:1.6;color:var(--muted)}
+.success__note a{color:var(--brown);font-weight:400}
+.success .pill{margin-top:16px;width:100%}
+
+/* Footer (white, big gray wordmark) */
+.ft{background:#faf8f6;color:#4a4038;padding:64px 0 34px;border-top:1px solid var(--line-d)}
+.ft__top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:center;padding-bottom:40px;border-bottom:1px solid var(--line-d)}
+.ft__info p{font-size:12px;line-height:1.95;color:#5c5148}
+.ft__info strong{font-weight:500;color:var(--ink)}
+.ft__big{width:min(320px,40vw);height:auto;opacity:.22}
+.ft__ops{margin-top:24px;text-align:center;font-size:13px;line-height:1.9;color:#3c322b}
+.ft__ops strong{font-weight:500;color:var(--ink)}
+.ft__legal{margin-top:12px;text-align:center;font-size:11px;line-height:1.7;color:#8a7f74}
+.ft__legal a{color:#5c5148;text-decoration:underline}
+
+/* Floating bar */
+.float{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:95;display:flex;align-items:stretch;width:min(700px,calc(100% - 24px));height:60px;background:#241a15;color:#fff;border:1px solid rgba(223,212,197,.5);box-shadow:0 16px 44px rgba(0,0,0,.4);overflow:hidden}
+.float__tel{flex:1;display:flex;align-items:center;gap:12px;min-width:0;padding:0 20px}
+.float__tel span{font-family:var(--f-cap);font-size:10px;letter-spacing:.16em;color:rgba(255,255,255,.6);white-space:nowrap}
+.float__tel strong{font-family:var(--f-en);font-size:24px;font-weight:400;letter-spacing:.02em;color:var(--cream);white-space:nowrap}
+.float__cta{flex:none;display:flex;align-items:center;padding:0 24px;background:var(--brown);color:var(--ivory-3);font-family:var(--f-cap);font-size:12px;letter-spacing:.1em;white-space:nowrap}
+.float__cta:hover{background:var(--brown-2)}
+.float__close{flex:none;width:40px;border:0;background:transparent;color:rgba(255,255,255,.6);font-size:20px;cursor:pointer}
+
+/* Responsive */
+@media (max-width:1180px){
+  .hd__side:not(.hd__side--r){display:none}
+  .hd__side--r > a{display:none}
+  .menu-btn{display:block}
+  .hd__logo{position:static;transform:none;margin-right:auto}
+  .hd__in{justify-content:flex-start}
+  .hd__side--r{flex:none}
+  .about__specs{grid-template-columns:repeat(2,1fr)}
+  .about__specs li:nth-child(3){border-left:0;padding-left:0}
+  .about__specs li:nth-child(n+3){border-top:1px solid var(--line-d)}
+  .dev{grid-template-columns:1fr;gap:56px}
+  .range{grid-template-columns:1fr;gap:36px}
+  .loc{grid-template-columns:1fr;gap:40px}
+  .apply__grid{grid-template-columns:1fr;gap:40px}
+}
+@media (max-width:960px){
+  .wrap{padding:0 24px}
+  .sec{padding:96px 0}
+  .hero__foot{padding:0 22px 20px;flex-direction:column;gap:14px;align-items:flex-start}
+  .hero__pills{justify-content:flex-start}
+  .future__in{grid-template-columns:1fr}
+  .future__txt{padding:70px 24px}
+  .future__figure{min-height:0;height:70vw;max-height:480px}
+  .about__specs{grid-template-columns:1fr}
+  .about__specs li{padding:18px 0;border-left:0;border-top:1px solid var(--line-d)}
+  .about__specs li:first-child{border-top:0}
+  .about__extra{grid-template-columns:1fr;gap:8px}
+  .hotel__list{right:22px;left:22px;bottom:70px;gap:0 26px}
+  .gallery{grid-template-columns:repeat(2,1fr)}
+  .gallery figure:first-child{grid-column:span 2}
+  .loc-list{grid-template-columns:1fr}
+  .ft__top{grid-template-columns:1fr}
+  .ft__big{width:min(260px,60vw)}
+}
+@media (max-width:720px){
+  .hd__in{padding:0 18px;height:62px}
+  .hd__logo img{height:18px}
+  .hd__tel{display:none}
+  .hd__vip{height:30px;padding:0 12px;font-size:10px}
+  .hero__in{padding:112px 0 150px}
+  .hero__tit1{width:min(210px,58vw)}
+  .hero__tit2{width:88vw}
+  .hero__tit3{width:88vw;margin-top:24px}
+  .hero__cap{font-size:10.5px;letter-spacing:.16em}
+  .hero__pills .pill{height:36px;padding:0 16px;font-size:10.5px}
+  .sec{padding:76px 0}
+  .h-serif{font-size:clamp(25px,7.6vw,34px)}
+  .about__specs h3{font-size:10.5px}
+  .hotel__visual{height:70vh;min-height:380px}
+  .hotel__list{grid-template-columns:1fr;bottom:56px;gap:0}
+  .hotel__list li{font-size:10px;padding:5px 0}
+  .hotel__note{left:20px;bottom:16px;font-size:10px}
+  .timeline li{grid-template-columns:92px minmax(0,1fr)}
+  .gallery{grid-template-columns:1fr}
+  .gallery figure:first-child{grid-column:auto;aspect-ratio:16/11}
+  .apply-card{padding:28px 20px 26px}
+  .faq summary{font-size:14px;padding:18px 38px 18px 0}
+  .faq .a{padding:0 0 20px 0;font-size:13px}
+  .ft{padding:44px 0 96px}
+  .float{height:54px;bottom:10px;width:calc(100% - 16px)}
+  .float__tel{padding:0 14px;gap:8px}
+  .float__tel span{display:none}
+  .float__tel strong{font-size:19px}
+  .float__cta{padding:0 14px;font-size:11px}
+  .float__close{width:32px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms !important;animation-duration:.01ms !important}
+}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "CORDIA 코르디아 — 서울드래곤시티가 직접 운영하는 프리미엄 호텔 하우스", "description": "서울 용산구 한강로3가 2-8, 지하 8층~지상 27층 오피스텔 88세대. 전용 66.89~273.66㎡, 서부 T&D 시행·서울드래곤시티 직영 운영. 관심고객 등록 및 상담 1800-1887.", "url": "https://manwoo0731-dot.github.io/highselect/cordia/", "inLanguage": "ko-KR"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "단지 개요는 어떻게 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "서울특별시 용산구 한강로3가 2-8번지 일원에 들어서는 오피스텔 88세대(오피스·판매시설·운동시설 복합)입니다. 규모는 지하 8층~지상 27층, 전용면적은 66.89~273.66㎡입니다."}}, {"@type": "Question", "name": "'프리미엄 호텔 하우스'는 어떤 의미인가요?", "acceptedAnswer": {"@type": "Answer", "text": "서울드래곤시티가 직접 운영하는 국내 최초의 프리미엄 호텔 하우스로, 5성급 호텔의 서비스와 운영 노하우를 주거시설에 적용한 것이 특징입니다. 호텔과의 통합 운영 체계 아래 365일 서비스가 유지된다고 공식 홈페이지에 안내되어 있습니다."}}, {"@type": "Question", "name": "시행사는 어디인가요?", "acceptedAnswer": {"@type": "Answer", "text": "코스닥 상장 기업 서부 T&D가 시행합니다. 스퀘어원 인천(2012년 준공), 서울드래곤시티(2017년 준공) 등을 개발했습니다."}}, {"@type": "Question", "name": "코르디아 갤러리는 어디에서 운영하나요?", "acceptedAnswer": {"@type": "Answer", "text": "서울특별시 용산구 청파로 20길 95, 서울드래곤시티 노보텔 9층에 마련되어 있습니다. 100% 사전예약제로 운영되며, 공식 문의는 02-2223-7887입니다."}}, {"@type": "Question", "name": "분양가와 계약 조건은 어떻게 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "공식 홈페이지에 분양가·계약 조건은 게시되어 있지 않습니다. 타입·호실 및 시점에 따라 달라질 수 있으므로 관심고객 등록 또는 상담으로 확인하시기 바랍니다."}}, {"@type": "Question", "name": "규제나 세금은 어떻게 확인하나요?", "acceptedAnswer": {"@type": "Answer", "text": "오피스텔은 분양가상한제 적용 대상이 아닙니다. 토지거래허가구역·취득세 등은 계약 시점의 법령과 취득 주체에 따라 달라질 수 있으므로 계약 전 반드시 최신 기준과 세무 상담을 확인하시기 바랍니다."}}, {"@type": "Question", "name": "상담이나 기본 안내 자료는 어떻게 받을 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "페이지 하단의 '관심고객 등록'에 성함과 연락처를 남겨주시면 담당자가 확인 후 안내해 드립니다. 대표 상담전화 1800-1887로도 문의하실 수 있습니다. 공식 문의는 02-2223-7887입니다."}}]}]}</script>
+</head>
+<body id="top">
+<a class="skip-link" href="#project">본문 바로가기</a>
+
+<header class="hd" id="siteHeader">
+  <div class="hd__in">
+    <nav class="hd__side" aria-label="왼쪽 메뉴">
+      <a href="#project">PROJECT</a>
+      <a href="#hotel">BRAND</a>
+      <a href="#hotel">HOTEL LIFE</a>
+      <a href="#location">LOCATION</a>
+    </nav>
+    <a class="hd__logo" href="#top" title="CORDIA" aria-label="CORDIA 홈으로">
+      <img src="images/logo-black.svg" alt="CORDIA · SEOUL DRAGON CITY" width="81" height="20">
+    </a>
+    <div class="hd__side hd__side--r">
+      <a href="#spaces">SPACES</a>
+      <a href="#dev">OWNERSHIP</a>
+      <a href="#faq">NEWS &amp; FAQ</a>
+      <a class="hd__tel" href="tel:1800-1887">1800-1887</a>
+      <a class="hd__vip" href="#apply">VIP 등록</a>
+      <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mMenu" aria-label="메뉴 열기"><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="m-menu" id="mMenu" hidden>
+    <nav aria-label="모바일 메뉴">
+      <a href="#project">PROJECT</a>
+      <a href="#hotel">BRAND · HOTEL LIFE</a>
+      <a href="#dev">OWNERSHIP</a>
+      <a href="#spaces">SPACES</a>
+      <a href="#location">LOCATION</a>
+      <a href="#faq">NEWS &amp; FAQ</a>
+      <a href="tel:1800-1887">대표 상담전화 1800-1887</a>
+      <a class="hd__vip" href="#apply">VIP 등록</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ================= HERO ================= -->
+<section class="hero" aria-labelledby="heroTitle">
+  <div class="hero__bg"><img src="images/main4-cg-after.jpg" alt="코르디아 용산 야경 투시도" width="1920" height="1207"></div>
+  <div class="hero__ring" aria-hidden="true"></div>
+  <div class="hero__in">
+    <h1 class="skip-link" id="heroTitle" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">CORDIA — The Only HOTEL HOUSE, 코르디아</h1>
+    <img class="hero__tit1" src="images/hero-tit1.svg" alt="The Only" width="71" height="19">
+    <img class="hero__tit2" src="images/hero-tit2.svg" alt="HOTEL HOUSE" width="166" height="70">
+    <img class="hero__tit3" src="images/hero-tit3.svg" alt="지금까지 경험해 보지 못한 호텔과 하우스의 만남 — 서울드래곤시티가 용산에서 선보이는 국내 최초의 프리미엄 호텔 하우스, 코르디아" width="818" height="96">
+    <p class="hero__cap">THE FIRST HOSPITALITY HOUSE</p>
+    <div class="hero__cta">
+      <a class="pill pill--light" href="#apply">관심고객 등록</a>
+      <a class="pill pill--line" href="tel:1800-1887">1800-1887</a>
+    </div>
+  </div>
+  <div class="hero__foot">
+    <a class="hero__film" href="https://www.cordia.co.kr/" target="_blank" rel="noopener"><i aria-hidden="true">▶</i>TEASER FILM</a>
+    <div class="hero__pills">
+      <a class="pill pill--line" href="tel:1800-1887">CONTACT</a>
+      <a class="pill pill--line" href="#apply">갤러리 방문예약</a>
+      <a class="pill pill--line" href="https://www.cordia.co.kr/" target="_blank" rel="noopener">SEOUL DRAGON CITY ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT PROJECT ================= -->
+<section class="sec sec--ivory" id="project" aria-labelledby="projTitle">
+  <div class="wrap">
+    <div class="about__top">
+      <p class="about__by"><img src="images/logo-black.svg" alt="SEOUL DRAGON CITY" width="81" height="20"> OPERATED BY SEOUL DRAGON CITY</p>
+      <h2 class="h-serif" id="projTitle">서울드래곤시티가 용산에서 선보이는<br>국내 최초의 프리미엄 호텔 하우스, 코르디아</h2>
+      <p class="body-txt">서울의 미래가 그려지고 있는 용산의 중심에서, 코르디아는 5성급 호텔 서울드래곤시티만의 럭셔리 라이프 서비스를 독점적으로 누리는 삶입니다.</p>
+    </div>
+    <figure class="about__img"><img src="images/main2-cg.jpg" alt="코르디아 용산 주간 조감도" width="1920" height="777"></figure>
+    <ul class="about__specs">
+      <li><h3>LOCATION</h3><p>서울특별시 용산구 한강로 3가 2-8번지 일원</p></li>
+      <li><h3>USE</h3><p>오피스텔 (88세대), 오피스, 판매시설, 운동시설</p></li>
+      <li><h3>SCALE</h3><p>B8 ~ 27F · 전용면적 66.89㎡ ~ 273.66㎡</p></li>
+      <li><h3>SITE / G.F.A</h3><p>대지 5,792.40㎡ (1,752.20py)<br>연면적 74,841.19㎡ (22,639.46py)</p></li>
+    </ul>
+    <div class="about__extra">
+      <p><strong>CORDIA</strong> — 시행 서부 T&amp;D · 운영 서울드래곤시티 (직영) · 온라인대행 ㈜리얼투데이</p>
+      <p><strong>분양 문의</strong> 02-2223-7887 · www.cordia.co.kr · 갤러리 서울특별시 용산구 청파로 20길 95, 서울드래곤시티 노보텔 9층 (100% 사전예약제)</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FUTURE / YONGSAN ================= -->
+<section class="future dark" style="color:var(--ivory)" aria-labelledby="futureTitle">
+  <div class="future__in">
+    <div class="future__txt">
+      <p class="eyebrow">용산의 미래, 그 프로젝트의 시작</p>
+      <h2 class="h-serif" id="futureTitle" style="margin-top:20px">입체복합 수직도시,<br>용산국제업무지구</h2>
+      <p class="body-txt">약 51조 국가프로젝트 용산국제업무지구 개발이 가시화되고 있습니다. 용산국제업무지구와 직접 연결된 용산 전자상가 일대는 AI · ICT 특정개발진흥지구로 가장 빠르게 변화하고 있습니다.</p>
+      <p class="body-txt">거대한 전환의 한 가운데에서 코르디아는 용산의 미래 가치를 누릴 첫 번째 주인공이 됩니다.</p>
+    </div>
+    <figure class="future__figure"><img src="images/main3-before.jpg" alt="용산 일대 항공뷰 — 용산국제업무지구 개발과 맞닿은 입지" width="1321" height="767"></figure>
+  </div>
+</section>
+
+<!-- ================= HOTEL HOUSE ================= -->
+<section class="sec sec--ivory" id="hotel" aria-labelledby="hotelTitle">
+  <div class="wrap">
+    <div class="hotel__head">
+      <p class="eyebrow">Operated by Seoul Dragon City</p>
+      <h2 class="h-serif" id="hotelTitle" style="margin-top:18px">이곳은 하우스이면서 호텔</h2>
+      <p class="h-sub">5성급 호텔 서울드래곤시티가 직접 운영하는<br>최초의 프리미엄 호텔 하우스</p>
+      <p class="body-txt">코르디아는 서울드래곤시티의 호텔 서비스와 운영 노하우를 주거시설에 적용한 국내 최초의 프리미엄 호텔 하우스입니다. 5성급 호텔 서비스와 그 이상의 압도적 시설을 갖춘 코르디아는 호텔과의 통합 운영 체계 아래 입주 이후에도 365일 한결같은 서비스가 유지됩니다.</p>
+    </div>
+  </div>
+  <div class="hotel__visual">
+    <img src="images/main4-cg-after.jpg" alt="코르디아 용산 야경 조감도" width="1920" height="1207">
+    <ul class="hotel__list" aria-label="호텔 서비스">
+      <li>365 DAYS HOTEL SERVICE</li>
+      <li>DIRECT OPERATION</li>
+      <li>CONCIERGE SERVICE</li>
+      <li>VALET SERVICE</li>
+      <li>HOUSEKEEPING</li>
+      <li>RESIDENT SECRETARY</li>
+      <li>VIP PROTOCOL &amp; STAY</li>
+      <li>MEMBERSHIP FITNESS</li>
+    </ul>
+    <p class="hotel__note">※ 외주 위탁이 아닌 서울드래곤시티 직접 운영 · 호텔과의 통합 운영 체계 · 전문 운영사 및 일부 서비스는 동일 수준의 업체로 변경될 수 있습니다.</p>
+  </div>
+</section>
+
+<!-- ================= DEVELOPER / OPERATOR ================= -->
+<section class="sec sec--white" id="dev" aria-labelledby="devTitle">
+  <div class="wrap">
+    <div class="dev">
+      <div class="dev__col">
+        <h3>DEVELOPED BY SEOBU T&amp;D</h3>
+        <h2 class="h-sub" id="devTitle">서부 T&amp;D가 시행하고,<br>서울드래곤시티가 직접 운영하는<br>신뢰와 전문성의 투자자산</h2>
+        <p class="body-txt">코스닥 상장 기업, 서부 티엔디 — 주요 개발 실적 및 계획</p>
+        <ul class="timeline">
+          <li><b>2012</b><span>스퀘어원 인천 <small>준공</small></span></li>
+          <li><b>2017</b><span>서울드래곤시티 <small>준공</small></span></li>
+          <li><b>2031.10</b><span>신정동 프리미엄 주거단지 <small>준공 예정</small></span></li>
+          <li><b>2031.10</b><span>스퀘어원 서울 <small>준공 예정</small></span></li>
+        </ul>
+      </div>
+      <div class="dev__col">
+        <h3>OPERATED BY SEOUL DRAGON CITY</h3>
+        <h2 class="h-sub">국내 최대 호텔 플랙스, 서울드래곤시티</h2>
+        <p class="body-txt">총 1,700객실, 누적 고객 약 500만 명. 글로벌 호텔 그룹 ACCOR 4개 브랜드 운영 중 — 10개의 F&amp;B 매장, 멤버십 피트니스 외 국내외 VIP 의전 및 숙박 서비스 노하우를 갖춘 호텔 인프라를 함께 누립니다.</p>
+        <ul class="brands" aria-label="ACCOR 4개 브랜드">
+          <li>GRAND MERCURE</li><li>NOVOTEL SUITES</li><li>NOVOTEL 5★</li><li>IBIS STYLES 4★</li>
+        </ul>
+        <p class="body-txt" style="font-size:13.5px;margin-top:14px">그랜드 머큐어 · 노보텔 스위트 · 노보텔 (5성급) | 이비스 스타일 (4성급)</p>
+        <a class="dev__film" href="https://www.cordia.co.kr/" target="_blank" rel="noopener"><i aria-hidden="true">▶</i>SEOUL DRAGON CITY FILM</a>
+      </div>
+    </div>
+    <figure class="dev__visual"><img src="images/main5-cg.jpg" alt="서울드래곤시티와 코르디아 석양 조감도" width="1920" height="963"></figure>
+  </div>
+</section>
+
+<!-- ================= SPACES ================= -->
+<section class="sec sec--ivory" id="spaces" aria-labelledby="spTitle">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">SPACES</p>
+      <h2 class="h-serif" id="spTitle" style="margin-top:18px">전용 66.89㎡ ~ 273.66㎡,<br>오피스텔 88세대</h2>
+      <p class="body-txt">공식 홈페이지에 안내된 코르디아의 전용면적과 용도 구성입니다. 타입별 면적·호실 배치·분양가·계약 조건은 공식 분양안내 및 갤러리 상담으로 확인하시기 바랍니다.</p>
+    </div>
+    <div class="range">
+      <div>
+        <p class="eyebrow">TYPE · 전용면적</p>
+        <p class="range__val">66.89<small>㎡</small> ~ 273.66<small>㎡</small></p>
+        <p class="body-txt" style="margin-top:14px">오피스텔 88세대 · 지하 8층~지상 27층 (B8~27F)</p>
+      </div>
+      <ul class="usage">
+        <li><b>오피스텔</b><span>88세대</span></li>
+        <li><b>오피스</b><span>업무시설</span></li>
+        <li><b>판매시설</b><span>복합 구성</span></li>
+        <li><b>운동시설</b><span>복합 구성</span></li>
+      </ul>
+    </div>
+    <div class="gallery">
+      <figure><img src="images/main2-cg.jpg" alt="코르디아 주간 조감도" width="1920" height="777"><figcaption>CORDIA · 주간 조감도<span>서울드래곤시티가 직접 운영하는 호텔 하우스</span></figcaption></figure>
+      <figure><img src="images/main5-cg.jpg" alt="코르디아 석양 조감도" width="1920" height="963"><figcaption>CORDIA · 석양 조감도<span>한강로3가, 용산의 중심</span></figcaption></figure>
+      <figure><img src="images/main4-cg-after.jpg" alt="코르디아 야경 조감도" width="1920" height="1207"><figcaption>CORDIA · 야경 조감도<span>서울드래곤시티와 하나로 이어지는 호텔 하우스</span></figcaption></figure>
+      <figure><img src="images/main3-before.jpg" alt="용산 일대 항공뷰" width="1321" height="767"><figcaption>LOCATION · 용산 일대<span>용산국제업무지구 개발과 맞닿은 입지</span></figcaption></figure>
+      <figure><img src="images/gallery-dusk.jpg" alt="서울드래곤시티 석양" width="1200" height="602"><figcaption>SEOUL DRAGON CITY<span>국내 최대 호텔 플랙스, 서울드래곤시티</span></figcaption></figure>
+    </div>
+    <p class="fine" style="margin-top:20px">※ 공식 홈페이지(cordia.co.kr) 게재 CG·이미지(2026.12.19). 실제 시공·외관과 다를 수 있습니다. 분양가·계약 조건·타입별 상세는 공식 홈페이지에 별도 표기되어 있지 않으므로 상담으로 확인하시기 바랍니다.</p>
+  </div>
+</section>
+
+<!-- ================= LOCATION ================= -->
+<section class="sec sec--white" id="location" aria-labelledby="locTitle">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">LOCATION</p>
+      <h2 class="h-serif" id="locTitle" style="margin-top:18px">용산의 중심,<br>서울드래곤시티와 함께</h2>
+      <p class="body-txt">서울의 미래가 그려지는 용산의 중심에서 코르디아가 누리는 입지와 인프라입니다.</p>
+    </div>
+    <div class="loc">
+      <div class="loc__map" aria-label="코르디아 위치 안내 지도">
+        <svg viewBox="0 0 640 460" role="img" aria-label="코르디아 위치 약도">
+          <rect width="640" height="460" fill="#f4f1ec"/>
+          <path d="M0 300 C120 260 220 300 320 280 C440 255 540 290 640 260" fill="none" stroke="#cfc4b5" stroke-width="2"/>
+          <path d="M0 330 C120 295 240 330 350 310 C460 288 560 318 640 292" fill="none" stroke="#c7bbab" stroke-width="26" opacity=".55"/>
+          <text x="520" y="352" font-size="15" fill="#8a7e6f" font-family="Noto Sans KR, sans-serif">한강</text>
+          <path d="M90 0 L300 460" stroke="#d9cfc2" stroke-width="10"/>
+          <path d="M420 0 L390 460" stroke="#d9cfc2" stroke-width="10"/>
+          <path d="M0 150 L640 140" stroke="#d9cfc2" stroke-width="8"/>
+          <path d="M250 80 L520 250" stroke="#d9cfc2" stroke-width="8"/>
+          <rect x="330" y="210" width="120" height="56" fill="none" stroke="#4d3328" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <circle cx="390" cy="238" r="7" fill="#4d3328"/>
+          <text x="404" y="223" font-size="17" font-weight="700" fill="#231f20" font-family="Noto Sans KR, sans-serif">CORDIA</text>
+          <text x="404" y="243" font-size="12" fill="#6d6057" font-family="Noto Sans KR, sans-serif">한강로3가 2-8</text>
+          <circle cx="180" cy="260" r="5" fill="#8a7e6f"/>
+          <text x="192" y="264" font-size="12" fill="#6d6057" font-family="Noto Sans KR, sans-serif">용산역</text>
+          <circle cx="505" cy="185" r="5" fill="#8a7e6f"/>
+          <text x="517" y="189" font-size="12" fill="#6d6057" font-family="Noto Sans KR, sans-serif">용산국제업무지구</text>
+          <circle cx="280" cy="372" r="5" fill="#8a7e6f"/>
+          <text x="292" y="376" font-size="12" fill="#6d6057" font-family="Noto Sans KR, sans-serif">서울드래곤시티 · 갤러리(노보텔 9F)</text>
+        </svg>
+      </div>
+      <div class="loc__addr">
+        <ul>
+          <li><h3>CORDIA</h3><p>서울특별시 용산구 한강로 3가 2-8번지 일원</p></li>
+          <li><h3>CORDIA GALLERY</h3><p>서울특별시 용산구 청파로 20길 95,<br>서울드래곤시티 노보텔 9층 (100% 사전예약제)</p></li>
+          <li><h3>CONTACT</h3><p>공식 문의 02-2223-7887 · www.cordia.co.kr<br>대표 상담전화 1800-1887 (가디스 주식회사)</p></li>
+        </ul>
+        <div class="loc__links">
+          <a class="pill pill--line-d" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%9A%A9%EC%82%B0%EA%B5%AC%20%ED%95%9C%EA%B0%95%EB%A1%9C3%EA%B0%80%202-8" target="_blank" rel="noopener">네이버 지도 ↗</a>
+          <a class="pill pill--line-d" href="https://www.cordia.co.kr/" target="_blank" rel="noopener">공식 홈페이지 ↗</a>
+          <a class="pill pill--line-d" href="#apply">관심고객 등록</a>
+        </div>
+      </div>
+    </div>
+    <ul class="loc-list">
+      <li><h3>용산국제업무지구</h3><p>약 51조 원 규모 국가프로젝트 개발이 가시화. 용산국제업무지구와 직접 연결된 용산 전자상가 일대는 AI·ICT 특정개발진흥지구로 지정</p></li>
+      <li><h3>서울드래곤시티</h3><p>총 1,700객실, 누적 고객 약 500만 명. 그랜드 머큐어·노보텔 스위트·노보텔(5성급)·이비스 스타일(4성급) 등 ACCOR 4개 브랜드 운영</p></li>
+      <li><h3>코르디아 갤러리</h3><p>서울드래곤시티 노보텔 9층에 마련. 100% 사전예약제로 운영 (담당자 개별 연락으로 예약 확정) · 공식 문의 02-2223-7887</p></li>
+      <li><h3>위치</h3><p>서울특별시 용산구 한강로3가 2-8번지 일원 (대지면적 5,792.40㎡)</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="sec sec--ivory" id="faq" aria-labelledby="faqTitle">
+  <div class="wrap">
+    <div class="sec-head center">
+      <p class="eyebrow">NEWS &amp; FAQ</p>
+      <h2 class="h-serif" id="faqTitle" style="margin-top:18px">자주 묻는 질문</h2>
+      <p class="body-txt">운영·입지·갤러리 등 상담 전 확인하시면 좋은 내용을 정리했습니다.</p>
+    </div>
+    <div class="faq">
+      <details open><summary><span class="q">Q.</span><span>단지 개요는 어떻게 되나요?</span></summary><div class="a"><p>서울특별시 용산구 한강로3가 2-8번지 일원에 들어서는 오피스텔 88세대(오피스·판매시설·운동시설 복합)입니다. 규모는 지하 8층~지상 27층, 전용면적은 66.89~273.66㎡입니다.</p></div></details>
+      <details><summary><span class="q">Q.</span><span>'프리미엄 호텔 하우스'는 어떤 의미인가요?</span></summary><div class="a"><p>서울드래곤시티가 직접 운영하는 국내 최초의 프리미엄 호텔 하우스로, 5성급 호텔의 서비스와 운영 노하우를 주거시설에 적용한 것이 특징입니다. 호텔과의 통합 운영 체계 아래 365일 서비스가 유지된다고 공식 홈페이지에 안내되어 있습니다.</p></div></details>
+      <details><summary><span class="q">Q.</span><span>시행사는 어디인가요?</span></summary><div class="a"><p>코스닥 상장 기업 서부 T&amp;D가 시행합니다. 스퀘어원 인천(2012년 준공), 서울드래곤시티(2017년 준공) 등을 개발했습니다.</p></div></details>
+      <details><summary><span class="q">Q.</span><span>코르디아 갤러리는 어디에서 운영하나요?</span></summary><div class="a"><p>서울특별시 용산구 청파로 20길 95, 서울드래곤시티 노보텔 9층에 마련되어 있습니다. 100% 사전예약제로 운영되며, 공식 문의는 02-2223-7887입니다.</p></div></details>
+      <details><summary><span class="q">Q.</span><span>분양가와 계약 조건은 어떻게 되나요?</span></summary><div class="a"><p>공식 홈페이지에 분양가·계약 조건은 게시되어 있지 않습니다. 타입·호실 및 시점에 따라 달라질 수 있으므로 관심고객 등록 또는 상담으로 확인하시기 바랍니다.</p></div></details>
+      <details><summary><span class="q">Q.</span><span>규제나 세금은 어떻게 확인하나요?</span></summary><div class="a"><p>오피스텔은 분양가상한제 적용 대상이 아닙니다. 토지거래허가구역·취득세 등은 계약 시점의 법령과 취득 주체에 따라 달라질 수 있으므로 계약 전 반드시 최신 기준과 세무 상담을 확인하시기 바랍니다.</p></div></details>
+      <details><summary><span class="q">Q.</span><span>상담이나 기본 안내 자료는 어떻게 받을 수 있나요?</span></summary><div class="a"><p>페이지 하단의 '관심고객 등록'에 성함과 연락처를 남겨주시면 담당자가 확인 후 안내해 드립니다. 대표 상담전화 1800-1887로도 문의하실 수 있습니다. 공식 문의는 02-2223-7887입니다.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= APPLY ================= -->
+<section class="sec apply" id="apply" aria-labelledby="applyTitle">
+  <div class="wrap apply__grid">
+    <div>
+      <p class="eyebrow">VIP REGISTER</p>
+      <h2 class="h-serif" id="applyTitle" style="margin-top:18px">관심고객 등록 및<br>기본 안내 자료 받기</h2>
+      <p class="apply__desc">성함과 연락처만 남겨주시면 코르디아 용산의 기본 안내 자료와 상세 조건을 전달해 드립니다.</p>
+      <ol class="steps">
+        <li><span class="steps__no" aria-hidden="true">01</span><div><strong>성함·연락처 입력</strong><p>성함과 연락처만 남겨주시면 됩니다.</p></div></li>
+        <li><span class="steps__no" aria-hidden="true">02</span><div><strong>담당자 확인 후 연락</strong><p>접수 순서대로 담당자가 확인해 연락드립니다.</p></div></li>
+        <li><span class="steps__no" aria-hidden="true">03</span><div><strong>기본 안내 자료·상담</strong><p>기본 안내 자료와 상세 조건을 전달해 드립니다.</p></div></li>
+      </ol>
+      <a class="apply__tel" href="tel:1800-1887"><small>대표 상담전화</small>1800-1887</a>
+      <p class="apply__meta">가디스 주식회사 · 공식 문의 02-2223-7887 · www.cordia.co.kr<br>코르디아 갤러리 서울특별시 용산구 청파로 20길 95, 서울드래곤시티 노보텔 9층 (100% 사전예약제)</p>
+    </div>
+
+    <div class="apply-card">
+      <h3>관심고객 등록</h3>
+      <p class="apply-card__sub">코르디아 용산 · VIP 등록</p>
+      <form id="leadForm" action="https://script.google.com/macros/s/AKfycbxz66nhB7bXyhV_4J3E3S5lq7d9_G3YzNK3FBLw3vJXoIL2eAbvCOCIMfvaPZwHy2s/exec" method="POST" novalidate>
+        <div class="field" id="fieldName">
+          <label for="fName">성명 <span class="req" aria-hidden="true">*</span></label>
+          <input type="text" id="fName" name="name" autocomplete="name" placeholder="성함을 입력해주세요" maxlength="30" required>
+          <p class="field__err" id="errName" role="alert"></p>
+        </div>
+        <div class="field" id="fieldPhone">
+          <label for="fPhone">연락처 <span class="req" aria-hidden="true">*</span></label>
+          <input type="tel" id="fPhone" name="phone" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" maxlength="13" required>
+          <p class="field__err" id="errPhone" role="alert"></p>
+        </div>
+        <div class="consent" id="consentArea">
+          <label class="consent__label"><input type="checkbox" id="fConsent" name="privacy_agreed" required> <span>[필수] 개인정보 수집·이용에 동의합니다.</span></label>
+          <details class="consent__detail">
+            <summary>개인정보 수집·이용 안내 보기</summary>
+            <div>수집 항목: 성명, 연락처<br>이용 목적: 코르디아 용산 관심고객 안내 자료 발송 및 상담 연락<br>보유 기간: 목적 달성 시까지, 요청 시 즉시 파기<br>동의를 거부하실 수 있으며, 이 경우 상담이 제한됩니다.</div>
+          </details>
+          <p class="field__err" id="errConsent" role="alert"></p>
+        </div>
+        <p class="form__submit-error" id="formSubmitError" role="alert" hidden></p>
+        <button type="submit" id="submitBtn" class="btn-submit">관심고객 등록 및 기본자료 받기</button>
+        <p class="form__note">접수하신 정보는 관심 현장 자료 발송과 상담 연락 목적으로만 사용됩니다.</p>
+      </form>
+
+      <div class="success" id="formSuccess" hidden>
+        <p class="success__icon" aria-hidden="true">✓</p>
+        <h3 class="success__title" id="successTitle" tabindex="-1">접수가 완료되었습니다.</h3>
+        <p class="success__text">기본 안내 자료와 상세 내용을 곧 전달해 드리겠습니다.</p>
+        <dl class="success__summary" id="successSummary"></dl>
+        <p class="success__note">접수하신 정보는 관심 현장 자료 발송과 상담 연락 목적으로만 사용됩니다.<br>문의: 대표 상담전화 <a href="tel:1800-1887">1800-1887</a></p>
+        <button type="button" class="pill" id="resetForm">다시 작성하기</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="ft" id="contact">
+  <div class="wrap">
+    <div class="ft__top">
+      <div class="ft__info">
+        <p><strong>CORDIA 코르디아</strong> · 서울특별시 용산구 한강로 3가 2-8번지 일원 · 대지면적 5,792.40㎡ (1,752.20py) · 연면적 74,841.19㎡ (22,639.46py)</p>
+        <p>시행 서부 T&amp;D · 운영 서울드래곤시티 (직영) · 온라인대행 ㈜리얼투데이 (사업자등록번호 214-88-75980 · 대표 김운철 · 서울특별시 강남구 언주로 650, 9층) · 공식 홈페이지 www.cordia.co.kr · 문의 02-2223-7887</p>
+      </div>
+      <img class="ft__big" src="images/logo-black.svg" alt="CORDIA · SEOUL DRAGON CITY" width="81" height="20">
+    </div>
+    <p class="ft__ops"><strong>가디스 주식회사</strong> · 사업자등록번호 350-86-03828 · 대표자 정현영 · 대표 상담전화 <a href="tel:1800-1887">1800-1887</a></p>
+    <p class="ft__legal">가디스 주식회사 분양 상담 안내 페이지 · 공식 사이트 <a href="https://www.cordia.co.kr/" target="_blank" rel="noopener">cordia.co.kr</a> 바로가기 · 게재된 정보는 2026.12.19 기준 공식 홈페이지 및 공개 보도 자료를 바탕으로 정리한 참고 자료이며 실제 사업 내용·조건과 다를 수 있습니다. © CORDIA.</p>
+  </div>
+</footer>
+
+<div class="float" id="floatBar" role="complementary" aria-label="상담 바로가기">
+  <a class="float__tel" href="tel:1800-1887"><span>대표 상담전화</span><strong>1800-1887</strong></a>
+  <a class="float__cta" href="#apply">관심고객 등록 →</a>
+  <button type="button" class="float__close" id="floatClose" aria-label="배너 닫기">×</button>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (sel, root) { return (root || document).querySelector(sel); };
+  var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+  var WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxz66nhB7bXyhV_4J3E3S5lq7d9_G3YzNK3FBLw3vJXoIL2eAbvCOCIMfvaPZwHy2s/exec';
+  var PROJECT_NAME = '코르디아 용산';
+  var PAGE_PATH = '/cordia/';
+
+  var menuBtn = $('#menuBtn'), mMenu = $('#mMenu');
+  function setMenu(open) {
+    if (!menuBtn || !mMenu) return;
+    mMenu.hidden = !open;
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+  }
+  if (menuBtn && mMenu) {
+    menuBtn.addEventListener('click', function () { setMenu(mMenu.hidden); });
+    $$('a', mMenu).forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !mMenu.hidden) { setMenu(false); menuBtn.focus(); } });
+    window.addEventListener('resize', function () { if (window.innerWidth > 1180) setMenu(false); });
+  }
+
+  var floatClose = $('#floatClose'), floatBar = $('#floatBar');
+  if (floatClose && floatBar) {
+    floatClose.addEventListener('click', function () {
+      floatBar.style.transition = 'opacity .25s, transform .25s';
+      floatBar.style.opacity = '0';
+      floatBar.style.transform = 'translate(-50%, 10px)';
+      window.setTimeout(function () { floatBar.hidden = true; }, 260);
+    });
+  }
+
+  var form = $('#leadForm'), successEl = $('#formSuccess');
+  if (!form || !successEl) return;
+  var nameInput = $('#fName'), phoneInput = $('#fPhone'), consentInput = $('#fConsent');
+  var fieldName = $('#fieldName'), fieldPhone = $('#fieldPhone'), consentArea = $('#consentArea');
+  var submitBtn = $('#submitBtn'), submitError = $('#formSubmitError');
+  var submitLabel = submitBtn ? submitBtn.innerHTML : '';
+  var submitting = false;
+
+  function formatPhone(raw) {
+    var d = String(raw).replace(/\D/g, '').slice(0, 11);
+    if (d.length <= 3) return d;
+    if (d.length <= 7) return d.slice(0, 3) + '-' + d.slice(3);
+    if (d.length <= 10) return d.slice(0, 3) + '-' + d.slice(3, d.length - 4) + '-' + d.slice(-4);
+    return d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7);
+  }
+  function setFieldError(field, errEl, msg) { field.classList.add('has-error'); if (errEl) errEl.textContent = msg; var input = $('input', field); if (input) input.setAttribute('aria-invalid', 'true'); }
+  function clearFieldError(field, errEl) { field.classList.remove('has-error'); if (errEl) errEl.textContent = ''; var input = $('input', field); if (input) input.removeAttribute('aria-invalid'); }
+
+  nameInput.addEventListener('input', function () { if (fieldName.classList.contains('has-error')) clearFieldError(fieldName, $('#errName')); });
+  phoneInput.addEventListener('input', function () { phoneInput.value = formatPhone(phoneInput.value); if (fieldPhone.classList.contains('has-error')) clearFieldError(fieldPhone, $('#errPhone')); });
+  consentInput.addEventListener('change', function () { if (consentInput.checked) { consentArea.classList.remove('has-error'); $('#errConsent').textContent = ''; consentInput.removeAttribute('aria-invalid'); } });
+
+  function getLeadSource() {
+    var path = PAGE_PATH;
+    try { if (window.location.pathname && window.location.pathname !== '/') path = window.location.pathname; } catch (e0) {}
+    var utm = '';
+    try { var q = new URLSearchParams(window.location.search); var parts = [q.get('utm_source'), q.get('utm_medium'), q.get('utm_campaign')].filter(Boolean); if (parts.length) utm = parts.join(' / '); } catch (err) {}
+    if (utm) return path + ' | utm: ' + utm;
+    if (document.referrer) { try { var host = new URL(document.referrer).hostname; if (host && host !== window.location.hostname) return path + ' | ref: ' + host; } catch (err2) {} }
+    return path + ' | 직접 방문';
+  }
+  function renderSuccess(payload) {
+    var summary = $('#successSummary'); summary.innerHTML = '';
+    [['성명', payload.name], ['연락처', payload.phone], ['관심 현장', payload.site]].forEach(function (pair) {
+      var row = document.createElement('div'); var dt = document.createElement('dt'); var dd = document.createElement('dd');
+      dt.textContent = pair[0]; dd.textContent = pair[1]; row.appendChild(dt); row.appendChild(dd); summary.appendChild(row);
+    });
+    form.hidden = true; successEl.hidden = false;
+    var title = $('#successTitle'); if (title) title.focus({ preventScroll: true });
+    successEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var valid = true, firstInvalid = null;
+    var name = nameInput.value.trim();
+    if (name.length < 2) { setFieldError(fieldName, $('#errName'), '성명을 2자 이상 입력해 주세요.'); valid = false; firstInvalid = firstInvalid || nameInput; } else { clearFieldError(fieldName, $('#errName')); }
+    var digits = phoneInput.value.replace(/\D/g, '');
+    if (!/^01[016789]\d{7,8}$/.test(digits)) { setFieldError(fieldPhone, $('#errPhone'), '휴대폰 번호를 정확히 입력해 주세요. (예: 010-0000-0000)'); valid = false; firstInvalid = firstInvalid || phoneInput; } else { clearFieldError(fieldPhone, $('#errPhone')); }
+    if (!consentInput.checked) { consentArea.classList.add('has-error'); $('#errConsent').textContent = '개인정보 수집·이용에 동의해 주세요.'; consentInput.setAttribute('aria-invalid', 'true'); valid = false; firstInvalid = firstInvalid || consentInput; } else { consentArea.classList.remove('has-error'); $('#errConsent').textContent = ''; consentInput.removeAttribute('aria-invalid'); }
+    if (!valid) { if (firstInvalid) firstInvalid.focus(); return; }
+    if (submitting) return;
+
+    var payload = { name: name, phone: formatPhone(digits), site: PROJECT_NAME, source: getLeadSource() };
+    submitError.hidden = true; submitError.textContent = '';
+    submitting = true; submitBtn.disabled = true; submitBtn.innerHTML = '접수 중…';
+    var fd = new FormData();
+    fd.append('name', payload.name); fd.append('phone', payload.phone); fd.append('projects', payload.site); fd.append('source', payload.source);
+    fetch(WEB_APP_URL, { method: 'POST', mode: 'no-cors', body: fd })
+      .then(function () { submitting = false; submitBtn.disabled = false; submitBtn.innerHTML = submitLabel; renderSuccess(payload); })
+      .catch(function () { submitting = false; submitBtn.disabled = false; submitBtn.innerHTML = submitLabel; submitError.textContent = '접수 중 문제가 발생했습니다. 잠시 후 다시 시도하시거나 대표번호 1800-1887로 연락 주세요.'; submitError.hidden = false; });
+  });
+
+  function resetFieldErrors() { clearFieldError(fieldName, $('#errName')); clearFieldError(fieldPhone, $('#errPhone')); consentArea.classList.remove('has-error'); $('#errConsent').textContent = ''; consentInput.removeAttribute('aria-invalid'); }
+  var resetBtn = $('#resetForm');
+  if (resetBtn) { resetBtn.addEventListener('click', function () { form.reset(); resetFieldErrors(); submitError.hidden = true; submitError.textContent = ''; successEl.hidden = true; form.hidden = false; nameInput.focus({ preventScroll: true }); }); }
+})();
+</script>
+</body>
+</html>
