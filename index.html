@@ -230,6 +230,10 @@ img,svg{display:block;max-width:100%}
 .card__title{margin-top:5px;font-size:22px;font-weight:700;line-height:1.36;letter-spacing:-.03em;color:var(--ink)}
 .card__en{display:block;margin-top:4px;font-size:11.5px;font-weight:700;letter-spacing:.1em;color:#4b525c}
 .card__desc{margin-top:11px;font-size:14.5px;line-height:1.65;color:#4a5058}
+.card__price{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 7px;margin-top:8px;font-size:13px;line-height:1.45;color:var(--muted)}
+.card__price b{font-weight:700;color:var(--green)}
+.card__price strong{font-size:16.5px;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+.card__price em{font-style:normal;font-size:12px;color:var(--muted)}
 .card__specs{display:grid;grid-template-columns:1fr 1fr;margin-top:16px;overflow:hidden;border:1px solid var(--line);border-radius:var(--radius-sm)}
 .card__specs > div{padding:10px 14px}
 .card__specs > div:nth-child(odd){border-right:1px solid var(--line)}
@@ -686,6 +690,7 @@ body.modal-open{overflow:hidden}
           </div>
           <p class="card__loc">서울 용산구 이태원동 · 오피스텔</p>
           <h3 class="card__title">더 파크사이드 스위트<span class="card__en">THE PARKSIDE SUITES</span></h3>
+          <p class="card__price"><b>분양가</b><strong>29.8억~185억 원</strong><em>부가세 포함</em></p>
           <p class="card__desc">용산 유엔사 부지 복합단지. 전용 53.5~185㎡, 오피스텔 775세대. 단지 안에 <strong>신세계백화점(신세계 리테일 몰)</strong>과 로즈우드 서울이 함께 조성됩니다.</p>
           <dl class="card__specs">
             <div><dt>규모</dt><dd>오피스텔 775세대</dd></div>
@@ -733,6 +738,7 @@ body.modal-open{overflow:hidden}
           </div>
           <p class="card__loc">서울 영등포구 여의도동 · 오피스텔</p>
           <h3 class="card__title">더클라브60 워크앤 스테이 여의도<span class="card__en">THE CLAV 60 · WORK &amp; STAY</span></h3>
+          <p class="card__price"><b>분양가</b><strong>10.6억~28.3억 원</strong><em>VAT 별도 · 참고</em></p>
           <p class="card__desc">WORK &amp; STAY 콘셉트의 60실 한정 하이엔드 오피스텔. 히든 레이아웃과 호텔식 컨시어지.</p>
           <dl class="card__specs">
             <div><dt>규모</dt><dd>오피스텔 60실</dd></div>
@@ -779,6 +785,7 @@ body.modal-open{overflow:hidden}
           </div>
           <p class="card__loc">서울 서초구 반포동 · 아파트</p>
           <h3 class="card__title">디에이치 반포124<span class="card__en">THE H BANPO 124</span></h3>
+          <p class="card__price"><b>분양가</b><strong>약 33.4억 원 예상</strong><em>전용 84㎡ · 분상제</em></p>
           <p class="card__desc">반포주공1단지 1·2·4주구 재건축. 총 5,007가구 중 1,801가구 일반분양, 전용 84㎡가 75.4%.</p>
           <dl class="card__specs">
             <div><dt>규모</dt><dd>총 5,007가구 (일반 1,801)</dd></div>
@@ -825,6 +832,7 @@ body.modal-open{overflow:hidden}
           </div>
           <p class="card__loc">서울 용산구 한강로3가 · 오피스텔</p>
           <h3 class="card__title">코르디아 용산<span class="card__en">CORDIA YONGSAN</span></h3>
+          <p class="card__price"><b>분양가</b><strong>28.1억~253.0억 원</strong><em>VAT 포함 · 타입·층별 상이</em></p>
           <p class="card__desc">서울드래곤시티가 직접 운영하는 프리미엄 호텔 하우스. 인피니티 풀 등 호텔식 커뮤니티, 88실.</p>
           <dl class="card__specs">
             <div><dt>규모</dt><dd>오피스텔 88실</dd></div>
@@ -949,6 +957,13 @@ body.modal-open{overflow:hidden}
             <td><span class="cell-strong">66.89~273.66㎡</span></td>
           </tr>
           <tr>
+            <th scope="row">분양가</th>
+            <td class="col-featured"><span class="cell-strong">29.8억~185억 원</span><span class="cell-note">부가세 포함</span></td>
+            <td><span class="cell-strong">10.6억~28.3억 원</span><span class="cell-note">VAT 별도 · 외부 분양안내 기준 *</span></td>
+            <td><span class="cell-strong">약 33.4억 원 예상</span><span class="cell-note">전용 84㎡ · 보도 기준 †</span></td>
+            <td><span class="cell-strong">28.1억~253.0억 원</span><span class="cell-note">VAT 포함 · 타입·층별 상이 ¶</span></td>
+          </tr>
+          <tr>
             <th scope="row">시행 · 시공</th>
             <td class="col-featured">현대건설 <span class="cell-note">시공</span></td>
             <td>한국투자부동산신탁 <span class="cell-note">시행·신탁</span><span class="cell-note">대상건설 시공</span></td>
@@ -988,7 +1003,7 @@ body.modal-open{overflow:hidden}
             <td class="col-featured">오피스텔 취득세 4.6% · 계약 전 명의 설계(계약 후 공동명의 변경 불가) · 법인 취득 세제 검토</td>
             <td>오피스텔 취득세 4.6% · 법인 취득 시 세제·자금 검토 · 전매 가능(보도 기준)</td>
             <td>9억 초과 주택 취득세 3% + 지방교육세(84㎡ 기준 3.3%) · 다주택·대출 규제 확인</td>
-            <td>오피스텔 취득세 4.6% · 계약금 1억 정액·중도금 60% 무이자(보도 기준) · 명의 검토</td>
+            <td>오피스텔 취득세 4.6% · 계약금 10%·중도금 60% 무이자·잔금 30%(상담 확인) · 명의 검토</td>
           </tr>
         </tbody>
       </table>
@@ -999,6 +1014,7 @@ body.modal-open{overflow:hidden}
       <p><b>†</b> 2026.12.04 서초구 분양가심사위원회 심의 기준(3.3㎡당 9,768만 원). 전용 84㎡ 예상 분양가는 약 33.4억 원 수준(보도 기준)이며, 입주자모집공고는 서류 미비로 2026.12.18 기준 3차 연기되어 내년 1월 공고·청약이 예상됩니다.</p>
       <p><b>‡</b> 2026.12.18 국토교통부가 서울 전역 토지거래허가구역을 6개월 연장(2027.01.01~06.30). 10.15 지정 대상은 아파트·일부 연립·다세대이며 오피스텔은 비주택으로 제외됩니다. 기존 지정 구역·지번별 내용은 토지이음(eum.go.kr)에서 확인하세요.</p>
       <p><b>§</b> 분양가상한제는 2026.12 기준 민간택지 강남·서초·송파·용산 4개 구에 적용되며 오피스텔·도시형생활주택은 제외됩니다. 취득세율은 일반 오피스텔과 9억 원 초과 주택 기준이며, 다주택·법인·일시적 2주택 등 중과 여부는 세무 상담이 필요합니다.</p>
+      <p><b>¶</b> 코르디아 용산 분양가는 2026.12.19 기준 호수별 총 분양가(VAT 포함) 자료의 등급별 범위입니다. 프리미어 하우스 28.1억~56.9억 원, 스위트 하우스 59.1억~93.6억 원, 펜트하우스 205.4억~253.0억 원이며, 호실·층별 상세 분양가와 계약 조건은 갤러리 상담으로 확인하시기 바랍니다.
     </div>
 
     <div class="sim-cta">
@@ -1366,6 +1382,7 @@ body.modal-open{overflow:hidden}
         ['유형', '오피스텔 (오피스·판매·운동시설 복합)'],
         ['규모', '지하 8층~지상 27층, 오피스텔 88실'],
         ['전용면적', '66.89~273.66㎡'],
+        ['분양가', '28.1억~253.0억 원 (VAT 포함 · 타입·층별 상이)'],
         ['시행', '서부T&D'],
         ['운영', '서울드래곤시티 (호텔 서비스 직영)'],
         ['분양가상한제', '제외 — 오피스텔'],
@@ -1375,10 +1392,10 @@ body.modal-open{overflow:hidden}
         '서울드래곤시티가 외주 위탁 없이 직영 운영하며 컨시어지·발렛·하우스키핑 등 호텔식 서비스를 제공합니다. 전용 보행교 ‘코르디아 브릿지’로 호텔과 연결됩니다.',
         '17층 인피니티 풀·사우나·다이닝 라운지, 18층 피트니스·스크린골프 등 약 520평 규모의 커뮤니티가 계획되어 있습니다.',
         '프리미어 하우스부터 슈퍼 펜트하우스까지 4개 등급 88실 한정 공급 — 희소성이 핵심인 상품입니다.',
-        '보도 기준 1차 계약금 1억 원 정액, 중도금 60% 무이자, 전매제한 미적용 조건이 소개되었습니다. 변경 여부는 상담 시 확인이 필요합니다.',
+        '전용 66.89㎡ 28.1억 원 기준 계약금 10%·중도금 60% 무이자·잔금 30% 구성(입주·계약 조건은 상담 시 최종 확인)이며, 전매제한은 미적용으로 소개되었습니다.',
         '갤러리는 서울드래곤시티 노보텔 9층에서 사전예약제로 운영됩니다.'
       ],
-      note: '분양가·계약 조건은 공식 분양안내와 상담을 통해 확인하시기 바랍니다. (자료 기준 2026.12.19)',
+      note: '분양가는 28.1억~253.0억 원(VAT 포함 · 타입·층별 상이)이며, 계약 조건은 공식 분양안내와 상담을 통해 확인하시기 바랍니다. (자료 기준 2026.12.19)',
       site: './cordia/'
     }
   };
