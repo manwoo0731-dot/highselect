@@ -734,6 +734,7 @@ body.modal-open{overflow:hidden}
           <div class="card__foot">
             <div class="card__foot-left">
               <span class="card__more" aria-hidden="true">상세 보기 <i>→</i></span>
+              <a class="card__site" href="./clav60/">전용 홈페이지 보기 <span aria-hidden="true">→</span></a>
             </div>
             <label class="pick">
               <input class="pick__input" type="checkbox" data-id="clav60" id="pick-clav60" aria-label="더클라브60 워크앤 스테이 여의도 관심 현장 담기">
@@ -779,6 +780,7 @@ body.modal-open{overflow:hidden}
           <div class="card__foot">
             <div class="card__foot-left">
               <span class="card__more" aria-hidden="true">상세 보기 <i>→</i></span>
+              <a class="card__site" href="./banpo124/">전용 홈페이지 보기 <span aria-hidden="true">→</span></a>
             </div>
             <label class="pick">
               <input class="pick__input" type="checkbox" data-id="banpo124" id="pick-banpo124" aria-label="디에이치 반포124 관심 현장 담기">
@@ -824,6 +826,7 @@ body.modal-open{overflow:hidden}
           <div class="card__foot">
             <div class="card__foot-left">
               <span class="card__more" aria-hidden="true">상세 보기 <i>→</i></span>
+              <a class="card__site" href="./cordia/">전용 홈페이지 보기 <span aria-hidden="true">→</span></a>
             </div>
             <label class="pick">
               <input class="pick__input" type="checkbox" data-id="cordia" id="pick-cordia" aria-label="코르디아 용산 관심 현장 담기">
@@ -1306,7 +1309,7 @@ body.modal-open{overflow:hidden}
         '홍보 라운지는 압구정역 인근(강남구 언주로 853)에 있으며 사전예약제로 운영됩니다.'
       ],
       note: '공식 분양가는 비공개로 보도되었고, 외부 분양안내 사이트에서 전용 31~84㎡ 10.6억~28.3억 원(VAT 별도) 수준으로 소개된 바 있습니다. 실제 조건은 상담으로 확인하시기 바랍니다.',
-      site: ''
+      site: './clav60/'
     },
     banpo124: {
       eyebrow: '서초 반포 · 아파트 · 분양가상한제 적용',
@@ -1330,7 +1333,7 @@ body.modal-open{overflow:hidden}
         '9억 원 초과 주택 — 취득세 3% + 지방교육세 0.3%가 기본이며(전용 85㎡ 초과는 농특세 0.2% 추가), 다주택·법인 등 중과 여부와 대출 규제는 세무·금융 상담이 필요합니다.'
       ],
       note: '최종 분양가·주택형별 조건은 입주자모집공고와 사업 주체 공고로 확인하시기 바랍니다. (자료 기준 2026.12.19)',
-      site: ''
+      site: './banpo124/'
     },
     cordia: {
       eyebrow: '용산 · 오피스텔 · 호텔식 운영',
@@ -1355,7 +1358,7 @@ body.modal-open{overflow:hidden}
         '갤러리는 서울드래곤시티 노보텔 9층에서 사전예약제로 운영됩니다.'
       ],
       note: '분양가·계약 조건은 공식 분양안내와 상담을 통해 확인하시기 바랍니다. (자료 기준 2026.12.19)',
-      site: ''
+      site: './cordia/'
     }
   };
 
@@ -1398,7 +1401,17 @@ body.modal-open{overflow:hidden}
 
     var site = $('#modalSite');
     if (p.site) {
+      var isExternal = /^https?:\/\//i.test(p.site);
       site.href = p.site;
+      if (isExternal) {
+        site.setAttribute('target', '_blank');
+        site.setAttribute('rel', 'noopener');
+        site.innerHTML = '공식 홈페이지 <span aria-hidden="true">↗</span>';
+      } else {
+        site.removeAttribute('target');
+        site.removeAttribute('rel');
+        site.innerHTML = '전용 홈페이지 보기 <span aria-hidden="true">→</span>';
+      }
       site.hidden = false;
     } else {
       site.hidden = true;
