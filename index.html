@@ -201,15 +201,20 @@ img,svg{display:block;max-width:100%}
 .card__hit{position:absolute;inset:0;z-index:2;padding:0;border:0;background:transparent;cursor:pointer}
 .card__hit:focus-visible{outline:2px solid var(--green);outline-offset:-2px}
 
-.card__art{display:flex;flex-direction:column;justify-content:space-between;height:208px;padding:22px 26px 24px;background:var(--green);color:#fff}
-.art__top{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.art__type{display:inline-block;padding:5px 10px;border:1px solid rgba(255,255,255,.34);border-radius:999px;font-size:12.5px;font-weight:700;line-height:1.2;color:#fff}
-.art__photo{font-size:12px;color:rgba(255,255,255,.88)}
-.art__main{margin-top:auto}
+.card__art{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;height:236px;padding:20px 24px 22px;overflow:hidden;background:var(--green-dark);color:#fff}
+.card__art::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(8,26,20,.52) 0%,rgba(8,26,20,.14) 30%,rgba(8,26,20,.16) 52%,rgba(8,26,20,.84) 100%);pointer-events:none}
+.art__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 50%;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.card:hover .art__img{transform:scale(1.045)}
+.card[data-id="parkside"] .art__img{object-position:center 46%}
+.card[data-id="banpo124"] .art__img{object-position:center 52%}
+.card[data-id="cordia"] .art__img{object-position:center 62%}
+.art__top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.art__type{display:inline-block;padding:6px 11px;border:1px solid rgba(255,255,255,.55);border-radius:999px;background:rgba(8,28,21,.48);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);font-size:12.5px;font-weight:700;line-height:1.2;letter-spacing:.01em;color:#fff}
+.art__main{position:relative;z-index:2;margin-top:auto}
 .art__metric{display:flex;align-items:baseline;gap:6px}
-.art__metric strong{font-size:54px;font-weight:700;line-height:1;letter-spacing:-.03em;color:#fff}
-.art__metric span{font-size:18px;font-weight:700;color:rgba(255,255,255,.92)}
-.art__meta{margin-top:9px;font-size:13.5px;line-height:1.5;color:rgba(255,255,255,.9)}
+.art__metric strong{font-size:52px;font-weight:700;line-height:1;letter-spacing:-.03em;color:#fff}
+.art__metric span{font-size:17px;font-weight:700;color:rgba(255,255,255,.95)}
+.art__meta{margin-top:8px;font-size:13.5px;font-weight:700;line-height:1.5;color:rgba(255,255,255,.95);text-shadow:0 1px 8px rgba(0,0,0,.55)}
 
 .card__body{display:flex;flex:1;flex-direction:column;padding:20px 26px 22px}
 .card__badges{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:12px}
@@ -391,12 +396,12 @@ img,svg{display:block;max-width:100%}
 .modal__dialog{position:relative;width:min(880px,100%);max-height:calc(100vh - 48px);overflow-y:auto;border-radius:14px;background:#fff;box-shadow:0 24px 64px rgba(17,19,21,.24);animation:modalIn .2s ease both}
 .modal__close{position:absolute;top:14px;right:14px;z-index:5;width:38px;height:38px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.94);font-family:inherit;font-size:22px;font-weight:700;line-height:1;color:var(--ink);cursor:pointer}
 .modal__close:hover{background:#fff;color:var(--green)}
-.modal__art{background:var(--green)}
-.modal__art .card__art{height:116px;padding:14px 32px 16px}
-.modal__art .art__metric strong{font-size:36px}
+.modal__art{background:var(--green-dark)}
+.modal__art .card__art{height:232px;padding:18px 32px 20px}
+.modal__art .card__art:hover .art__img{transform:none}
+.modal__art .art__metric strong{font-size:38px}
 .modal__art .art__metric span{font-size:15px}
 .modal__art .art__meta{margin-top:5px;font-size:13px}
-.modal__art .art__photo{display:none}
 .modal__body{padding:22px 36px 26px}
 .modal__eyebrow{font-size:13px;font-weight:700;color:var(--green)}
 .modal__title{margin-top:5px;font-size:28px;font-weight:700;line-height:1.3;letter-spacing:-.04em;color:var(--ink)}
@@ -431,6 +436,8 @@ body.modal-open{overflow:hidden}
   -webkit-text-stroke:0.25px rgba(255,255,255,.15);
   text-shadow:0 1px 1px rgba(0,0,0,.06);
 }
+.card__art .art__metric strong{text-shadow:0 2px 16px rgba(0,0,0,.5),0 1px 1px rgba(0,0,0,.06)}
+.card__art .art__metric span{text-shadow:0 1px 10px rgba(0,0,0,.5)}
 .hero__title-em{-webkit-text-stroke-color:rgba(20,77,56,.18)}
 
 /* ---------------------------------------------------------------------
@@ -481,7 +488,8 @@ body.modal-open{overflow:hidden}
   .chips{grid-template-columns:1fr}
   .modal{padding:0;align-items:flex-end}
   .modal__dialog{width:100%;max-height:92vh;border-radius:16px 16px 0 0}
-  .modal__art .card__art{height:120px;padding:14px 20px 16px}
+  .modal__art .card__art{height:168px;padding:14px 20px 16px}
+  .card__art{height:216px}
   .modal__body{padding:20px 20px 26px}
   .modal__title{font-size:24px}
   .modal__specs{grid-template-columns:1fr}
@@ -494,7 +502,7 @@ body.modal-open{overflow:hidden}
   .apply-contact{flex-direction:column;align-items:flex-start;padding:22px}
   .apply-contact > span{text-align:left}
   .footer-grid{grid-template-columns:1fr}
-  .card__art{padding:20px 20px 22px}
+  .card__art{height:204px;padding:20px 20px 22px}
   .card__body{padding:18px 20px 20px}
   .art__metric strong{font-size:48px}
 }
@@ -647,10 +655,10 @@ body.modal-open{overflow:hidden}
       <!-- 01 더 파크사이드 스위트 -->
       <article class="card" data-id="parkside" data-region="yongsan" data-type="officetel">
         <button class="card__hit" type="button" data-open="parkside" aria-label="더 파크사이드 스위트 상세 보기"></button>
-        <div class="card__art" role="img" aria-label="더 파크사이드 스위트 오피스텔 775세대, 전용 53.5~185제곱미터, 현대건설 시공">
+        <div class="card__art">
+          <img class="art__img" src="images/parkside.jpg" alt="더 파크사이드 스위트 단지 야경 항공 조감도" width="1400" height="930" loading="lazy" decoding="async">
           <div class="art__top">
             <span class="art__type">오피스텔</span>
-            <span class="art__photo">현장 사진 준비 중</span>
           </div>
           <div class="art__main">
             <p class="art__metric"><strong>775</strong><span>세대</span></p>
@@ -665,7 +673,7 @@ body.modal-open{overflow:hidden}
           </div>
           <p class="card__loc">서울 용산구 이태원동 · 오피스텔</p>
           <h3 class="card__title">더 파크사이드 스위트<span class="card__en">THE PARKSIDE SUITES</span></h3>
-          <p class="card__desc">용산 유엔사 부지 복합단지. 전용 53.5~185㎡, 오피스텔 775세대의 하이엔드 주거.</p>
+          <p class="card__desc">용산 유엔사 부지 복합단지. 전용 53.5~185㎡, 오피스텔 775세대. 단지 안에 <strong>신세계백화점(신세계 리테일 몰)</strong>과 로즈우드 서울이 함께 조성됩니다.</p>
           <dl class="card__specs">
             <div><dt>규모</dt><dd>오피스텔 775세대</dd></div>
             <div><dt>전용면적</dt><dd>53.5~185㎡</dd></div>
@@ -674,6 +682,7 @@ body.modal-open{overflow:hidden}
           </dl>
           <div class="card__tags">
             <span class="card__tag">유엔사 부지</span>
+            <span class="card__tag">신세계백화점(신세계 리테일 몰)</span>
             <span class="card__tag">로즈우드 서울 어메니티</span>
           </div>
           <div class="card__foot">
@@ -693,10 +702,10 @@ body.modal-open{overflow:hidden}
       <!-- 02 더클라브60 워크앤 스테이 여의도 -->
       <article class="card" data-id="clav60" data-region="yeouido" data-type="officetel">
         <button class="card__hit" type="button" data-open="clav60" aria-label="더클라브60 워크앤 스테이 여의도 상세 보기"></button>
-        <div class="card__art" role="img" aria-label="더클라브60 워크앤 스테이 여의도 오피스텔 60실, 전용 31~84제곱미터, 5개 타입">
+        <div class="card__art">
+          <img class="art__img" src="images/clav60.jpg" alt="더클라브60 워크앤 스테이 여의도 야경 항공 투시도" width="1100" height="701" loading="lazy" decoding="async">
           <div class="art__top">
             <span class="art__type">오피스텔</span>
-            <span class="art__photo">현장 사진 준비 중</span>
           </div>
           <div class="art__main">
             <p class="art__metric"><strong>60</strong><span>실</span></p>
@@ -738,10 +747,10 @@ body.modal-open{overflow:hidden}
       <!-- 03 디에이치 반포124 -->
       <article class="card" data-id="banpo124" data-region="gangnam" data-type="apartment">
         <button class="card__hit" type="button" data-open="banpo124" aria-label="디에이치 반포124 상세 보기"></button>
-        <div class="card__art" role="img" aria-label="디에이치 반포124 아파트 총 5,007가구, 일반분양 1,801가구, 50개 동">
+        <div class="card__art">
+          <img class="art__img" src="images/banpo124.jpg" alt="디에이치 반포124 단지 석양 조감도" width="2000" height="677" loading="lazy" decoding="async">
           <div class="art__top">
             <span class="art__type">아파트</span>
-            <span class="art__photo">현장 사진 준비 중</span>
           </div>
           <div class="art__main">
             <p class="art__metric"><strong>5,007</strong><span>가구</span></p>
@@ -783,10 +792,10 @@ body.modal-open{overflow:hidden}
       <!-- 04 코르디아 용산 -->
       <article class="card" data-id="cordia" data-region="yongsan" data-type="officetel">
         <button class="card__hit" type="button" data-open="cordia" aria-label="코르디아 용산 상세 보기"></button>
-        <div class="card__art" role="img" aria-label="코르디아 용산 오피스텔 88실, 전용 66.89~273.66제곱미터, 서울드래곤시티 호텔식 운영">
+        <div class="card__art">
+          <img class="art__img" src="images/cordia.jpg" alt="코르디아 용산과 서울드래곤시티 야경 투시도" width="1600" height="1006" loading="lazy" decoding="async">
           <div class="art__top">
             <span class="art__type">오피스텔</span>
-            <span class="art__photo">현장 사진 준비 중</span>
           </div>
           <div class="art__main">
             <p class="art__metric"><strong>88</strong><span>실</span></p>
@@ -853,7 +862,7 @@ body.modal-open{overflow:hidden}
       </div>
     </div>
 
-    <p class="section-note">※ 현장 정보는 2026.12.19 기준 공개 자료 및 언론 보도를 정리한 것으로, 실제 분양가·잔여 호실·분양 조건은 상담 전 확인이 필요합니다. 카드 상단은 현장 사진 교체 전까지 주요 지표를 담은 블록으로 대체했습니다.</p>
+    <p class="section-note">※ 현장 정보는 2026.12.19 기준 공개 자료 및 언론 보도를 정리한 것으로, 실제 분양가·잔여 호실·분양 조건은 상담 전 확인이 필요합니다. 카드 상단 이미지는 사업 주체가 공개한 투시도·조감도(CG)로, 실제 시공·외관과 다를 수 있습니다.</p>
   </div>
 </section>
 
@@ -953,7 +962,7 @@ body.modal-open{overflow:hidden}
           </tr>
           <tr>
             <th scope="row">입지 · 특징</th>
-            <td class="col-featured">유엔사 부지 복합단지 · 용산공원·남산 생활권 · 로즈우드 서울 어메니티</td>
+              <td class="col-featured">유엔사 부지 복합단지 · 용산공원·남산 생활권 · 신세계백화점(신세계 리테일 몰) · 로즈우드 서울 어메니티</td>
             <td>9호선 국회의사당역 인근 여의도 업무지구 · 압구정 라운지 · 법인 수요 특화</td>
             <td>반포주공1단지 재건축 50개 동 대단지 · 논현역 갤러리(반포동 707-5)</td>
             <td>용산역·서울드래곤시티 인접 · 호텔식 커뮤니티(인피니티 풀) · 88실 한정</td>
@@ -1111,7 +1120,7 @@ body.modal-open{overflow:hidden}
     </div>
 
     <div class="footer-legal">
-      <p>본 페이지는 정보 제공 목적의 비교 정리로, 분양 권유 및 계약의 당사자가 아닙니다. 분양가·잔여 호실·계약 조건 등은 사업 주체의 공식 공고와 상담을 통해 확인하시기 바랍니다. 카드 상단의 지표 블록은 실제 외관·CG가 아닙니다.</p>
+      <p>본 페이지는 정보 제공 목적의 비교 정리로, 분양 권유 및 계약의 당사자가 아닙니다. 분양가·잔여 호실·계약 조건 등은 사업 주체의 공식 공고와 상담을 통해 확인하시기 바랍니다. 카드 상단 이미지는 사업 주체가 공개한 투시도·조감도(CG)로 실제 시공·외관과 다를 수 있습니다.</p>
       <p class="footer-copy">© 2026 HIGHSELECT. All rights reserved.</p>
     </div>
   </div>
@@ -1253,10 +1262,10 @@ body.modal-open{overflow:hidden}
       eyebrow: '용산 · 오피스텔 · 추천 현장',
       title: '더 파크사이드 스위트',
       en: 'THE PARKSIDE SUITES',
-      summary: '서울 용산구 이태원동 유엔사 부지에 들어서는 복합단지의 하이엔드 오피스텔입니다. 전용 53.5~185㎡, 오피스텔 775세대로 계획되어 있습니다.',
+      summary: '서울 용산구 이태원동 유엔사 부지에 들어서는 복합단지의 하이엔드 오피스텔입니다. 전용 53.5~185㎡, 오피스텔 775세대로 계획되어 있으며, 단지 안에는 신세계백화점(신세계 리테일 몰)과 로즈우드 서울이 함께 조성될 예정입니다.',
       specs: [
         ['위치', '서울 용산구 이태원동 22-34 일대 (유엔사 부지)'],
-        ['유형', '오피스텔 (복합단지)'],
+        ['유형', '오피스텔 (복합단지 · 신세계백화점(신세계 리테일 몰)·로즈우드 서울 포함)'],
         ['규모', '오피스텔 775세대'],
         ['전용면적', '53.5~185㎡'],
         ['시공', '현대건설'],
@@ -1265,6 +1274,7 @@ body.modal-open{overflow:hidden}
         ['토지거래허가구역', '오피스텔은 허가 비대상 (지번별 확인 필요)']
       ],
       points: [
+        '단지 안에 신세계백화점이 직접 운영하는 프리미엄 쇼핑·라이프스타일 몰, 신세계백화점(신세계 리테일 몰)이 조성될 예정입니다.',
         '용산공원·남산을 낀 유엔사 부지 복합단지로, 로즈우드 서울 운영 어메니티가 소개됩니다.',
         '전용 53.5~185㎡로 소형부터 대형까지 폭넓은 면적대를 구성합니다.',
         '용산 민간택지이지만 오피스텔은 분양가상한제 적용 대상이 아닙니다.',
