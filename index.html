@@ -306,6 +306,29 @@ img,svg{display:block;max-width:100%}
 .table-notes{display:grid;gap:6px;margin-top:20px;font-size:12.5px;line-height:1.7;color:var(--muted)}
 .table-notes b{font-weight:700;color:var(--green);margin-right:2px}
 
+/* Mobile 2-site compare (v0.13) */
+.compare-m{display:none}
+.compare-m__picks{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:6px;margin-bottom:10px}
+.compare-m__pick{display:flex;flex-direction:column;gap:4px;min-width:0}
+.compare-m__pick-label{font-size:11.5px;font-weight:700;letter-spacing:.04em;line-height:1.2;color:var(--green)}
+.compare-m__select{width:100%;height:40px;padding:0 26px 0 10px;border:1px solid var(--gray-300);border-radius:8px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23144d38' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 10px center/10px 6px;font-family:inherit;font-size:13px;font-weight:700;color:var(--ink);text-overflow:ellipsis;appearance:none;-webkit-appearance:none;cursor:pointer}
+.compare-m__select:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.compare-m__vs{display:inline-flex;align-items:center;justify-content:center;width:26px;height:40px;font-size:11px;font-weight:700;letter-spacing:.02em;color:var(--muted)}
+.compare-m__table{overflow:hidden;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
+.compare-m__heads{display:grid;grid-template-columns:1fr 1fr;background:var(--green)}
+.compare-m__head{display:flex;flex-direction:column;gap:2px;padding:9px 12px;min-width:0;color:#fff}
+.compare-m__head + .compare-m__head{border-left:1px solid rgba(255,255,255,.2)}
+.compare-m__head b{font-size:11px;font-weight:700;letter-spacing:.06em;line-height:1.2;color:rgba(255,255,255,.84)}
+.compare-m__head span{font-size:13.5px;font-weight:700;line-height:1.35;word-break:keep-all}
+.compare-m__item + .compare-m__item{border-top:1px solid var(--line-soft)}
+.compare-m__label{margin:0;padding:5px 12px 6px;background:var(--gray-50);border-bottom:1px solid var(--line-soft);font-size:11.5px;font-weight:700;letter-spacing:.02em;line-height:1.3;color:var(--muted)}
+.compare-m__vals{display:grid;grid-template-columns:1fr 1fr}
+.compare-m__val{padding:8px 12px 9px;min-width:0;font-size:12.5px;line-height:1.5;color:var(--text);word-break:keep-all}
+.compare-m__val + .compare-m__val{border-left:1px solid var(--line-soft)}
+.compare-m__val strong{display:block;font-weight:700;color:var(--ink)}
+.compare-m__val small{display:block;margin-top:1px;font-size:11.5px;line-height:1.45;color:var(--muted)}
+.compare-m__note{margin-top:8px;font-size:11.5px;line-height:1.55;color:var(--muted)}
+
 /* Simulator CTA */
 .sim-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;margin-top:28px;padding:22px 26px;border:1px solid var(--line);border-left:3px solid var(--green);border-radius:var(--radius);background:#fff}
 .sim-cta__copy{min-width:0}
@@ -497,13 +520,16 @@ body.modal-open{overflow:hidden}
   .hero__stat{border-left:0;padding-left:0}
   .hero__stat:nth-child(even){padding-left:18px;border-left:1px solid var(--line)}
   .cards{grid-template-columns:1fr}
-  .insights-grid{grid-template-columns:1fr}
+  .insights-grid{grid-template-columns:1fr;gap:14px}
+  .insight-card{padding:18px 18px 18px}
+  .insight-card__title{font-size:18px}
   .faq-grid{grid-template-columns:1fr}
   .pillars{grid-template-columns:1fr;gap:18px}
   .section-head{flex-direction:column;align-items:flex-start;gap:0}
   .filter-bar{padding:10px 12px}
   .filter-tools{width:100%;justify-content:space-between}
-  .table-hint{display:block}
+  .table-hint,.table-wrap,.compare-top .table-legend{display:none}
+  .compare-m{display:block}
   .form-card{padding:24px 20px 22px}
   .form__row{grid-template-columns:1fr;gap:0}
   .chips{grid-template-columns:1fr}
@@ -541,19 +567,40 @@ body.modal-open{overflow:hidden}
 .insight-card__no{font-size:13px;font-weight:700;color:var(--green)}
 .insight-card__cat{padding:5px 9px;border-radius:4px;background:var(--green-tint);font-size:12px;font-weight:700;line-height:1.2;color:var(--green)}
 .insight-card__title{margin-top:2px;font-size:19px;font-weight:700;line-height:1.42;letter-spacing:-.03em;color:var(--ink);-webkit-text-stroke:0.25px rgba(17,19,21,.18);text-shadow:0 1px 1px rgba(0,0,0,.06)}
-.insight-card__dek{font-size:14px;line-height:1.68;color:#4a5058}
+.insight-card__dek{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:14px;line-height:1.66;color:#4a5058}
 .insight-card__more{margin-top:auto;padding-top:8px;font-size:13.5px;font-weight:700;color:var(--green)}
 .insight-card__more i{font-style:normal}
+@media (max-width:760px){
+  .insights-grid{grid-template-columns:1fr;gap:14px}
+  .insight-card{padding:18px 18px 18px}
+  .insight-card__title{font-size:18px}
+}
 
 /* ---------------------------------------------------------------------
    FAQ (v0.12)
    --------------------------------------------------------------------- */
-.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.faq-item{padding:20px 22px;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
-.faq-item__q{position:relative;padding-left:26px;font-size:16px;font-weight:700;line-height:1.5;letter-spacing:-.02em;color:var(--ink)}
-.faq-item__q::before{content:"Q.";position:absolute;left:0;top:0;font-size:15px;font-weight:700;color:var(--green)}
-.faq-item__a{position:relative;margin-top:8px;padding-left:26px;font-size:14.5px;line-height:1.72;color:#4a5058}
-.faq-item__a::before{content:"A.";position:absolute;left:0;top:0;font-size:14px;font-weight:700;color:var(--green)}
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.faq-item{border:1px solid var(--line);border-radius:var(--radius);background:#fff;overflow:hidden;transition:border-color .15s}
+.faq-item[open]{border-color:#b4c9c0}
+.faq-item summary{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:16px 18px;cursor:pointer;list-style:none;font-size:16px;font-weight:700;line-height:1.5;letter-spacing:-.02em;color:var(--ink)}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary:focus-visible{outline:2px solid var(--green);outline-offset:-2px}
+.faq-item__qt{position:relative;flex:1 1 auto;min-width:0;padding-left:24px;word-break:keep-all}
+.faq-item__qt::before{content:"Q.";position:absolute;left:0;top:0;font-size:15px;font-weight:700;color:var(--green)}
+.faq-item summary::after{content:"+";flex:none;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;margin-top:1px;border-radius:50%;background:var(--green-tint);color:var(--green);font-size:16px;font-weight:700;line-height:1}
+.faq-item[open] summary::after{content:"−"}
+.faq-item__a{position:relative;padding:0 18px 18px 42px;font-size:14.5px;line-height:1.72;color:#4a5058}
+.faq-item__a::before{content:"A.";position:absolute;left:18px;top:0;font-size:14px;font-weight:700;color:var(--green)}
+.faq-item__a p{margin:0}
+@media (max-width:760px){
+  .faq-grid{grid-template-columns:1fr;gap:8px}
+  .faq-item summary{padding:13px 14px;font-size:14.5px;line-height:1.5;gap:10px}
+  .faq-item__qt{padding-left:22px}
+  .faq-item__qt::before{font-size:14px}
+  .faq-item summary::after{width:20px;height:20px;font-size:15px}
+  .faq-item__a{padding:0 14px 14px 36px;font-size:14.5px;line-height:1.68}
+  .faq-item__a::before{left:14px;font-size:14px}
+}
 .footer-legal .footer-org{font-weight:700;color:rgba(255,255,255,.92)}
 
 /* ===== Front-end protection (parkside-suites 동일 수준) ===== */
@@ -563,7 +610,7 @@ input,textarea,select,option,label,[contenteditable="true"]{-webkit-user-select:
 input,textarea,select,option{-webkit-user-drag:auto}
 </style>
 <link rel="stylesheet" href="assets/gallery.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://highselect.co.kr/#organization", "name": "하이셀렉트 HIGHSELECT", "alternateName": ["하이셀렉트", "HIGHSELECT"], "url": "https://highselect.co.kr/", "logo": {"@type": "ImageObject", "url": "https://highselect.co.kr/images/logo-highselect.png", "width": 512, "height": 512}, "founder": {"@type": "Person", "name": "이민우"}, "telephone": "+82-1800-1887", "contactPoint": {"@type": "ContactPoint", "telephone": "+82-1800-1887", "contactType": "customer service", "areaServed": "KR", "availableLanguage": "ko"}, "description": "서울 핵심 입지(용산·강남·서초·여의도)의 하이엔드 주거·오피스텔 분양 현장을 규모·규제·입지·취득 체크포인트까지 비교하는 정보 서비스입니다."}, {"@type": "WebSite", "@id": "https://highselect.co.kr/#website", "name": "하이셀렉트 HIGHSELECT", "alternateName": "하이셀렉트", "url": "https://highselect.co.kr/", "inLanguage": "ko-KR", "publisher": {"@id": "https://highselect.co.kr/#organization"}}, {"@type": "LocalBusiness", "@id": "https://highselect.co.kr/#business", "name": "하이셀렉트 HIGHSELECT", "url": "https://highselect.co.kr/", "telephone": "+82-1800-1887", "image": "https://highselect.co.kr/images/logo-highselect.png", "description": "서울 핵심 입지 하이엔드 분양 4개 현장 비교와 1:1 방문·조건 상담 안내를 제공하는 분양 정보 서비스입니다.", "areaServed": {"@type": "AdministrativeArea", "name": "서울특별시"}, "knowsLanguage": "ko"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "하이셀렉트는 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "하이셀렉트(HIGHSELECT)는 서울 핵심 입지(용산·강남·서초·여의도)의 하이엔드 주거·오피스텔 분양 현장 4곳을 규모·규제·입지·취득 체크포인트까지 한눈에 비교하는 정보 서비스입니다."}}, {"@type": "Question", "name": "어떤 현장을 비교하나요?", "acceptedAnswer": {"@type": "Answer", "text": "더 파크사이드 스위트(용산), 더클라브60 워크앤 스테이 여의도(여의도), 디에이치 반포124(강남·서초), 코르디아 용산(용산) 4개 현장을 비교합니다. 자료 기준일은 2026.12.19입니다."}}, {"@type": "Question", "name": "분양가와 잔여 호실 정보는 어떻게 확인하나요?", "acceptedAnswer": {"@type": "Answer", "text": "각 현장 카드와 상세 모달, 핵심 비교표에서 분양가·규모·규제·취득 체크포인트를 확인할 수 있습니다. 분양가·잔여 호실·계약 조건은 사업 주체의 공식 공고와 상담을 통해 최종 확인하시기 바랍니다."}}, {"@type": "Question", "name": "내 자금과 규제 조건에 맞는 현장은 어떻게 찾나요?", "acceptedAnswer": {"@type": "Answer", "text": "자금·규제 시뮬레이터에서 매입 명의, 가용 자기자본, 주요 목적, 규제 선호 4가지 조건을 고르면 4개 현장의 적합도 순위와 계약금·중도금·잔금 시점별 필요 자기자본을 확인할 수 있습니다."}}, {"@type": "Question", "name": "방문 예약과 1:1 상담은 어떻게 신청하나요?", "acceptedAnswer": {"@type": "Answer", "text": "메인 페이지의 '방문 예약 · 1:1 상담 신청' 섹션에서 성명·연락처·관심 현장을 남기고 개인정보 수집·이용에 동의하면 접수됩니다. 담당자가 확인 후 방문 예약과 1:1 상담 일정을 안내드립니다."}}, {"@type": "Question", "name": "하이셀렉트는 분양 계약의 당사자인가요?", "acceptedAnswer": {"@type": "Answer", "text": "아닙니다. 하이셀렉트는 정보 제공 목적의 비교 정리 서비스이며 분양 권유 및 계약의 당사자가 아닙니다. 분양가·잔여 호실·계약 조건은 사업 주체의 공식 공고와 상담으로 확인하시기 바랍니다."}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://highselect.co.kr/#organization", "name": "하이셀렉트 HIGHSELECT", "alternateName": ["하이셀렉트", "HIGHSELECT"], "url": "https://highselect.co.kr/", "logo": {"@type": "ImageObject", "url": "https://highselect.co.kr/images/logo-highselect.png", "width": 512, "height": 512}, "founder": {"@type": "Person", "name": "이민우"}, "telephone": "+82-1800-1887", "contactPoint": {"@type": "ContactPoint", "telephone": "+82-1800-1887", "contactType": "customer service", "areaServed": "KR", "availableLanguage": "ko"}, "description": "서울 핵심 입지(용산·강남·서초·여의도)의 하이엔드 주거·오피스텔 분양 현장을 규모·규제·입지·취득 체크포인트까지 비교하는 정보 서비스입니다."}, {"@type": "WebSite", "@id": "https://highselect.co.kr/#website", "name": "하이셀렉트 HIGHSELECT", "alternateName": "하이셀렉트", "url": "https://highselect.co.kr/", "inLanguage": "ko-KR", "publisher": {"@id": "https://highselect.co.kr/#organization"}}, {"@type": "LocalBusiness", "@id": "https://highselect.co.kr/#business", "name": "하이셀렉트 HIGHSELECT", "url": "https://highselect.co.kr/", "telephone": "+82-1800-1887", "image": "https://highselect.co.kr/images/logo-highselect.png", "description": "서울 핵심 입지 하이엔드 분양 4개 현장 비교와 1:1 방문·조건 상담 안내를 제공하는 분양 정보 서비스입니다.", "areaServed": {"@type": "AdministrativeArea", "name": "서울특별시"}, "knowsLanguage": "ko"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "하이셀렉트는 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "서울 핵심 입지(용산·강남·서초·여의도) 하이엔드 분양 현장 4곳을 규모·규제·입지·취득까지 한눈에 비교하는 서비스입니다."}}, {"@type": "Question", "name": "어떤 현장을 비교하나요?", "acceptedAnswer": {"@type": "Answer", "text": "더 파크사이드 스위트·더클라브60 워크앤 스테이 여의도·디에이치 반포124·코르디아 용산 4개 현장입니다. 자료 기준일은 2026.12.19입니다."}}, {"@type": "Question", "name": "분양가와 잔여 호실 정보는 어떻게 확인하나요?", "acceptedAnswer": {"@type": "Answer", "text": "현장 카드·상세 모달·핵심 비교표에서 분양가·규모·규제를 확인할 수 있습니다. 잔여 호실·계약 조건은 공식 공고와 상담으로 최종 확인하세요."}}, {"@type": "Question", "name": "내 자금과 규제 조건에 맞는 현장은 어떻게 찾나요?", "acceptedAnswer": {"@type": "Answer", "text": "자금·규제 시뮬레이터에서 명의·자기자본·목적·규제 선호 4가지 조건을 고르면 4개 현장 적합도와 계약금·중도금·잔금 필요 자기자본이 나옵니다."}}, {"@type": "Question", "name": "방문 예약과 1:1 상담은 어떻게 신청하나요?", "acceptedAnswer": {"@type": "Answer", "text": "'방문 예약 · 1:1 상담 신청' 섹션에서 성명·연락처·관심 현장을 남기고 개인정보 수집·이용에 동의하면 접수됩니다. 담당자가 확인 후 일정을 안내합니다."}}, {"@type": "Question", "name": "하이셀렉트는 분양 계약의 당사자인가요?", "acceptedAnswer": {"@type": "Answer", "text": "아닙니다. 정보 제공 목적의 비교 서비스이며 분양 권유·계약의 당사자가 아닙니다. 계약 조건은 공식 공고와 상담으로 확인하세요."}}]}]}</script>
 </head>
 <body>
 
@@ -975,6 +1022,79 @@ input,textarea,select,option{-webkit-user-drag:auto}
 
     <p class="table-hint" aria-hidden="true">좌우로 밀어서 4개 현장을 비교할 수 있습니다.</p>
 
+    <div class="compare-m" id="compareMobile" aria-label="모바일 2현장 비교">
+      <div class="compare-m__picks">
+        <label class="compare-m__pick">
+          <span class="compare-m__pick-label">현장 A</span>
+          <select class="compare-m__select" id="compareSelA">
+            <option value="parkside" selected>더 파크사이드 스위트</option>
+            <option value="clav60">더클라브60 여의도</option>
+            <option value="banpo124">디에이치 반포124</option>
+            <option value="cordia">코르디아 용산</option>
+          </select>
+        </label>
+        <span class="compare-m__vs" aria-hidden="true">VS</span>
+        <label class="compare-m__pick">
+          <span class="compare-m__pick-label">현장 B</span>
+          <select class="compare-m__select" id="compareSelB">
+            <option value="parkside">더 파크사이드 스위트</option>
+            <option value="clav60">더클라브60 여의도</option>
+            <option value="banpo124">디에이치 반포124</option>
+            <option value="cordia" selected>코르디아 용산</option>
+          </select>
+        </label>
+      </div>
+      <div class="compare-m__table" id="compareMobileTable">
+        <div class="compare-m__heads">
+          <div class="compare-m__head"><b>현장 A</b><span id="compareHeadA">더 파크사이드 스위트</span></div>
+          <div class="compare-m__head"><b>현장 B</b><span id="compareHeadB">코르디아 용산</span></div>
+        </div>
+        <div class="compare-m__item">
+          <p class="compare-m__label">위치 · 유형</p>
+          <div class="compare-m__vals">
+            <div class="compare-m__val" data-compare="a" data-field="loc"><strong>용산 · 오피스텔</strong></div>
+            <div class="compare-m__val" data-compare="b" data-field="loc"><strong>용산 · 오피스텔</strong></div>
+          </div>
+        </div>
+        <div class="compare-m__item">
+          <p class="compare-m__label">세대수 · 면적</p>
+          <div class="compare-m__vals">
+            <div class="compare-m__val" data-compare="a" data-field="scale"><strong>775실 · 53.5~185㎡</strong></div>
+            <div class="compare-m__val" data-compare="b" data-field="scale"><strong>88실 · 66.89~273.66㎡</strong></div>
+          </div>
+        </div>
+        <div class="compare-m__item">
+          <p class="compare-m__label">분양가</p>
+          <div class="compare-m__vals">
+            <div class="compare-m__val" data-compare="a" data-field="price"><strong>29.8억~185억 원</strong><small>부가세 포함</small></div>
+            <div class="compare-m__val" data-compare="b" data-field="price"><strong>28.1억~253.0억 원</strong><small>VAT 포함 · 등급별 상이</small></div>
+          </div>
+        </div>
+        <div class="compare-m__item">
+          <p class="compare-m__label">입주 · 일정</p>
+          <div class="compare-m__vals">
+            <div class="compare-m__val" data-compare="a" data-field="movein"><strong>2027년 6월 예정</strong></div>
+            <div class="compare-m__val" data-compare="b" data-field="movein"><strong>갤러리 사전예약제</strong><small>노보텔 9층</small></div>
+          </div>
+        </div>
+        <div class="compare-m__item">
+          <p class="compare-m__label">세무 · 규제 핵심</p>
+          <div class="compare-m__vals">
+            <div class="compare-m__val" data-compare="a" data-field="tax"><strong>분상제·토허제 제외</strong><small>취득세 4.6%</small></div>
+            <div class="compare-m__val" data-compare="b" data-field="tax"><strong>분상제·토허제 제외</strong><small>취득세 4.6%</small></div>
+          </div>
+        </div>
+        <div class="compare-m__item">
+          <p class="compare-m__label">계약 조건 핵심</p>
+          <div class="compare-m__vals">
+            <div class="compare-m__val" data-compare="a" data-field="contract"><strong>계약 전 명의 설계</strong><small>계약 후 공동명의 불가</small></div>
+            <div class="compare-m__val" data-compare="b" data-field="contract"><strong>계약금 10% · 중도금 60% 무이자</strong><small>잔금 30% · 상담 확인</small></div>
+          </div>
+        </div>
+      </div>
+      <p class="compare-m__note">표기 조건은 각 현장 안내·보도 기준이며, 실제 분양가·계약 조건은 공식 공고와 상담으로 확인하시기 바랍니다.</p>
+    </div>
+
     <div class="table-wrap" tabindex="0" role="region" aria-label="현장 핵심 비교표, 좌우 스크롤 가능">
       <table class="compare-table">
         <caption class="sr-only">더 파크사이드 스위트, 더클라브60 워크앤 스테이 여의도, 디에이치 반포124, 코르디아 용산 핵심 비교표</caption>
@@ -1012,7 +1132,7 @@ input,textarea,select,option{-webkit-user-drag:auto}
             <td class="col-featured">오피스텔 <span class="cell-strong">775세대</span></td>
             <td>오피스텔 <span class="cell-strong">60실</span><span class="cell-note">전용 31~84㎡ · 5개 타입</span></td>
             <td><span class="cell-strong">총 5,007가구</span><span class="cell-note">일반분양 1,801가구 · 50개 동</span></td>
-            <td>오피스텔 <span class="cell-strong">88실</span><span class="cell-note">프리미어·스위트·펜트하우스 4개 등급</span></td>
+            <td>오피스텔 <span class="cell-strong">88실</span><span class="cell-note">프리미어~펜트하우스 4개 등급</span></td>
           </tr>
           <tr>
             <th scope="row">전용면적</th>
@@ -1039,35 +1159,35 @@ input,textarea,select,option{-webkit-user-drag:auto}
             <th scope="row">입주 · 일정</th>
             <td class="col-featured"><span class="cell-strong">2027년 6월 입주 예정</span></td>
             <td><span class="cell-strong">2028년 2월 예정 *</span></td>
-            <td><span class="cell-strong">입주자모집공고 연기 (내년 1월 예상)</span><span class="cell-note">2026.12.18 기준 3차 연기 · 입주 2027.12 예정</span></td>
+            <td><span class="cell-strong">입주자모집공고 3차 연기</span><span class="cell-note">내년 1월 예상 · 입주 2027.12 예정</span></td>
             <td><span class="cell-strong">갤러리 사전예약제</span><span class="cell-note">노보텔 9층</span></td>
           </tr>
           <tr>
             <th scope="row">분양가상한제</th>
             <td class="col-featured"><span class="tag tag--off">제외</span><span class="cell-note">오피스텔 — 분상제 대상 아님</span></td>
             <td><span class="tag tag--off">제외</span><span class="cell-note">오피스텔 — 영등포구 민간택지 미적용</span></td>
-            <td><span class="tag tag--on">적용</span><span class="cell-note">서초 민간택지 · 3.3㎡당 9,768만 원 확정 †</span></td>
+            <td><span class="tag tag--on">적용</span><span class="cell-note">서초 민간택지 · 3.3㎡당 9,768만 원 †</span></td>
             <td><span class="tag tag--off">제외</span><span class="cell-note">오피스텔 — 분상제 대상 아님</span></td>
           </tr>
           <tr>
             <th scope="row">토지거래<br>허가구역</th>
-            <td class="col-featured"><span class="tag tag--off">허가 비대상</span><span class="cell-note">서울 전역 지정 연장 · 오피스텔은 비주택으로 제외 ‡</span></td>
-            <td><span class="tag tag--off">허가 비대상</span><span class="cell-note">서울 전역 지정 연장 · 오피스텔은 비주택으로 제외 ‡</span></td>
-            <td><span class="tag tag--warn">대상 아파트</span><span class="cell-note">서울 전역 연장(2027.06.30) · 최초 분양계약은 비대상, 분양권 전매는 허가 대상</span></td>
-            <td><span class="tag tag--off">허가 비대상</span><span class="cell-note">서울 전역 지정 연장 · 오피스텔은 비주택으로 제외 ‡</span></td>
+            <td class="col-featured"><span class="tag tag--off">허가 비대상</span><span class="cell-note">서울 전역 연장 · 오피스텔 비주택 제외 ‡</span></td>
+            <td><span class="tag tag--off">허가 비대상</span><span class="cell-note">서울 전역 연장 · 오피스텔 비주택 제외 ‡</span></td>
+            <td><span class="tag tag--warn">대상 아파트</span><span class="cell-note">서울 전역 연장(2027.06.30) · 최초 계약 비대상, 분양권 전매 허가</span></td>
+            <td><span class="tag tag--off">허가 비대상</span><span class="cell-note">서울 전역 연장 · 오피스텔 비주택 제외 ‡</span></td>
           </tr>
           <tr>
             <th scope="row">입지 · 특징</th>
-              <td class="col-featured">유엔사 부지 복합단지 · 용산공원·남산 생활권 · 신세계백화점(신세계 리테일 몰) · 로즈우드 서울 어메니티</td>
+              <td class="col-featured">유엔사 부지 복합단지 · 신세계백화점(신세계 리테일 몰) · 로즈우드 서울 · 용산공원·남산</td>
             <td>9호선 국회의사당역 인근 여의도 업무지구 · 압구정 라운지 · 법인 수요 특화</td>
-            <td>반포주공1단지 재건축 50개 동 대단지 · 논현역 갤러리(반포동 707-5)</td>
+            <td>반포주공1단지 재건축 50개 동 · 논현역 갤러리(반포동 707-5)</td>
             <td>용산역·서울드래곤시티 인접 · 호텔식 커뮤니티(인피니티 풀) · 88실 한정</td>
           </tr>
           <tr>
             <th scope="row">취득세 · 명의<br>체크포인트</th>
-            <td class="col-featured">오피스텔 취득세 4.6% · 계약 전 명의 설계(계약 후 공동명의 변경 불가) · 법인 취득 세제 검토</td>
+            <td class="col-featured">오피스텔 취득세 4.6% · 계약 전 명의 설계(계약 후 공동명의 변경 불가) · 법인 세제 검토</td>
             <td>오피스텔 취득세 4.6% · 법인 취득 시 세제·자금 검토 · 전매 가능(보도 기준)</td>
-            <td>9억 초과 주택 취득세 3.3%(3% + 지방교육세 0.3%, 85㎡ 초과 시 농특세 0.2% 추가) · 다주택·대출 규제 확인</td>
+            <td>9억 초과 주택 취득세 3.3%(3% + 지방교육세 0.3%, 85㎡ 초과 농특세 0.2% 추가) · 다주택·대출 규제 확인</td>
             <td>오피스텔 취득세 4.6% · 계약금 10%·중도금 60% 무이자·잔금 30%(상담 확인) · 명의 검토</td>
           </tr>
         </tbody>
@@ -1110,25 +1230,25 @@ input,textarea,select,option{-webkit-user-drag:auto}
       <a class="insight-card" href="./insights/parkside-suites.html">
         <div class="insight-card__top"><span class="insight-card__no">01</span><span class="insight-card__cat">용산·강북</span></div>
         <h3 class="insight-card__title">더 파크사이드 스위트 — 29.8억의 문턱, 그 너머의 유엔사 부지</h3>
-        <p class="insight-card__dek">취득세 4.6%, 중도금 60% 무이자의 끝에 오는 잔금. 높은 문턱을 먼저 짚고도 이 현장이 대체재가 없는 이유를 설명합니다.</p>
+        <p class="insight-card__dek">취득세 4.6%·중도금 60% 무이자, 그 끝에 오는 잔금까지 숫자로 정리했습니다.</p>
         <span class="insight-card__more">칼럼 읽기 <i aria-hidden="true">→</i></span>
       </a>
       <a class="insight-card" href="./insights/dh-banpo124.html">
         <div class="insight-card__top"><span class="insight-card__no">02</span><span class="insight-card__cat">강남·서초</span></div>
         <h3 class="insight-card__title">디에이치 반포 124 — ‘로또 청약’이라는 말 뒤의 세 가지 계산</h3>
-        <p class="insight-card__dek">분상제 3.3㎡당 9,768만 원, 84㎡ 약 33.4억. 토허제·실거주 의무·3차 연기까지, 청약 전에 계산해야 할 숫자를 정리했습니다.</p>
+        <p class="insight-card__dek">3.3㎡당 9,768만 원, 84㎡ 약 33.4억. 토허제·3차 연기까지 청약 전 계산.</p>
         <span class="insight-card__more">칼럼 읽기 <i aria-hidden="true">→</i></span>
       </a>
       <a class="insight-card" href="./insights/the-clav60.html">
         <div class="insight-card__top"><span class="insight-card__no">03</span><span class="insight-card__cat">세무·규제·전략</span></div>
         <h3 class="insight-card__title">더클라브 60 — 2,000만 원 바우처와 60실, 실익으로 계산했습니다</h3>
-        <p class="insight-card__dek">참고 분양가 10.6억~28.3억 원(VAT 별도). 바우처·1년 무상 서비스·중도금 40% 무이자는 실질 가격을 얼마나 낮춰 줄까요.</p>
+        <p class="insight-card__dek">10.6억~28.3억 원(VAT 별도). 바우처·중도금 무이자까지 실질 부담으로 계산.</p>
         <span class="insight-card__more">칼럼 읽기 <i aria-hidden="true">→</i></span>
       </a>
       <a class="insight-card" href="./insights/cordia-yongsan.html">
         <div class="insight-card__top"><span class="insight-card__no">04</span><span class="insight-card__cat">용산·강북</span></div>
         <h3 class="insight-card__title">코르디아 용산 — 28.1억부터 253.0억, 아홉 배 차이를 같은 잣대로 보면 안 됩니다</h3>
-        <p class="insight-card__dek">서울드래곤시티 직영 88실. 프리미어·스위트·펜트하우스가 사실상 다른 시장인 이유와 서비스 유지비를 짚습니다.</p>
+        <p class="insight-card__dek">서울드래곤시티 직영 88실. 등급마다 다른 시장과 서비스 유지비를 짚었습니다.</p>
         <span class="insight-card__more">칼럼 읽기 <i aria-hidden="true">→</i></span>
       </a>
     </div>
@@ -1245,30 +1365,30 @@ input,textarea,select,option{-webkit-user-drag:auto}
       </div>
     </div>
     <div class="faq-grid">
-      <article class="faq-item">
-        <h3 class="faq-item__q">하이셀렉트는 무엇인가요?</h3>
-        <p class="faq-item__a">하이셀렉트(HIGHSELECT)는 서울 핵심 입지(용산·강남·서초·여의도)의 하이엔드 주거·오피스텔 분양 현장 4곳을 규모·규제·입지·취득 체크포인트까지 한눈에 비교하는 정보 서비스입니다.</p>
-      </article>
-      <article class="faq-item">
-        <h3 class="faq-item__q">어떤 현장을 비교하나요?</h3>
-        <p class="faq-item__a">더 파크사이드 스위트(용산), 더클라브60 워크앤 스테이 여의도(여의도), 디에이치 반포124(강남·서초), 코르디아 용산(용산) 4개 현장을 비교합니다. 자료 기준일은 2026.12.19입니다.</p>
-      </article>
-      <article class="faq-item">
-        <h3 class="faq-item__q">분양가와 잔여 호실 정보는 어떻게 확인하나요?</h3>
-        <p class="faq-item__a">각 현장 카드와 상세 모달, 핵심 비교표에서 분양가·규모·규제·취득 체크포인트를 확인할 수 있습니다. 분양가·잔여 호실·계약 조건은 사업 주체의 공식 공고와 상담을 통해 최종 확인하시기 바랍니다.</p>
-      </article>
-      <article class="faq-item">
-        <h3 class="faq-item__q">내 자금과 규제 조건에 맞는 현장은 어떻게 찾나요?</h3>
-        <p class="faq-item__a">자금·규제 시뮬레이터에서 매입 명의, 가용 자기자본, 주요 목적, 규제 선호 4가지 조건을 고르면 4개 현장의 적합도 순위와 계약금·중도금·잔금 시점별 필요 자기자본을 확인할 수 있습니다.</p>
-      </article>
-      <article class="faq-item">
-        <h3 class="faq-item__q">방문 예약과 1:1 상담은 어떻게 신청하나요?</h3>
-        <p class="faq-item__a">메인 페이지의 '방문 예약 · 1:1 상담 신청' 섹션에서 성명·연락처·관심 현장을 남기고 개인정보 수집·이용에 동의하면 접수됩니다. 담당자가 확인 후 방문 예약과 1:1 상담 일정을 안내드립니다.</p>
-      </article>
-      <article class="faq-item">
-        <h3 class="faq-item__q">하이셀렉트는 분양 계약의 당사자인가요?</h3>
-        <p class="faq-item__a">아닙니다. 하이셀렉트는 정보 제공 목적의 비교 정리 서비스이며 분양 권유 및 계약의 당사자가 아닙니다. 분양가·잔여 호실·계약 조건은 사업 주체의 공식 공고와 상담으로 확인하시기 바랍니다.</p>
-      </article>
+      <details class="faq-item">
+        <summary><span class="faq-item__qt">하이셀렉트는 무엇인가요?</span></summary>
+        <div class="faq-item__a"><p>서울 핵심 입지(용산·강남·서초·여의도) 하이엔드 분양 현장 4곳을 규모·규제·입지·취득까지 한눈에 비교하는 서비스입니다.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary><span class="faq-item__qt">어떤 현장을 비교하나요?</span></summary>
+        <div class="faq-item__a"><p>더 파크사이드 스위트·더클라브60 워크앤 스테이 여의도·디에이치 반포124·코르디아 용산 4개 현장입니다. 자료 기준일은 2026.12.19입니다.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary><span class="faq-item__qt">분양가와 잔여 호실 정보는 어떻게 확인하나요?</span></summary>
+        <div class="faq-item__a"><p>현장 카드·상세 모달·핵심 비교표에서 분양가·규모·규제를 확인할 수 있습니다. 잔여 호실·계약 조건은 공식 공고와 상담으로 최종 확인하세요.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary><span class="faq-item__qt">내 자금과 규제 조건에 맞는 현장은 어떻게 찾나요?</span></summary>
+        <div class="faq-item__a"><p>자금·규제 시뮬레이터에서 명의·자기자본·목적·규제 선호 4가지 조건을 고르면 4개 현장 적합도와 계약금·중도금·잔금 필요 자기자본이 나옵니다.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary><span class="faq-item__qt">방문 예약과 1:1 상담은 어떻게 신청하나요?</span></summary>
+        <div class="faq-item__a"><p>'방문 예약 · 1:1 상담 신청' 섹션에서 성명·연락처·관심 현장을 남기고 개인정보 수집·이용에 동의하면 접수됩니다. 담당자가 확인 후 일정을 안내합니다.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary><span class="faq-item__qt">하이셀렉트는 분양 계약의 당사자인가요?</span></summary>
+        <div class="faq-item__a"><p>아닙니다. 정보 제공 목적의 비교 서비스이며 분양 권유·계약의 당사자가 아닙니다. 계약 조건은 공식 공고와 상담으로 확인하세요.</p></div>
+      </details>
     </div>
   </div>
 </section>
@@ -2036,6 +2156,91 @@ input,textarea,select,option{-webkit-user-drag:auto}
   /* initial state */
   renderFilter();
   renderFinder();
+})();
+</script>
+<script>
+(function () {
+  'use strict';
+  var selA = document.getElementById('compareSelA');
+  var selB = document.getElementById('compareSelB');
+  if (!selA || !selB) return;
+
+  var COMPARE = {
+    parkside: {
+      name: '더 파크사이드 스위트',
+      loc: ['용산 · 오피스텔'],
+      scale: ['775실 · 53.5~185㎡'],
+      price: ['29.8억~185억 원', '부가세 포함'],
+      movein: ['2027년 6월 예정'],
+      tax: ['분상제·토허제 제외', '취득세 4.6%'],
+      contract: ['계약 전 명의 설계', '계약 후 공동명의 불가']
+    },
+    clav60: {
+      name: '더클라브60 여의도',
+      loc: ['여의도 · 오피스텔'],
+      scale: ['60실 · 31~84㎡'],
+      price: ['10.6억~28.3억 원', 'VAT 별도 · 참고'],
+      movein: ['2028년 2월 예정'],
+      tax: ['분상제·토허제 제외', '취득세 4.6%'],
+      contract: ['중도금 무이자 · 전매 가능', '보도 기준']
+    },
+    banpo124: {
+      name: '디에이치 반포124',
+      loc: ['서초 반포 · 아파트'],
+      scale: ['일반분양 1,801가구', '전용 59~130㎡'],
+      price: ['약 33.4억 원 예상', '전용 84㎡ 기준'],
+      movein: ['입주자모집공고 3차 연기', '입주 2027.12 예정'],
+      tax: ['분상제 적용 · 취득세 3.3%', '토허제 대상 · 전매 허가'],
+      contract: ['최초 계약은 토허제 비대상', '다주택·대출 규제 확인']
+    },
+    cordia: {
+      name: '코르디아 용산',
+      loc: ['용산 · 오피스텔'],
+      scale: ['88실 · 66.89~273.66㎡'],
+      price: ['28.1억~253.0억 원', 'VAT 포함 · 등급별 상이'],
+      movein: ['갤러리 사전예약제', '노보텔 9층'],
+      tax: ['분상제·토허제 제외', '취득세 4.6%'],
+      contract: ['계약금 10% · 중도금 60% 무이자', '잔금 30% · 상담 확인']
+    }
+  };
+
+  function fillCell(el, lines) {
+    el.innerHTML = '';
+    var strong = document.createElement('strong');
+    strong.textContent = lines[0];
+    el.appendChild(strong);
+    if (lines[1]) {
+      var small = document.createElement('small');
+      small.textContent = lines[1];
+      el.appendChild(small);
+    }
+  }
+
+  function renderCompare() {
+    var a = COMPARE[selA.value] || COMPARE.parkside;
+    var b = COMPARE[selB.value] || COMPARE.cordia;
+    document.getElementById('compareHeadA').textContent = a.name;
+    document.getElementById('compareHeadB').textContent = b.name;
+    var fields = ['loc', 'scale', 'price', 'movein', 'tax', 'contract'];
+    fields.forEach(function (f) {
+      var ca = document.querySelector('[data-compare="a"][data-field="' + f + '"]');
+      var cb = document.querySelector('[data-compare="b"][data-field="' + f + '"]');
+      if (ca) fillCell(ca, a[f]);
+      if (cb) fillCell(cb, b[f]);
+    });
+  }
+
+  selA.addEventListener('change', renderCompare);
+  selB.addEventListener('change', renderCompare);
+  renderCompare();
+
+  /* FAQ accordion: one item open at a time */
+  var faqItems = Array.prototype.slice.call(document.querySelectorAll('#faq details.faq-item'));
+  faqItems.forEach(function (d) {
+    d.addEventListener('toggle', function () {
+      if (d.open) faqItems.forEach(function (o) { if (o !== d) o.open = false; });
+    });
+  });
 })();
 </script>
 <script>
