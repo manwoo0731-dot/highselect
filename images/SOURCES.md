@@ -6,8 +6,8 @@
 | --- | --- | --- | --- |
 | `parkside.jpg` (1400×930) | 더 파크사이드 스위트 | `main111.png` (2410×3001) 중 단지 야경 조감도 부분을 1400×930으로 크롭·축소 | 사용자 공식 홈페이지 자료 `repos/parkside-suites/main111.png` (https://www.theparksideyongsan.com/) |
 | `clav60.jpg` (1100×701) | 더클라브60 워크앤 스테이 여의도 | 야경 항공 투시도 | 분양 홍보 자료 게재분 — 조선비즈·땅집고·리얼캐스트·파이낸스투데이 보도 및 분양안내(지로드 `yeouido-theclav60`) 게재 공식 투시도 |
-| `banpo124.jpg` (2000×677) | 디에이치 반포124 | 단지 석양 조감도 「bn-complex-night.webp」(2155×730) | 반포주공1단지 1·2·4주구 재건축조합(https://www.thehbanpo124.com/) 조감도·투시도 |
-| `cordia.jpg` (1600×1006) | 코르디아 용산 | 야경 투시도 「main4-cg-after.jpg」(1920×1207) | 코르디아 서울드래곤시티 공식 홈페이지(https://www.cordia.co.kr/) |
+| `banpo124.jpg` (2000×677) | 디에이치 반포124 | 단지 석양 조감도 「bn-complex-night.webp」(2155×730) | 반포주공1단지 1·2·4주구 재건축조합(조합 공개 자료 ) 조감도·투시도 |
+| `cordia.jpg` (1600×1006) | 코르디아 용산 | 야경 투시도 「main4-cg-after.jpg」(1920×1207) | 코르디아 서울드래곤시티 공식 홈페이지(공식 홈페이지 ) |
 
 - 모든 이미지는 가로 800px 이상입니다.
 - 카드(`.card__art`)와 모달(`.modal__art`)은 같은 이미지를 `object-fit: cover`로 잘라 씁니다. 현장별 세로 초점은 `index.html`의 `.card[data-id="…"] .art__img { object-position }`로 조정했습니다.
