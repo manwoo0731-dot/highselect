@@ -386,6 +386,94 @@ img,svg{display:block;max-width:100%}
 @keyframes sim-spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.sim-status__spinner{animation:none}}
 
+/* ---------------------------------------------------------------------
+   정밀 조건 설정 (접기/펼치기)
+   --------------------------------------------------------------------- */
+.sim-advanced{border-top:1px solid var(--line-soft)}
+.sim-advanced__toggle{display:flex;align-items:center;gap:10px;width:100%;padding:16px 28px;border:0;background:var(--gray-50);font-family:inherit;font-size:15px;font-weight:700;color:var(--ink);text-align:left;cursor:pointer;transition:background-color .15s,color .15s}
+.sim-advanced__toggle:hover{background:var(--green-tint);color:var(--green)}
+.sim-advanced__toggle.is-active{background:var(--green-tint);color:var(--green)}
+.sim-advanced__plus{flex:none;display:grid;place-items:center;width:24px;height:24px;border:1px solid var(--green);border-radius:50%;font-size:16px;font-weight:700;line-height:1;color:var(--green);transition:transform .18s}
+.sim-advanced__toggle[aria-expanded="true"] .sim-advanced__plus{transform:rotate(45deg)}
+.sim-advanced__toggle small{margin-left:6px;font-size:13px;font-weight:400;color:var(--muted)}
+.sim-advanced__count{flex:none;margin-left:auto;font-size:12px;font-weight:700;color:var(--green)}
+.sim-advanced__panel{padding:4px 0 8px;background:#fff}
+.sim-advanced__note{padding:14px 28px 4px;font-size:12.5px;line-height:1.6;color:var(--muted)}
+.sim-advanced .sim-step{padding:14px 28px}
+.sim-step--adv .sim-step__no{color:var(--muted)}
+
+/* ---------------------------------------------------------------------
+   결과 툴바 · 기준일 스냅샷 · 인쇄 버튼
+   --------------------------------------------------------------------- */
+.sim-toolbar{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-top:16px;padding:14px 18px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--gray-50)}
+.sim-snapshot{min-width:0}
+.sim-snapshot__label{display:inline-block;padding:3px 7px;border-radius:4px;background:var(--green-tint);font-size:11.5px;font-weight:700;color:var(--green)}
+.sim-snapshot__id{display:inline-block;margin-left:6px;font-size:13px;font-weight:700;letter-spacing:.02em;color:var(--ink);font-variant-numeric:tabular-nums}
+.sim-snapshot__summary{margin-top:5px;font-size:12px;line-height:1.55;color:var(--muted);overflow-wrap:anywhere}
+.sim-print-btn{flex:none;height:40px;padding:0 16px;font-size:13.5px}
+
+/* 카드 — 정밀 조건 반영 코멘트 */
+.sim-card__precision{margin-top:14px;padding:12px 14px;border:1px solid #cfe0d9;border-radius:8px;background:var(--green-tint)}
+.sim-card__precision h4{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--green)}
+.sim-card__precision h4::before{content:"";display:inline-block;width:4px;height:12px;border-radius:1px;background:var(--green)}
+.sim-card__precision ul{display:grid;gap:4px;margin-top:7px}
+.sim-card__precision li{position:relative;padding-left:12px;font-size:12.5px;line-height:1.6;color:var(--green-dark);overflow-wrap:anywhere}
+.sim-card__precision li::before{content:"";position:absolute;left:0;top:8px;width:4px;height:4px;border-radius:1px;background:var(--green)}
+
+/* 카드 — 기준일 스냅샷 배지 */
+.sim-card__snapshot{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}
+.sim-card__snapshot-badge{font-size:11.5px;font-weight:700;color:var(--green)}
+.sim-card__snapshot-badge code{font-family:inherit;font-size:11.5px;font-weight:700;letter-spacing:.02em;color:var(--ink-2);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.sim-card__snapshot-sum{flex:1 1 100%;min-width:0;font-size:11px;line-height:1.5;color:var(--muted);overflow-wrap:anywhere}
+
+/* ---------------------------------------------------------------------
+   지식재산권 표시
+   --------------------------------------------------------------------- */
+.ip-notice{margin-top:18px;padding:14px 16px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--gray-50);font-size:12px;line-height:1.65;color:var(--muted)}
+.ip-notice strong{display:block;font-size:12.5px;font-weight:700;color:var(--ink-2);letter-spacing:-.01em}
+.ip-notice span{display:block;margin-top:3px}
+.sim-hero .ip-notice{margin-top:20px;max-width:780px}
+.footer-ip{margin-top:2px;font-weight:700;color:rgba(255,255,255,.92)}
+
+/* ---------------------------------------------------------------------
+   결과표 저장 (인쇄 / PDF 저장) — @media print
+   --------------------------------------------------------------------- */
+.sim-print-head{display:none}
+@media print{
+  @page{size:A4;margin:12mm}
+  html,body{background:#fff!important}
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  body{font-size:11pt;line-height:1.5}
+  .skip-link,.site-header,.sim-hero,.sim-panel,.sim-consult,.site-footer,
+  .sim-toolbar .sim-print-btn,.sim-status,.sim-card__pick,.sim-card__links,.sim-card__foot{display:none!important}
+  .sim-section{padding:0!important}
+  .container{max-width:none;padding:0}
+  .sim-result{margin-top:0}
+  .sim-print-head{display:block;margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid var(--green)}
+  .sim-print-head__brand{font-size:13pt;font-weight:700;letter-spacing:-.02em;color:var(--green)}
+  .sim-print-head__title{margin-top:2px;font-size:17pt;font-weight:700;letter-spacing:-.03em;color:var(--ink)}
+  .sim-print-head__meta{margin-top:4px;font-size:8.5pt;line-height:1.55;color:var(--muted);overflow-wrap:anywhere}
+  .sim-summary{grid-template-columns:minmax(0,1fr) 300px;gap:18px;padding:16px 18px;border-radius:8px;break-inside:avoid;page-break-inside:avoid}
+  .sim-summary__name{font-size:17pt}
+  .sim-podium li span{overflow:visible;text-overflow:clip;white-space:normal}
+  .sim-rank{grid-template-columns:1fr;gap:12px;margin-top:12px}
+  .sim-card{padding:14px 16px;break-inside:avoid;page-break-inside:avoid;box-shadow:none}
+  .sim-card.is-top{box-shadow:none}
+  .sim-card__title{font-size:13pt}
+  .sim-card__stages{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .sim-toolbar{padding:10px 14px;background:#fff;break-inside:avoid;page-break-inside:avoid}
+  .sim-note{margin-top:10px;font-size:8.5pt}
+  .ip-notice{margin-top:10px;background:#fff;break-inside:avoid;page-break-inside:avoid}
+  a{color:inherit;text-decoration:none}
+}
+@media (max-width:760px){
+  .sim-advanced__toggle{padding:14px 20px}
+  .sim-advanced__note{padding:12px 20px 4px}
+  .sim-advanced .sim-step{padding:12px 20px}
+  .sim-toolbar{flex-direction:column;align-items:stretch}
+  .sim-print-btn{width:100%}
+}
+
 /* ===== Front-end protection (parkside-suites 동일 수준) ===== */
 html,body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;-webkit-touch-callout:none}
 img,video{-webkit-user-drag:none;user-drag:none;-webkit-user-select:none;user-select:none}
@@ -446,6 +534,10 @@ input,textarea,select,option{-webkit-user-drag:auto}
       <li>계약·중도금·잔금 시점별 자기자본</li>
       <li>자료 기준 2026.12.19</li>
     </ul>
+    <div class="ip-notice" id="simIpNoticeTop">
+      <strong>특허출원 제10-2026-0267489호 · 상표출원 제40-2026-0280471호(하이셀렉트) · 제40-2026-0280474호(HIGHSELECT)</strong>
+      <span>본 사이트의 비교 데이터·자금/규제 시뮬레이션 로직·UI 구성은 지식재산권 출원으로 보호되며 무단 복제·크롤링·도용을 금합니다.</span>
+    </div>
   </div>
 </section>
 
@@ -512,10 +604,61 @@ input,textarea,select,option{-webkit-user-drag:auto}
           <button type="button" class="sim-chip" data-group="reg" data-value="apt" aria-pressed="false">아파트(분상제·실거주) 포함</button>
         </div>
       </div>
+
+      <!-- 정밀 조건 설정 (접기/펼치기) -->
+      <div class="sim-advanced">
+        <button type="button" class="sim-advanced__toggle" id="simAdvToggle" aria-expanded="false" aria-controls="simAdvPanel">
+          <span class="sim-advanced__plus" aria-hidden="true">+</span>
+          <span>정밀 조건 설정 <small>공동명의 · 자금조달 · 프로모션</small></span>
+          <span class="sim-advanced__count" id="simAdvCount"></span>
+        </button>
+        <div class="sim-advanced__panel" id="simAdvPanel" hidden>
+          <p class="sim-advanced__note">선택하면 결과 카드에 정밀 조건 반영 코멘트와 기준일 스냅샷이 함께 표시됩니다. 기본값은 단독명의 · 현금 위주 · 기본 조건입니다.</p>
+
+          <div class="sim-step sim-step--adv" role="group" aria-labelledby="advOwnershipLabel">
+            <div class="sim-step__head">
+              <span class="sim-step__no" aria-hidden="true">05</span>
+              <span class="sim-step__label" id="advOwnershipLabel">명의 구조</span>
+            </div>
+            <div class="sim-chips">
+              <button type="button" class="sim-chip is-active" data-group="ownership" data-value="single" aria-pressed="true">단독명의</button>
+              <button type="button" class="sim-chip" data-group="ownership" data-value="joint" aria-pressed="false">부부 공동명의 <small>지분 50:50 가정</small></button>
+            </div>
+          </div>
+
+          <div class="sim-step sim-step--adv" role="group" aria-labelledby="advFundingLabel">
+            <div class="sim-step__head">
+              <span class="sim-step__no" aria-hidden="true">06</span>
+              <span class="sim-step__label" id="advFundingLabel">자금조달</span>
+            </div>
+            <div class="sim-chips">
+              <button type="button" class="sim-chip is-active" data-group="funding" data-value="cash" aria-pressed="true">현금 위주</button>
+              <button type="button" class="sim-chip" data-group="funding" data-value="dispose" aria-pressed="false">기존주택 처분 조건부 <small>처분 기한·대출 타이밍</small></button>
+              <button type="button" class="sim-chip" data-group="funding" data-value="jeonse" aria-pressed="false">전세·임대 잔금 활용 <small>실투자금 산출</small></button>
+            </div>
+          </div>
+
+          <div class="sim-step sim-step--adv" role="group" aria-labelledby="advPromoLabel">
+            <div class="sim-step__head">
+              <span class="sim-step__no" aria-hidden="true">07</span>
+              <span class="sim-step__label" id="advPromoLabel">프로모션</span>
+            </div>
+            <div class="sim-chips">
+              <button type="button" class="sim-chip is-active" data-group="promo" data-value="standard" aria-pressed="true">기본 조건</button>
+              <button type="button" class="sim-chip" data-group="promo" data-value="with_promo" aria-pressed="false">프로모션 반영 <small>계약금 지원·무이자·옵션</small></button>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
 
     <!-- 결과 -->
     <div class="sim-result" id="simResult">
+      <div class="sim-print-head" aria-hidden="true">
+        <p class="sim-print-head__brand">하이셀렉트 HIGHSELECT · 자금·규제 시뮬레이터</p>
+        <p class="sim-print-head__title">시뮬레이션 결과표</p>
+        <p class="sim-print-head__meta" id="simPrintMeta">—</p>
+      </div>
       <div class="sim-status" id="simStatus" role="status" aria-live="polite" hidden>
         <span class="sim-status__spinner" id="simStatusSpinner" aria-hidden="true"></span>
         <span class="sim-status__text" id="simStatusText">조건에 맞는 현장 순위를 계산하고 있습니다…</span>
@@ -531,11 +674,24 @@ input,textarea,select,option{-webkit-user-drag:auto}
         <ol class="sim-podium" id="simPodium" aria-label="적합도 순위 요약"></ol>
       </div>
 
+      <div class="sim-toolbar">
+        <div class="sim-snapshot">
+          <span class="sim-snapshot__label">기준일 스냅샷</span><strong class="sim-snapshot__id" id="simSnapshotId">—</strong>
+          <p class="sim-snapshot__summary" id="simSnapshotSummary">—</p>
+        </div>
+        <button type="button" class="btn btn--outline sim-print-btn" id="simPrint">결과표 저장 (인쇄/PDF 저장)</button>
+      </div>
+
       <ol class="sim-rank" id="simRank" aria-label="조건별 현장 적합도 순위"></ol>
 
       <p class="sim-note">
-        ※ 본 시뮬레이터는 2026.12.19 기준 공개된 분양 조건과 언론 보도를 바탕으로 한 <b>참고용 추정</b>입니다. 실제 분양가·계약 조건·대출·세금은 사업 주체의 공식 공고와 상담으로 확인하시기 바랍니다. 금액은 대표 타입 기준의 추정치이며 호실·시점·명의에 따라 달라질 수 있고, 계약금률 등이 비공개인 항목은 ‘가정’으로 표시했습니다.
+        ※ 본 시뮬레이터는 2026.12.19 기준 공개된 분양 조건과 언론 보도를 바탕으로 한 <b>참고용 추정</b>입니다. 실제 분양가·계약 조건·대출·세금은 사업 주체의 공식 공고와 상담으로 확인하시기 바랍니다. 금액은 대표 타입 기준의 추정치이며 호실·시점·명의에 따라 달라질 수 있고, 계약금률 등이 비공개인 항목은 ‘가정’으로 표시했습니다. 프로모션·전세 보증금 충당·유상옵션은 계산 ‘가정’이며 실제 조건은 상담으로 확인하십시오.
       </p>
+
+      <div class="ip-notice" id="simIpNoticeResult">
+        <strong>특허출원 제10-2026-0267489호 · 상표출원 제40-2026-0280471호(하이셀렉트) · 제40-2026-0280474호(HIGHSELECT)</strong>
+        <span>본 사이트의 비교 데이터·자금/규제 시뮬레이션 로직·UI 구성은 지식재산권 출원으로 보호되며 무단 복제·크롤링·도용을 금합니다.</span>
+      </div>
     </div>
 
   </div>
@@ -662,6 +818,8 @@ input,textarea,select,option{-webkit-user-drag:auto}
     <div class="footer-legal">
       <p>가디스 주식회사 / 350-86-03828 / 정현영 / 1800-1887</p>
       <p>본 페이지의 시뮬레이터 결과는 정보 제공 목적의 참고용 추정이며, 분양 권유 및 계약의 당사자가 아닙니다. 분양가·잔여 호실·계약 조건·대출·세금 등은 사업 주체의 공식 공고와 상담을 통해 확인하시기 바랍니다.</p>
+      <p class="footer-ip">특허출원 제10-2026-0267489호 · 상표출원 제40-2026-0280471호(하이셀렉트) · 제40-2026-0280474호(HIGHSELECT)</p>
+      <p>본 사이트의 비교 데이터·자금/규제 시뮬레이션 로직·UI 구성은 지식재산권 출원으로 보호되며 무단 복제·크롤링·도용을 금합니다.</p>
       <p class="footer-copy">© 2026 HIGHSELECT. All rights reserved.</p>
     </div>
   </div>
@@ -682,9 +840,10 @@ input,textarea,select,option{-webkit-user-drag:auto}
   var WEB_APP_URL = API_URL;
   var REQUEST_TIMEOUT = 15000;
 
-  var DEFAULTS = { identity: 'own1', cap: 'c10', purpose: 'live', reg: 'off' };
-  var CONDITION_KEYS = ['identity', 'cap', 'purpose', 'reg'];
-  var state = { identity: DEFAULTS.identity, cap: DEFAULTS.cap, purpose: DEFAULTS.purpose, reg: DEFAULTS.reg };
+  var DEFAULTS = { identity: 'own1', cap: 'c10', purpose: 'live', reg: 'off', ownership: 'single', funding: 'cash', promo: 'standard' };
+  var CONDITION_KEYS = ['identity', 'cap', 'purpose', 'reg', 'ownership', 'funding', 'promo'];
+  var PRECISION_KEYS = ['ownership', 'funding', 'promo'];
+  var state = { identity: DEFAULTS.identity, cap: DEFAULTS.cap, purpose: DEFAULTS.purpose, reg: DEFAULTS.reg, ownership: DEFAULTS.ownership, funding: DEFAULTS.funding, promo: DEFAULTS.promo };
   var picked = null;
 
   var resultEl = $('#simResult');
@@ -694,10 +853,18 @@ input,textarea,select,option{-webkit-user-drag:auto}
   var retryBtn = $('#simRetry');
 
   var lastResult = null;      // 마지막 서버 응답
+  var lastCheckedAt = '';     // 사용자가 화면에서 결과를 확인한 시각(KST, 고지 스냅샷 감사 로그용)
   var requestSeq = 0;         // 최신 요청만 화면에 반영하기 위한 순번
   var submitSeq = 0;
   var debounceTimer = null;
   var loadingTimer = null;
+
+  function kstNow() {
+    var k = new Date(Date.now() + 9 * 3600 * 1000);
+    function p(n) { return (n < 10 ? '0' : '') + n; }
+    return k.getUTCFullYear() + '-' + p(k.getUTCMonth() + 1) + '-' + p(k.getUTCDate()) + 'T' +
+      p(k.getUTCHours()) + ':' + p(k.getUTCMinutes()) + ':' + p(k.getUTCSeconds()) + '+09:00';
+  }
 
   /* -------------------------------------------------------------------
      상태 표시 (로딩 · 오류)
@@ -758,6 +925,7 @@ input,textarea,select,option{-webkit-user-drag:auto}
       if (seq !== requestSeq) return;
       if (data && data.ok && data.rows && data.rows.length) {
         lastResult = data;
+        lastCheckedAt = kstNow();
         renderResults();
         clearStatus();
       } else {
@@ -850,6 +1018,16 @@ input,textarea,select,option{-webkit-user-drag:auto}
 
     var tags = (row.tags || []).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
     var checkLis = (row.checks || []).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
+    var precNotes = (row.precisionNotes || []).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
+    var precHTML = precNotes
+      ? '<div class="sim-card__precision"><h4>정밀 조건 반영</h4><ul>' + precNotes + '</ul></div>'
+      : '';
+    var snapshotHTML = (row.snapshotId || row.snapshotSummary)
+      ? '<div class="sim-card__snapshot">' +
+          '<span class="sim-card__snapshot-badge">기준일 스냅샷 <code>' + esc(row.snapshotId || '') + '</code></span>' +
+          '<span class="sim-card__snapshot-sum">' + esc(row.snapshotSummary || '') + '</span>' +
+        '</div>'
+      : '';
     var st = row.stage || {};
     var contract = st.contract || {};
     var mid = st.mid || {};
@@ -874,6 +1052,7 @@ input,textarea,select,option{-webkit-user-drag:auto}
         '<p class="sim-card__desc">' + esc(row.desc) + '</p>' +
         '<ul class="sim-card__tags">' + tags + '</ul>' +
         '<p class="sim-card__cap">' + esc(row.capital) + '</p>' +
+        precHTML +
         '<p class="sim-card__plan-note">시점별 필요 자기자본 · ' + esc(st.note) + '</p>' +
         '<div class="sim-card__stages" role="group" aria-label="시점별 필요 자기자본">' +
           '<div class="sim-stage sim-stage--contract"><span class="sim-stage__label">계약금</span><strong class="sim-stage__amt">' + esc(contract.amt) + '</strong><span class="sim-stage__sub">' + esc(contract.sub) + '</span></div>' +
@@ -886,6 +1065,7 @@ input,textarea,select,option{-webkit-user-drag:auto}
           '<h4>명의 · 규제 체크포인트</h4>' +
           '<ul>' + checkLis + '</ul>' +
         '</div>' +
+        snapshotHTML +
         '<div class="sim-card__foot">' +
           '<span class="sim-card__links">' +
             '<a class="sim-card__site" href="' + esc(row.siteUrl) + '"' + linkAttrs + '>' + esc(row.siteLabel) + '</a>' +
@@ -920,6 +1100,12 @@ input,textarea,select,option{-webkit-user-drag:auto}
     $('#simTopWhy').textContent = top.why;
     $('#simCondLine').textContent = lastResult.condition.line;
 
+    var snapIdEl = $('#simSnapshotId');
+    var snapSumEl = $('#simSnapshotSummary');
+    if (snapIdEl) snapIdEl.textContent = rows[0].snapshotId || '—';
+    if (snapSumEl) snapSumEl.textContent = rows[0].snapshotSummary || '—';
+    updatePrintMeta();
+
     $('#simPodium').innerHTML = rows.map(function (row) {
       return '<li><b>' + esc(row.rank) + '</b><span>' + esc(row.short) + '</span><em>' + esc(row.score) + '</em></li>';
     }).join('');
@@ -932,6 +1118,40 @@ input,textarea,select,option{-webkit-user-drag:auto}
     $('#formTargetLine').textContent = target + (targetIsPicked ? ' · 직접 선택' : ' · 추천 1순위') + ' / ' + lastResult.condition.labels.cap + ' · ' + lastResult.condition.labels.purpose;
   }
 
+  function updatePrintMeta() {
+    var el = $('#simPrintMeta');
+    if (!el || !lastResult) return;
+    var printed = kstNow().replace('T', ' ').slice(0, 16);
+    el.textContent = '선택 조건: ' + lastResult.condition.line + '  ·  기준일: ' + (lastResult.basis && lastResult.basis.date ? lastResult.basis.date : '2026-12-19') + '  ·  출력일: ' + printed + ' (KST)';
+  }
+
+  /* -------------------------------------------------------------------
+     정밀 조건 설정 토글
+     ------------------------------------------------------------------- */
+  var advToggle = $('#simAdvToggle');
+  var advPanel = $('#simAdvPanel');
+  var advCount = $('#simAdvCount');
+  function updateAdvCount() {
+    var n = 0;
+    PRECISION_KEYS.forEach(function (k) { if (state[k] !== DEFAULTS[k]) n += 1; });
+    if (advCount) advCount.textContent = n ? n + '개 적용 중' : '';
+    if (advToggle) advToggle.classList.toggle('is-active', n > 0);
+  }
+  if (advToggle && advPanel) {
+    advToggle.addEventListener('click', function () {
+      var open = advToggle.getAttribute('aria-expanded') !== 'true';
+      advToggle.setAttribute('aria-expanded', String(open));
+      advPanel.hidden = !open;
+    });
+  }
+
+  if ($('#simPrint')) {
+    $('#simPrint').addEventListener('click', function () {
+      updatePrintMeta();
+      window.print();
+    });
+  }
+
   /* -------------------------------------------------------------------
      Chips
      ------------------------------------------------------------------- */
@@ -942,6 +1162,7 @@ input,textarea,select,option{-webkit-user-drag:auto}
       btn.classList.toggle('is-active', on);
       btn.setAttribute('aria-pressed', String(on));
     });
+    updateAdvCount();
   }
 
   $$('.sim-chip').forEach(function (btn) {
@@ -957,10 +1178,7 @@ input,textarea,select,option{-webkit-user-drag:auto}
   });
 
   $('#simReset').addEventListener('click', function () {
-    state.identity = DEFAULTS.identity;
-    state.cap = DEFAULTS.cap;
-    state.purpose = DEFAULTS.purpose;
-    state.reg = DEFAULTS.reg;
+    CONDITION_KEYS.forEach(function (k) { state[k] = DEFAULTS[k]; });
     picked = null;
     syncChips();
     restoreFormIfSuccess();
@@ -1071,7 +1289,8 @@ input,textarea,select,option{-webkit-user-drag:auto}
       ['성명', payload.name],
       ['연락처', payload.phone],
       ['관심 현장', payload.projects],
-      ['선택 조건', conditionLine()]
+      ['선택 조건', conditionLine()],
+      ['고지 스냅샷', payload.snapshotId || '—']
     ].forEach(function (pair) {
       var row = document.createElement('div');
       var dt = document.createElement('dt');
@@ -1132,11 +1351,24 @@ input,textarea,select,option{-webkit-user-drag:auto}
     var target = picked || (lastResult ? lastResult.top.name : '');
     if (!target) target = '추천 희망';
 
+    var targetRow = null;
+    if (lastResult && lastResult.rows) {
+      for (var ri = 0; ri < lastResult.rows.length; ri++) {
+        if (lastResult.rows[ri].name === target) { targetRow = lastResult.rows[ri]; break; }
+      }
+    }
+    var snapshotId = targetRow ? (targetRow.snapshotId || '') : '';
+    var snapshotSummary = targetRow ? (targetRow.snapshotSummary || '') : '';
+    var checkedAt = lastCheckedAt || kstNow();
+
     var payload = {
       name: name,
       phone: formatPhone(phoneDigits),
       projects: target,
-      source: '/simulator.html | 조건: ' + conditionLine()
+      source: '/simulator.html | 조건: ' + conditionLine(),
+      snapshotId: snapshotId,
+      snapshotSummary: snapshotSummary,
+      checkedAt: checkedAt
     };
 
     submitError.hidden = true;
@@ -1150,6 +1382,9 @@ input,textarea,select,option{-webkit-user-drag:auto}
     fd.append('phone', payload.phone);
     fd.append('projects', payload.projects);
     fd.append('source', payload.source);
+    fd.append('snapshotId', payload.snapshotId);
+    fd.append('snapshotSummary', payload.snapshotSummary);
+    fd.append('checkedAt', payload.checkedAt);
 
     fetch(WEB_APP_URL, { method: 'POST', mode: 'no-cors', body: fd })
       .then(function () {
