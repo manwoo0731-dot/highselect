@@ -1,4 +1,4 @@
-# robots.txt for https://manwoo0731-dot.github.io/highselect/
+# robots.txt for https://highselect.co.kr/
 User-agent: *
 Allow: /
 
@@ -31,4 +31,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://manwoo0731-dot.github.io/highselect/sitemap.xml
+Sitemap: https://highselect.co.kr/sitemap.xml
