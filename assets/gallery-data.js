@@ -1,0 +1,63 @@
+/* =====================================================================
+   HIGHSELECT (하이셀렉트) — 현장 갤러리 사진 목록 (한 곳에서 관리)
+   ---------------------------------------------------------------------
+   사진을 추가·교체할 때 고치는 곳은 이 파일 하나입니다.
+   1) 새 사진은 `images/{slug}/01.jpg`, `02.jpg` … 규격으로 저장합니다.
+      · 파일명: 두 자리 숫자 (01.jpg, 02.jpg …), JPG
+      · 권장 규격: 가로 1600px 이상, JPG 200~400KB (최대 500KB 이내 권장)
+      · slug: parkside / cordia / banpo124 / clav60
+   2) 아래 해당 현장의 photos 배열에 한 줄 추가합니다. (src 는 사이트 루트 기준)
+      { src: 'images/parkside/01.jpg', alt: '더 파크사이드 스위트 단지 전경', w: 1600, h: 1067, credit: '제공: ○○' }
+   3) 출처·저작권 표기
+      · 공식 홈페이지·보도자료에서 가져온 조감도·투시도(CG): credit 에 출처를 적습니다.
+        예) credit: '사업 주체 공개 투시도(CG)' · '공식 홈페이지 CG'
+      · 관계자·시행사에서 직접 받은 사진: credit 을 '제공: ○○' 로 바꿔 주세요.
+      · 사진 하단 캡션에 "현장명 · credit" 이 작게 표시됩니다.
+   4) alt 에는 반드시 현장명을 포함합니다. (예: "더 파크사이드 스위트 조감도")
+   5) 각 현장의 상세 출처는 images/{slug}/SOURCES.md 에 함께 기록합니다.
+   ===================================================================== */
+window.HS_GALLERIES = {
+  /* 더 파크사이드 스위트 — 새 사진 폴더: images/parkside/ */
+  parkside: {
+    site: '더 파크사이드 스위트',
+    photos: [
+      { src: 'images/parkside.jpg', alt: '더 파크사이드 스위트 단지 야경 항공 조감도', w: 1400, h: 930, credit: '사업 주체 공개 투시도(CG)' }
+    ]
+  },
+
+  /* 디에이치 반포124 — 새 사진 폴더: images/banpo124/ */
+  banpo124: {
+    site: '디에이치 반포124',
+    photos: [
+      { src: 'images/banpo124.jpg', alt: '디에이치 반포124 단지 석양 조감도', w: 2000, h: 677, credit: '사업 주체(재건축조합) 공개 조감도' },
+      { src: 'banpo124/images/gallery-river.jpg', alt: '디에이치 반포124 인근 한강변 야경', w: 1600, h: 833, credit: '공식 홈페이지' },
+      { src: 'banpo124/images/hero-gate.jpg', alt: '디에이치 반포124 THE H 전경', w: 914, h: 854, credit: '공식 홈페이지' },
+      { src: 'banpo124/images/hero-wave.jpg', alt: '디에이치 반포124 메인 비주얼', w: 1600, h: 833, credit: '공식 홈페이지' }
+    ]
+  },
+
+  /* 더클라브60 워크앤 스테이 여의도 — 새 사진 폴더: images/clav60/ */
+  clav60: {
+    site: '더클라브60 워크앤 스테이 여의도',
+    photos: [
+      { src: 'images/clav60.jpg', alt: '더클라브60 워크앤 스테이 여의도 야경 항공 투시도', w: 1100, h: 701, credit: '분양 홍보 자료 게재 투시도(CG)' },
+      { src: 'clav60/images/main-hero.webp', alt: '더클라브60 워크앤 스테이 여의도 여의도 항공 조감도', w: 1800, h: 1013, credit: '공식 홈페이지' },
+      { src: 'clav60/images/aerial-night.webp', alt: '더클라브60 여의도 야간 항공 투시도', w: 1100, h: 701, credit: '공식 홈페이지' },
+      { src: 'clav60/images/gallery-office.jpg', alt: '더클라브60 워크앤 스테이 오피스 공간', w: 900, h: 646, credit: '공식 홈페이지 SPACE' },
+      { src: 'clav60/images/gallery-stay.jpg', alt: '더클라브60 워크앤 스테이 스테이 공간', w: 900, h: 646, credit: '공식 홈페이지 SPACE' },
+      { src: 'clav60/images/gallery-lounge.jpg', alt: '더클라브60 라운지·아트리움', w: 900, h: 717, credit: '공식 홈페이지' },
+      { src: 'clav60/images/space-04.jpg', alt: '더클라브60 워크앤 스테이 공간 이미지', w: 1100, h: 790, credit: '공식 홈페이지 SPACE' }
+    ]
+  },
+
+  /* 코르디아 용산 — 새 사진 폴더: images/cordia/ */
+  cordia: {
+    site: '코르디아 용산',
+    photos: [
+      { src: 'images/cordia.jpg', alt: '코르디아 용산과 서울드래곤시티 야경 투시도', w: 1600, h: 1006, credit: '사업 주체 공개 투시도(CG)' },
+      { src: 'cordia/images/gallery-day.jpg', alt: '코르디아 용산 주간 조감도', w: 1200, h: 486, credit: '공식 홈페이지 CG' },
+      { src: 'cordia/images/gallery-dusk.jpg', alt: '코르디아 용산 한강로3가 석양 조감도', w: 1200, h: 602, credit: '공식 홈페이지 CG' },
+      { src: 'cordia/images/gallery-aerial.jpg', alt: '코르디아 용산 일대 용산 항공 전경', w: 1100, h: 639, credit: '공식 홈페이지 항공 이미지' }
+    ]
+  }
+};

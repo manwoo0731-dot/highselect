@@ -1,0 +1,64 @@
+/* =====================================================================
+   HIGHSELECT (하이셀렉트) — 현장 갤러리 공통 스타일
+   모든 현장 페이지 · 인사이트 칼럼에서 공유합니다. (assets/gallery.css)
+   페이지별 색감은 섹션 인라인 변수(--g-bg, --g-ink, --g-line, --g-muted,
+   --g-accent, --g-card, --g-cap-bg)로 맞춥니다.
+   ===================================================================== */
+.hs-gallery-sec{position:relative;padding:72px 0;background:var(--g-bg,transparent);color:var(--g-ink,inherit)}
+.hs-gallery__inner{width:100%;max-width:1200px;margin:0 auto;padding:0 24px}
+.hs-gallery__head{margin-bottom:22px}
+.hs-gallery__eyebrow{margin:0 0 10px;font-size:14px;font-weight:700;letter-spacing:.02em;color:var(--g-accent,#144d38)}
+.hs-gallery__title{margin:0;font-size:clamp(24px,2.6vw,34px);font-weight:700;line-height:1.32;letter-spacing:-.04em;color:var(--g-ink,inherit);word-break:keep-all}
+.hs-gallery__note{margin:10px 0 0;font-size:13px;line-height:1.6;color:var(--g-muted,#4b525c)}
+.hs-gallery{margin:0}
+.hs-gallery__main{margin:0;overflow:hidden;border:1px solid var(--g-line,#e4e7eb);border-radius:12px;background:var(--g-card,#0f3b2b)}
+.hs-gallery__zoom{display:block;width:100%;margin:0;padding:0;border:0;background:none;cursor:zoom-in;-webkit-appearance:none;appearance:none}
+.hs-gallery__zoom:focus-visible{outline:3px solid var(--g-accent,#144d38);outline-offset:-3px}
+.hs-gallery__zoom img{display:block;width:100%;height:auto;max-height:600px;object-fit:cover;background:var(--g-card,#0f3b2b)}
+.hs-gallery__caption{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 14px;margin:0;padding:10px 14px;border-top:1px solid var(--g-line,#e4e7eb);background:var(--g-cap-bg,#ffffff);font-size:12.5px;line-height:1.55;color:var(--g-muted,#4b525c)}
+.hs-gallery__caption b{font-weight:700;color:var(--g-ink,#111315)}
+.hs-gallery__credit{white-space:normal}
+.hs-gallery__thumbs{display:flex;gap:10px;margin-top:12px;overflow-x:auto;padding:2px 2px 6px;-webkit-overflow-scrolling:touch}
+.hs-gallery__thumb{position:relative;flex:0 0 auto;width:132px;height:84px;margin:0;padding:0;overflow:hidden;border:2px solid transparent;border-radius:8px;background:#111315;opacity:.72;cursor:pointer;transition:opacity .15s,border-color .15s;-webkit-appearance:none;appearance:none}
+.hs-gallery__thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.hs-gallery__thumb:hover{opacity:1}
+.hs-gallery__thumb:focus-visible{outline:3px solid var(--g-accent,#144d38);outline-offset:2px}
+.hs-gallery__thumb.is-active{border-color:var(--g-accent,#144d38);opacity:1}
+
+/* 인사이트 칼럼 안에 들어가는 인라인 갤러리 */
+.hs-gallery-sec--insight{padding:0;margin:0 0 32px;background:none!important;color:inherit}
+.hs-gallery-sec--insight .hs-gallery__inner{max-width:none;padding:0}
+.hs-gallery-sec--insight .hs-gallery__head{margin-bottom:16px}
+.hs-gallery-sec--insight .hs-gallery__title{font-size:clamp(20px,2vw,24px);letter-spacing:-.03em}
+.hs-gallery-sec--insight .hs-gallery__note{margin-top:8px}
+.hs-gallery-sec--insight .hs-gallery__zoom img{max-height:470px}
+.hs-gallery-sec--insight .hs-gallery__caption{background:var(--gray-50,#f7f8f9)}
+
+/* 라이트박스 (외부 라이브러리 없이 바닐라 JS) */
+.hs-lightbox{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(8,12,10,.93)}
+.hs-lightbox[hidden]{display:none!important}
+.hs-lightbox__dialog{position:relative;display:flex;flex-direction:column;width:min(1180px,100%);max-height:100%;outline:none}
+.hs-lightbox__img{display:block;width:100%;height:auto;max-height:calc(100vh - 150px);object-fit:contain;margin:0 auto;border-radius:8px;background:#000}
+.hs-lightbox__bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;padding:0 4px;font-size:13px;line-height:1.5;color:rgba(255,255,255,.88)}
+.hs-lightbox__bar b{font-weight:700;color:#fff}
+.hs-lightbox__count{flex:none;font-weight:700;color:#fff}
+.hs-lightbox__close{position:absolute;top:-14px;right:-6px;display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:#fff;color:#111315;font-size:22px;font-weight:700;line-height:1;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.hs-lightbox__nav{position:absolute;top:50%;display:grid;place-items:center;width:44px;height:44px;margin-top:-22px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.92);color:#111315;font-size:20px;font-weight:700;line-height:1;cursor:pointer}
+.hs-lightbox__nav:hover,.hs-lightbox__close:hover{background:#fff;color:#144d38}
+.hs-lightbox__prev{left:10px}
+.hs-lightbox__next{right:10px}
+body.hs-lightbox-open{overflow:hidden}
+
+@media (max-width:760px){
+  .hs-gallery-sec{padding:48px 0}
+  .hs-gallery__inner{padding:0 20px}
+  .hs-gallery__zoom img{max-height:320px}
+  .hs-gallery-sec--insight .hs-gallery__zoom img{max-height:300px}
+  .hs-gallery__thumb{width:104px;height:68px}
+  .hs-lightbox{padding:10px}
+  .hs-lightbox__close{top:-46px;right:0}
+  .hs-lightbox__nav{width:38px;height:38px;margin-top:-19px}
+  .hs-lightbox__prev{left:2px}
+  .hs-lightbox__next{right:2px}
+  .hs-lightbox__img{max-height:calc(100vh - 140px)}
+}
