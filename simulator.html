@@ -371,6 +371,21 @@ img,svg{display:block;max-width:100%}
   .success__summary > div{grid-template-columns:76px 1fr}
 }
 
+/* ---------------------------------------------------------------------
+   결과 로딩 · 오류 상태
+   --------------------------------------------------------------------- */
+.sim-status{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin-bottom:18px;padding:14px 18px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--gray-50);font-size:14px;font-weight:700;line-height:1.5;color:var(--ink-2)}
+.sim-status__spinner{flex:none;width:18px;height:18px;border:2px solid var(--gray-300);border-top-color:var(--green);border-radius:50%;animation:sim-spin .8s linear infinite}
+.sim-status__text{flex:1 1 auto;min-width:0}
+.sim-status--error{background:#fdf2f1;border-color:#e9c6c2;color:var(--error)}
+.sim-status__retry{flex:none;height:36px;padding:0 14px;border:1px solid var(--green);border-radius:6px;background:#fff;font-family:inherit;font-size:13px;font-weight:700;color:var(--green);cursor:pointer;transition:background-color .15s,color .15s}
+.sim-status__retry:hover{background:var(--green);color:#fff}
+.sim-result.is-loading .sim-summary,
+.sim-result.is-loading .sim-rank,
+.sim-result.is-loading .sim-note{opacity:.5;transition:opacity .2s}
+@keyframes sim-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.sim-status__spinner{animation:none}}
+
 /* ===== Front-end protection (parkside-suites 동일 수준) ===== */
 html,body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;-webkit-touch-callout:none}
 img,video{-webkit-user-drag:none;user-drag:none;-webkit-user-select:none;user-select:none}
@@ -501,6 +516,11 @@ input,textarea,select,option{-webkit-user-drag:auto}
 
     <!-- 결과 -->
     <div class="sim-result" id="simResult">
+      <div class="sim-status" id="simStatus" role="status" aria-live="polite" hidden>
+        <span class="sim-status__spinner" id="simStatusSpinner" aria-hidden="true"></span>
+        <span class="sim-status__text" id="simStatusText">조건에 맞는 현장 순위를 계산하고 있습니다…</span>
+        <button type="button" class="sim-status__retry" id="simRetry" hidden>다시 시도</button>
+      </div>
       <div class="sim-summary" aria-live="polite">
         <div>
           <p class="sim-summary__eyebrow">내 조건 추천 1순위</p>
@@ -653,440 +673,230 @@ input,textarea,select,option{-webkit-user-drag:auto}
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
 
-  var WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxz66nhB7bXyhV_4J3E3S5lq7d9_G3YzNK3FBLw3vJXoIL2eAbvCOCIMfvaPZwHy2s/exec';
-
   /* -------------------------------------------------------------------
-     Options
+     서버 API (Google Apps Script 웹앱)
+     현장 데이터·적합도 점수·자금/규제 계산은 모두 서버에서 수행하고,
+     이 페이지는 조건만 보내 결과(JSON)를 받아 화면에 그립니다.
      ------------------------------------------------------------------- */
-  var LABELS = {
-    identity: {
-      own1: '개인 (무주택·1주택)',
-      own2: '개인 (다주택)',
-      corp: '법인 (일반·1인 법인)'
-    },
-    cap: {
-      c5: '5억 이하',
-      c10: '10억 내외',
-      c20: '20억 내외',
-      c30: '30억 이상'
-    },
-    purpose: {
-      live: '실거주·라이프',
-      corp: '법인 사택·절세',
-      invest: '임대수익·투자'
-    },
-    reg: {
-      off: '토허제 비규제(오피스텔) 선호',
-      apt: '아파트(분상제·실거주) 포함'
-    }
-  };
+  var API_URL = 'https://script.google.com/macros/s/AKfycbxz66nhB7bXyhV_4J3E3S5lq7d9_G3YzNK3FBLw3vJXoIL2eAbvCOCIMfvaPZwHy2s/exec';
+  var WEB_APP_URL = API_URL;
+  var REQUEST_TIMEOUT = 15000;
 
   var DEFAULTS = { identity: 'own1', cap: 'c10', purpose: 'live', reg: 'off' };
+  var CONDITION_KEYS = ['identity', 'cap', 'purpose', 'reg'];
   var state = { identity: DEFAULTS.identity, cap: DEFAULTS.cap, purpose: DEFAULTS.purpose, reg: DEFAULTS.reg };
   var picked = null;
 
-  /* -------------------------------------------------------------------
-     Site data (2026.12.19 공개 자료·보도 기준)
-     ------------------------------------------------------------------- */
-  var SITES = [
-    {
-      id: 'parkside',
-      name: '더 파크사이드 스위트',
-      short: '더 파크사이드 스위트',
-      badge: '오피스텔 · 용산',
-      priceLine: '분양가 29.8억~185억 원 · 전용 53.5~185㎡',
-      desc: '용산 유엔사 부지 복합단지. 신세계백화점(신세계 리테일 몰)과 로즈우드 서울이 함께 조성됩니다.',
-      tags: ['중도금 60% 무이자', '법인 계약금 20%·잔금유예(보도)', '토허제 비규제', '신세계 리테일 몰·로즈우드'],
-      why: '용산 유엔사 부지 · 중도금 60% 무이자 · 토허제 비규제 오피스텔',
-      siteUrl: 'https://theparksideseoul.com/suites/main',
-      siteLabel: '공식 홈페이지 ↗',
-      noticeUrl: 'https://theparksideseoul.com/suites_resource/files/notice_250710.pdf',
-      external: true
-    },
-    {
-      id: 'clav60',
-      name: '더클라브60 워크앤 스테이 여의도',
-      short: '더클라브60 여의도',
-      badge: '오피스텔 · 여의도',
-      priceLine: '참고 분양가 10.6억~28.3억 원 (VAT 별도) · 전용 31~84㎡',
-      desc: 'WORK & STAY 콘셉트의 60실 한정 하이엔드 오피스텔. 법인 C레벨 세컨드 오피스에 맞춘 구성입니다.',
-      tags: ['중도금 40% 무이자', '최대 2,000만 원 바우처(연내)', '토허제 해당 없음', '법인 세컨드 오피스'],
-      why: '여의도 60실 한정 · 중도금 40% 무이자 · 법인 세컨드 오피스',
-      siteUrl: './clav60/',
-      siteLabel: '공식 홈페이지 ↗',
-      external: false
-    },
-    {
-      id: 'cordia',
-      name: '코르디아 용산',
-      short: '코르디아 용산',
-      badge: '오피스텔 · 용산',
-      priceLine: '분양가 28.1억~253.0억 원 (VAT 포함) · 전용 66.89~273.66㎡',
-      desc: '서울드래곤시티가 직접 운영하는 프리미엄 호텔 하우스. 인피니티 풀 등 호텔식 커뮤니티를 갖춘 88실입니다.',
-      tags: ['서울드래곤시티 직영', '인피니티 풀', '88실 한정', '토허제 비규제'],
-      why: '서울드래곤시티 직영 호스피탈리티 · 88실 한정 · 토허제 비규제',
-      siteUrl: './cordia/',
-      siteLabel: '공식 홈페이지 ↗',
-      external: false
-    },
-    {
-      id: 'banpo124',
-      name: '디에이치 반포124',
-      short: '디에이치 반포124',
-      badge: '아파트 · 서초 반포',
-      priceLine: '전용 84㎡ 약 33.4억 원 예상 · 분양가상한제 적용',
-      desc: '반포주공1단지 1·2·4주구 재건축. 총 5,007가구 중 1,801가구 일반분양, 전용 84㎡가 75.4%입니다.',
-      tags: ['분상제 적용', '2027.01 청약 전망', '토허제·실거주 체크', '법인 청약 제한'],
-      why: '분상제 적용 · 반포 5,007가구 대단지 아파트 · 2027.01 청약 전망',
-      siteUrl: './banpo124/',
-      siteLabel: '공식 홈페이지 ↗',
-      external: false
-    }
-  ];
+  var resultEl = $('#simResult');
+  var statusEl = $('#simStatus');
+  var statusText = $('#simStatusText');
+  var statusSpinner = $('#simStatusSpinner');
+  var retryBtn = $('#simRetry');
+
+  var lastResult = null;      // 마지막 서버 응답
+  var requestSeq = 0;         // 최신 요청만 화면에 반영하기 위한 순번
+  var submitSeq = 0;
+  var debounceTimer = null;
+  var loadingTimer = null;
 
   /* -------------------------------------------------------------------
-     Amount formatting · stage plan · capital note
+     상태 표시 (로딩 · 오류)
      ------------------------------------------------------------------- */
-  function won(v) {
-    var eok = Math.floor(v + 1e-9);
-    var man = Math.round((v - eok) * 10000);
-    if (man >= 10000) { eok += 1; man -= 10000; }
-    var out = '';
-    if (eok > 0) out += eok + '억 ';
-    if (man > 0) out += man.toLocaleString('en-US') + '만 ';
-    if (!out) out = '0';
-    return out + '원';
+  function showLoading() {
+    clearTimeout(loadingTimer);
+    loadingTimer = setTimeout(function () {
+      if (!statusEl) return;
+      statusEl.hidden = false;
+      statusEl.className = 'sim-status';
+      if (statusText) statusText.textContent = '조건에 맞는 현장 순위를 계산하고 있습니다…';
+      if (statusSpinner) statusSpinner.hidden = false;
+      if (retryBtn) retryBtn.hidden = true;
+      if (resultEl) resultEl.classList.add('is-loading');
+    }, 200);
   }
 
-  function stagePlan(id, identity) {
-    var own = identity !== 'corp';
-    if (id === 'parkside') {
-      var p = 29.83;
-      if (own) {
-        return {
-          note: '전용 53㎡ 29.83억 원 기준 · 부가세 포함',
-          contract: { amt: won(p * 0.10), sub: '분양가의 10% · 계약 시' },
-          mid: { amt: '0원', sub: '60% 무이자 대출 약 ' + won(p * 0.60) + ' (분양 중)' },
-          final: { amt: won(p * 0.30), sub: '분양가의 30% · 2027.06 입주 시' },
-          tax: '취득세(예상) 약 ' + won(p * 0.046) + ' · 4.6%',
-          extra: '입주 시 잔금과 중도금 대출(약 ' + won(p * 0.60) + ') 상환·전환이 함께 필요합니다.'
-        };
-      }
-      return {
-        note: '전용 53㎡ 29.83억 원 기준 · 부가세 포함',
-        contract: { amt: won(p * 0.20), sub: '분양가의 20% · 보도 기준 (1차 10% + 잔납 10%)' },
-        mid: { amt: '0원', sub: '잔금유예 조건 보도 · 법인·외국인' },
-        final: { amt: won(p * 0.80), sub: '분양가의 80% · 2027.06 입주 시' },
-        tax: '취득세(예상) 약 ' + won(p * 0.046) + ' · 4.6% (법인 취득 세제 별도 검토)',
-        extra: '보도 기준 계약금 20%만 있으면 계약 가능 — 잔여 80%는 잔금유예 조건입니다.'
-      };
-    }
-    if (id === 'clav60') {
-      var c = 10.5509;
-      return {
-        note: '전용 31㎡ E타입 10.55억 원 기준 · VAT 별도',
-        contract: { amt: '약 ' + won(c * 0.10), sub: '10% 가정 · 계약금률 상담 확인' },
-        mid: { amt: '0원', sub: '40% 무이자 대출 약 ' + won(c * 0.40) + ' (공식 안내)' },
-        final: { amt: '약 ' + won(c * 0.50), sub: '50% 가정 · 2028.02 입주 시 · 상담 확인' },
-        tax: '취득세(예상) 약 ' + won(c * 0.046) + ' · 4.6% 수준',
-        extra: 'VAT 별도 기준 — 부가세 10%(약 ' + won(c * 0.10) + ') 별도. 연내 계약 시 최대 2,000만 원 바우처(타입별 상이).'
-      };
-    }
-    if (id === 'cordia') {
-      var co = 28.1;
-      return {
-        note: '전용 66.89㎡ 28억 1,000만 원 기준 (28.1억~253.0억 · VAT 포함)',
-        contract: { amt: won(co * 0.10), sub: '분양가의 10% · 계약 시' },
-        mid: { amt: won(co * 0.60), sub: '분양가의 60% · 무이자 대출(보도)' },
-        final: { amt: won(co * 0.30), sub: '분양가의 30% · 입주 시 · 입주·계약 조건 상담 확인' },
-        tax: '취득세(예상) 약 ' + won(co * 0.046) + ' · 4.6%',
-        extra: '전용 66.89㎡(67E) 28억 1,000만 원 기준이며, 입주·계약 조건은 상담 시 최종 확인이 필요합니다.'
-      };
-    }
-    if (!own) {
-      return {
-        note: '아파트 청약 — 법인 신청 제한',
-        contract: { amt: '해당 없음', sub: '법인 청약 제한' },
-        mid: { amt: '—', sub: '분양권 전매는 토허제 허가 대상' },
-        final: { amt: '—', sub: '별도 검토 필요' },
-        tax: '법인 취득 시 취득세 중과·세제 검토',
-        extra: '아파트 청약은 법인이 신청할 수 없습니다. 분양권 전매 등 별도 경로는 토허제 허가 대상입니다.'
-      };
-    }
-    var b = 33.4;
-    return {
-      note: '전용 84㎡ 약 33.4억 원 예상 · 보도 기준',
-      contract: { amt: '약 ' + won(b * 0.20), sub: '20% 가정 · 보도 기준' },
-      mid: { amt: '약 ' + won(b * 0.60), sub: '60% · 중도금 대출 가능 여부·이자 확인' },
-      final: { amt: '약 ' + won(b * 0.20), sub: '20% · 2027.12 입주 예정' },
-      tax: '취득세(예상) 약 ' + won(b * 0.033) + ' · 3.3% (9억 초과 주택)',
-      extra: '주담대 최대 2억 원 가정 시 총 자기자본 약 32.5억 원(보도 추산).'
-    };
+  function showError() {
+    clearTimeout(loadingTimer);
+    if (!statusEl) return;
+    statusEl.hidden = false;
+    statusEl.className = 'sim-status sim-status--error';
+    if (statusText) statusText.textContent = '결과를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.';
+    if (statusSpinner) statusSpinner.hidden = true;
+    if (retryBtn) retryBtn.hidden = false;
+    if (resultEl) resultEl.classList.remove('is-loading');
   }
 
-  function capitalNote(id, identity, cap) {
-    var cp = '가용자본 ' + LABELS.cap[cap] + ' 기준 · ';
-    var own = identity !== 'corp';
-    if (id === 'parkside') {
-      if (own) {
-        return cp + ({
-          c5: '계약금+취득세 약 4.4억 — 계약은 가능하나 입주 시 잔금 8.9억·중도금 17.9억 전환 부담',
-          c10: '계약금+취득세 약 4.4억 — 계약 가능, 입주 시 잔금 8.9억 자금 계획 필요',
-          c20: '계약금+취득세 약 4.4억 — 여유 (입주 시 잔금 8.9억)',
-          c30: '계약금+취득세 약 4.4억 — 전액 현금도 가능한 수준'
-        })[cap];
-      }
-      return cp + ({
-        c5: '계약금+취득세 약 7.3억 — 가용자본으로는 계약금 부족',
-        c10: '계약금+취득세 약 7.3억 — 계약 가능, 잔여 80%는 잔금유예(보도)',
-        c20: '계약금+취득세 약 7.3억 — 여유 (잔여 80% 잔금유예)',
-        c30: '계약금+취득세 약 7.3억 — 잔금 23.9억까지 현금 여력'
-      })[cap];
-    }
-    if (id === 'clav60') {
-      return cp + ({
-        c5: '계약금+취득세 약 1.5억 — 계약 가능, 잔금 5.3억·VAT 별도 계획 필요',
-        c10: '계약금+취득세 약 1.5억 — 여유, 잔금 5.3억까지 충당 가능',
-        c20: '계약금+취득세 약 1.5억 — 여유 (상위 타입까지 검토 가능)',
-        c30: '계약금+취득세 약 1.5억 — 최상위 타입(28.3억)까지 검토 가능'
-      })[cap];
-    }
-    if (id === 'cordia') {
-      return cp + ({
-        c5: '계약금+취득세 약 4.1억 — 계약은 가능하나 입주 시 잔금 8.4억·중도금 16.9억 전환 부담',
-        c10: '계약금+취득세 약 4.1억 — 계약 가능, 입주 시 잔금 8.4억 자금 계획 필요',
-        c20: '계약금+취득세 약 4.1억 — 여유 (입주 시 잔금 8.4억)',
-        c30: '계약금+취득세 약 4.1억 — 28.1억+취득세 전액 현금도 가능한 수준'
-      })[cap];
-    }
-    if (!own) return '법인 청약 제한 — 이 조건에서는 추천하지 않습니다';
-    return cp + ({
-      c5: '계약금+취득세 약 7.8억 — 가용자본 5억 이하로 계약금 부족',
-      c10: '계약금+취득세 약 7.8억 — 계약은 가능하나 총 자기자본 약 32.5억 필요',
-      c20: '계약금 약 6.7억은 가능하나 총 자기자본 약 32.5억 — 자금조달 부족 가능',
-      c30: '총 자기자본 약 32.5억(주담대 2억 가정) — 30억 이상이면 현실적'
-    })[cap];
+  function clearStatus() {
+    clearTimeout(loadingTimer);
+    if (statusEl) statusEl.hidden = true;
+    if (resultEl) resultEl.classList.remove('is-loading');
   }
 
-  function getChecks(id, identity, reg) {
-    var regOff = reg === 'off';
-    var list = [];
-    if (id === 'parkside') {
-      list.push(regOff
-        ? '토허제 비규제(오피스텔) — 선택한 규제 선호에 부합'
-        : '토허제 비규제 오피스텔 — 아파트(분상제·실거주) 선호와는 방향이 다름');
-      if (identity === 'corp') {
-        list.push('법인 계약금 20%·잔여 80% 잔금유예 조건 보도 — 20%만 있으면 계약 가능');
-        list.push('법인은 중도금 대출 제한 가능 — 대출 조건 상담 확인 필요');
-        list.push('취득세 4.6% + 법인 취득 세제 검토 · 전매는 소유권이전등기 시까지 제한');
+  /* -------------------------------------------------------------------
+     서버 요청
+     ------------------------------------------------------------------- */
+  function buildUrl(extra) {
+    var parts = ['action=simulate'];
+    CONDITION_KEYS.forEach(function (k) { parts.push(k + '=' + encodeURIComponent(state[k])); });
+    parts.push('_=' + Date.now());
+    return API_URL + '?' + parts.join('&') + (extra || '');
+  }
+
+  function requestSimulation(immediate) {
+    clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(sendSimulation, immediate ? 0 : 180);
+  }
+
+  function sendSimulation() {
+    var seq = ++requestSeq;
+    var settled = false;
+    showLoading();
+
+    function accept(data) {
+      if (settled) return;
+      settled = true;
+      if (seq !== requestSeq) return;
+      if (data && data.ok && data.rows && data.rows.length) {
+        lastResult = data;
+        renderResults();
+        clearStatus();
       } else {
-        list.push(identity === 'own2'
-          ? '계약금 10%·중도금 60% 무이자·잔금 30% — 다주택자는 중도금 대출 제한 가능'
-          : '계약금 10%·중도금 60% 무이자·잔금 30% (2027.06 입주 시)');
-        list.push('오피스텔 취득세 4.6% · 계약 후 공동명의 변경 불가 — 계약 전 명의 설계');
-        list.push('투기과열지구 오피스텔 — 소유권이전등기 시까지 전매 제한');
+        showError();
       }
-      return list;
     }
-    if (id === 'clav60') {
-      list.push(regOff
-        ? '토지거래허가구역 해당 없음(공식 안내) — 선택한 비규제 선호에 부합'
-        : '토지거래허가구역 해당 없음 — 아파트 선호와는 방향이 다름');
-      list.push(identity === 'corp'
-        ? '법인 명의 계약 가능 — 법인 C레벨 세컨드 오피스 수요에 맞춘 상품'
-        : '실거주·전입신고 가능한 준주택 오피스텔(보도 기준)');
-      list.push('중도금 40% 무이자(공식 안내) · 연내 계약 시 최대 2,000만 원 바우처(타입별 상이)');
-      list.push('취득세 4.6% 수준 · 분양가·계약금 비율 비공개 — 상담 확인 필요 · 전매 가능(보도)');
-      return list;
+
+    function viaFallback() {
+      if (settled) return;
+      settled = true;
+      if (seq !== requestSeq) return;
+      jsonpSimulation(seq, accept);
     }
-    if (id === 'cordia') {
-      list.push(regOff
-        ? '토허제 비규제(오피스텔)·분양가상한제 제외 — 선택한 비규제 선호에 부합'
-        : '토허제 비규제 오피스텔 — 아파트 선호와는 방향이 다름');
-      list.push('분양가 28.1억~253.0억 원(VAT 포함) — 타입·층별 상세 분양가는 갤러리(서울드래곤시티 노보텔 9층) 상담 확인');
-      list.push('전용 66.89㎡ 28.1억 원 기준 계약금 10%·중도금 60% 무이자·잔금 30% — 입주·계약 조건은 상담 시 최종 확인');
-      list.push(identity === 'corp'
-        ? '법인 취득 세제 검토 · 전매제한 미적용(보도) · 서울드래곤시티 직영 호스피탈리티(88실)'
-        : '서울드래곤시티 직영 호스피탈리티 · 인피니티 풀 · 취득세 4.6% 수준 · 전매제한 미적용(보도)');
-      return list;
+
+    var xhr = new XMLHttpRequest();
+    try {
+      xhr.open('GET', buildUrl(), true);
+      xhr.timeout = REQUEST_TIMEOUT;
+      xhr.onreadystatechange = function () {
+        if (xhr.readyState !== 4) return;
+        if (xhr.status >= 200 && xhr.status < 300) {
+          var data = null;
+          try { data = JSON.parse(xhr.responseText); } catch (e) { data = null; }
+          if (data && data.ok) { accept(data); return; }
+        }
+        viaFallback();
+      };
+      xhr.ontimeout = viaFallback;
+      xhr.onerror = viaFallback;
+      xhr.send();
+    } catch (e) {
+      viaFallback();
     }
-    /* banpo124 */
-    list.push(regOff
-      ? '아파트 대상 — 선택한 토허제 비규제(오피스텔) 선호와 다름 (토허제·실거주 체크)'
-      : '아파트(분상제·실거주) 포함 선호에 부합 — 분양가상한제 적용');
-    if (identity === 'corp') {
-      list.push('법인 청약 제한 — 아파트 청약 불가 · 분양권 전매는 토허제 허가 대상');
-      list.push('입주자모집공고 3차 연기(12.18) → 2027.01 청약 전망 (미확정)');
-      list.push('법인 취득 세제·중과 검토 필요 · 계약 전 별도 경로 확인');
-    } else {
-      list.push(identity === 'own2'
-        ? '다주택자 청약 제한·가점 불리 가능 — 취득세 중과 세무 상담'
-        : '무주택 청약 유리 — 청약통장·가점 요건 확인');
-      list.push('토허제 대상 아파트 — 최초 분양계약은 비대상, 분양권 전매는 허가 대상');
-      list.push('실거주의무·자금조달계획서 여부 확인 필수 · 입주자모집공고 3차 연기(12.18) → 2027.01 청약 전망(미확정)');
-      list.push('9억 초과 취득세 3.3% — 다주택·법인 중과 여부는 세무 상담 필요');
+  }
+
+  /* fetch/XHR이 막힌 환경을 위한 JSONP 보조 경로 (Apps Script callback 지원) */
+  function jsonpSimulation(seq, accept) {
+    var cbName = '__hsSimCallback';
+    var script = document.createElement('script');
+    var done = false;
+
+    function cleanup() {
+      if (script.parentNode) script.parentNode.removeChild(script);
+      try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
     }
-    return list;
+
+    window[cbName] = function (data) {
+      if (done) return;
+      done = true;
+      cleanup();
+      if (seq !== requestSeq) return;
+      accept(data);
+    };
+    script.onerror = function () {
+      if (done) return;
+      done = true;
+      cleanup();
+      if (seq !== requestSeq) return;
+      showError();
+    };
+    script.src = buildUrl('&callback=' + cbName);
+    document.body.appendChild(script);
+
+    setTimeout(function () {
+      if (done) return;
+      done = true;
+      cleanup();
+      if (seq !== requestSeq) return;
+      showError();
+    }, REQUEST_TIMEOUT);
   }
 
   /* -------------------------------------------------------------------
-     Ranking (단순 적합도 점수)
+     Rendering
      ------------------------------------------------------------------- */
-  var SCORE = {
-    parkside: {
-      purpose: { live: 15, corp: 16, invest: 8 },
-      identity: { own1: 8, own2: 2, corp: 8 },
-      reg: { off: 10, apt: 0 },
-      capital: {
-        own1: { c5: -18, c10: -4, c20: 8, c30: 14 },
-        own2: { c5: -18, c10: -4, c20: 8, c30: 14 },
-        corp: { c5: -22, c10: 2, c20: 8, c30: 14 }
-      }
-    },
-    clav60: {
-      purpose: { live: 6, corp: 15, invest: 12 },
-      identity: { own1: 4, own2: 4, corp: 12 },
-      reg: { off: 10, apt: -2 },
-      capital: {
-        own1: { c5: 4, c10: 12, c20: 10, c30: 10 },
-        own2: { c5: 4, c10: 12, c20: 10, c30: 10 },
-        corp: { c5: 2, c10: 12, c20: 10, c30: 10 }
-      }
-    },
-    cordia: {
-      purpose: { live: 14, corp: 14, invest: 15 },
-      identity: { own1: 6, own2: 4, corp: 8 },
-      reg: { off: 10, apt: 0 },
-      capital: {
-        own1: { c5: -18, c10: -4, c20: 8, c30: 14 },
-        own2: { c5: -18, c10: -4, c20: 8, c30: 14 },
-        corp: { c5: -18, c10: -2, c20: 8, c30: 12 }
-      }
-    },
-    banpo124: {
-      purpose: { live: 18, corp: -30, invest: 5 },
-      identity: { own1: 14, own2: -8, corp: -40 },
-      reg: { off: -10, apt: 16 },
-      capital: {
-        own1: { c5: -25, c10: -15, c20: -6, c30: 12 },
-        own2: { c5: -30, c10: -20, c20: -12, c30: 2 },
-        corp: { c5: -35, c10: -35, c20: -35, c30: -30 }
-      }
-    }
-  };
-
-  function rawScore(id, s) {
-    var t = SCORE[id];
-    return 40 + t.purpose[s.purpose] + t.identity[s.identity] + t.reg[s.reg] + t.capital[s.identity][s.cap];
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
   }
 
-  function fitLabel(score) {
-    if (score >= 85) return '매우 적합';
-    if (score >= 70) return '적합';
-    if (score >= 55) return '조건부 적합';
-    return '신중 검토';
-  }
-
-  function capNoteShort() {
-    return LABELS.cap[state.cap];
-  }
-
-  function condLine(sep) {
-    return [
-      LABELS.identity[state.identity],
-      LABELS.cap[state.cap],
-      LABELS.purpose[state.purpose],
-      LABELS.reg[state.reg]
-    ].join(sep || ' · ');
-  }
-
-  function ranked() {
-    var rows = SITES.map(function (site, idx) {
-      return { site: site, idx: idx, raw: rawScore(site.id, state) };
-    });
-    rows.sort(function (a, b) { return b.raw - a.raw || a.idx - b.idx; });
-    return rows;
-  }
-
-  var topName = '';
-
-  function cardHTML(row, rank) {
-    var site = row.site;
-    var displayScore = Math.max(0, Math.min(100, row.raw));
-    var isTop = rank === 1;
-    var isPicked = picked === site.name;
-    var excluded = site.id === 'banpo124' && state.identity === 'corp';
-    var st = stagePlan(site.id, state.identity);
-    var checks = getChecks(site.id, state.identity, state.reg);
-    var cap = capitalNote(site.id, state.identity, state.cap);
-
-    var tags = site.tags.map(function (t) { return '<li>' + t + '</li>'; }).join('');
-    var checkLis = checks.map(function (t) { return '<li>' + t + '</li>'; }).join('');
+  function cardHTML(row) {
+    var isTop = row.rank === 1;
+    var isPicked = picked === row.name;
+    var excluded = !!row.excluded;
+    var cls = 'sim-card' + (isTop ? ' is-top' : '') + (isPicked ? ' is-picked' : '') + (excluded ? ' is-excluded' : '');
     var linkAttrs = ' target="_blank" rel="noopener"';
 
-    var cls = 'sim-card' + (isTop ? ' is-top' : '') + (isPicked ? ' is-picked' : '') + (excluded ? ' is-excluded' : '');
+    var tags = (row.tags || []).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
+    var checkLis = (row.checks || []).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
+    var st = row.stage || {};
+    var contract = st.contract || {};
+    var mid = st.mid || {};
+    var final = st.final || {};
 
     return '' +
-      '<li class="' + cls + '" data-id="' + site.id + '">' +
+      '<li class="' + cls + '" data-id="' + esc(row.id) + '">' +
         '<div class="sim-card__head">' +
-          '<span class="sim-card__rank"><b>' + rank + '</b>순위</span>' +
-          '<span class="sim-card__badge">' + site.badge + '</span>' +
+          '<span class="sim-card__rank"><b>' + esc(row.rank) + '</b>순위</span>' +
+          '<span class="sim-card__badge">' + esc(row.badge) + '</span>' +
           '<span class="sim-card__fit">' +
-            '<span class="sim-card__fit-label">' + fitLabel(displayScore) + '</span>' +
-            '<span class="sim-card__fit-bar" aria-hidden="true"><i style="width:' + displayScore + '%"></i></span>' +
-            '<b>' + displayScore + '</b>' +
+            '<span class="sim-card__fit-label">' + esc(row.fitLabel) + '</span>' +
+            '<span class="sim-card__fit-bar" aria-hidden="true"><i style="width:' + esc(row.score) + '%"></i></span>' +
+            '<b>' + esc(row.score) + '</b>' +
           '</span>' +
         '</div>' +
         '<div class="sim-card__title-row">' +
-          '<h3 class="sim-card__title">' + site.name + '</h3>' +
+          '<h3 class="sim-card__title">' + esc(row.name) + '</h3>' +
           (isTop ? '<span class="sim-card__topflag">추천 1순위</span>' : '') +
         '</div>' +
-        '<p class="sim-card__price">' + site.priceLine + '</p>' +
-        '<p class="sim-card__desc">' + site.desc + '</p>' +
+        '<p class="sim-card__price">' + esc(row.priceLine) + '</p>' +
+        '<p class="sim-card__desc">' + esc(row.desc) + '</p>' +
         '<ul class="sim-card__tags">' + tags + '</ul>' +
-        '<p class="sim-card__cap">' + cap + '</p>' +
-        '<p class="sim-card__plan-note">시점별 필요 자기자본 · ' + st.note + '</p>' +
+        '<p class="sim-card__cap">' + esc(row.capital) + '</p>' +
+        '<p class="sim-card__plan-note">시점별 필요 자기자본 · ' + esc(st.note) + '</p>' +
         '<div class="sim-card__stages" role="group" aria-label="시점별 필요 자기자본">' +
-          '<div class="sim-stage sim-stage--contract"><span class="sim-stage__label">계약금</span><strong class="sim-stage__amt">' + st.contract.amt + '</strong><span class="sim-stage__sub">' + st.contract.sub + '</span></div>' +
-          '<div class="sim-stage sim-stage--mid"><span class="sim-stage__label">중도금</span><strong class="sim-stage__amt">' + st.mid.amt + '</strong><span class="sim-stage__sub">' + st.mid.sub + '</span></div>' +
-          '<div class="sim-stage sim-stage--final"><span class="sim-stage__label">잔금</span><strong class="sim-stage__amt">' + st.final.amt + '</strong><span class="sim-stage__sub">' + st.final.sub + '</span></div>' +
+          '<div class="sim-stage sim-stage--contract"><span class="sim-stage__label">계약금</span><strong class="sim-stage__amt">' + esc(contract.amt) + '</strong><span class="sim-stage__sub">' + esc(contract.sub) + '</span></div>' +
+          '<div class="sim-stage sim-stage--mid"><span class="sim-stage__label">중도금</span><strong class="sim-stage__amt">' + esc(mid.amt) + '</strong><span class="sim-stage__sub">' + esc(mid.sub) + '</span></div>' +
+          '<div class="sim-stage sim-stage--final"><span class="sim-stage__label">잔금</span><strong class="sim-stage__amt">' + esc(final.amt) + '</strong><span class="sim-stage__sub">' + esc(final.sub) + '</span></div>' +
         '</div>' +
-        '<p class="sim-card__tax">' + st.tax + '</p>' +
-        (st.extra ? '<p class="sim-card__extra">' + st.extra + '</p>' : '') +
+        '<p class="sim-card__tax">' + esc(st.tax) + '</p>' +
+        (st.extra ? '<p class="sim-card__extra">' + esc(st.extra) + '</p>' : '') +
         '<div class="sim-card__checks">' +
           '<h4>명의 · 규제 체크포인트</h4>' +
           '<ul>' + checkLis + '</ul>' +
         '</div>' +
         '<div class="sim-card__foot">' +
           '<span class="sim-card__links">' +
-            '<a class="sim-card__site" href="' + site.siteUrl + '"' + linkAttrs + '>' + site.siteLabel + '</a>' +
-            (site.noticeUrl ? '<a class="sim-card__site sim-card__site--pdf" href="' + site.noticeUrl + '" download' + linkAttrs + '>공식 모집공고문 PDF ↗</a>' : '') +
+            '<a class="sim-card__site" href="' + esc(row.siteUrl) + '"' + linkAttrs + '>' + esc(row.siteLabel) + '</a>' +
+            (row.noticeUrl ? '<a class="sim-card__site sim-card__site--pdf" href="' + esc(row.noticeUrl) + '" download' + linkAttrs + '>공식 모집공고문 PDF ↗</a>' : '') +
           '</span>' +
-          '<button type="button" class="sim-card__pick" data-pick="' + site.name + '">' + (isPicked ? '선택됨 ✓' : '이 현장으로 상담') + '</button>' +
+          '<button type="button" class="sim-card__pick" data-pick="' + esc(row.name) + '">' + (isPicked ? '선택됨 ✓' : '이 현장으로 상담') + '</button>' +
         '</div>' +
       '</li>';
   }
 
-  function renderResults() {
-    var rows = ranked();
-    var top = rows[0];
-    topName = top.site.name;
-    var target = picked || topName;
-    var targetIsPicked = !!picked;
-
-    $('#simTopName').textContent = top.site.name;
-    $('#simTopWhy').textContent = top.site.why;
-    $('#simCondLine').textContent = condLine(' · ');
-
-    $('#simPodium').innerHTML = rows.map(function (row, i) {
-      var s = Math.max(0, Math.min(100, row.raw));
-      return '<li><b>' + (i + 1) + '</b><span>' + row.site.short + '</span><em>' + s + '</em></li>';
-    }).join('');
-
-    $('#simRank').innerHTML = rows.map(function (row, i) {
-      return cardHTML(row, i + 1);
-    }).join('');
-
+  function bindPickButtons() {
     $$('#simRank .sim-card__pick').forEach(function (btn) {
       btn.addEventListener('click', function () {
         picked = btn.getAttribute('data-pick');
@@ -1097,10 +907,29 @@ input,textarea,select,option{-webkit-user-drag:auto}
         if (nameInput && !$('#simForm').hidden) nameInput.focus({ preventScroll: true });
       });
     });
+  }
 
-    $('#consultCondition').textContent = condLine(' · ');
+  function renderResults() {
+    if (!lastResult) return;
+    var rows = lastResult.rows;
+    var top = lastResult.top || rows[0];
+    var target = picked || top.name;
+    var targetIsPicked = !!picked;
+
+    $('#simTopName').textContent = top.name;
+    $('#simTopWhy').textContent = top.why;
+    $('#simCondLine').textContent = lastResult.condition.line;
+
+    $('#simPodium').innerHTML = rows.map(function (row) {
+      return '<li><b>' + esc(row.rank) + '</b><span>' + esc(row.short) + '</span><em>' + esc(row.score) + '</em></li>';
+    }).join('');
+
+    $('#simRank').innerHTML = rows.map(cardHTML).join('');
+    bindPickButtons();
+
+    $('#consultCondition').textContent = lastResult.condition.line;
     $('#consultTarget').textContent = target + (targetIsPicked ? ' (직접 선택)' : ' (추천 1순위)');
-    $('#formTargetLine').textContent = target + (targetIsPicked ? ' · 직접 선택' : ' · 추천 1순위') + ' / ' + LABELS.cap[state.cap] + ' · ' + LABELS.purpose[state.purpose];
+    $('#formTargetLine').textContent = target + (targetIsPicked ? ' · 직접 선택' : ' · 추천 1순위') + ' / ' + lastResult.condition.labels.cap + ' · ' + lastResult.condition.labels.purpose;
   }
 
   /* -------------------------------------------------------------------
@@ -1123,7 +952,7 @@ input,textarea,select,option{-webkit-user-drag:auto}
       picked = null;
       syncChips();
       restoreFormIfSuccess();
-      renderResults();
+      requestSimulation();
     });
   });
 
@@ -1135,8 +964,12 @@ input,textarea,select,option{-webkit-user-drag:auto}
     picked = null;
     syncChips();
     restoreFormIfSuccess();
-    renderResults();
+    requestSimulation();
   });
+
+  if (retryBtn) {
+    retryBtn.addEventListener('click', function () { requestSimulation(true); });
+  }
 
   /* -------------------------------------------------------------------
      Header
@@ -1180,6 +1013,10 @@ input,textarea,select,option{-webkit-user-drag:auto}
   var submitError = $('#formSubmitError');
   var submitLabel = submitBtn ? submitBtn.innerHTML : '';
   var submitting = false;
+
+  function conditionLine() {
+    return lastResult ? lastResult.condition.line : '';
+  }
 
   function formatPhone(raw) {
     var d = String(raw).replace(/\D/g, '').slice(0, 11);
@@ -1234,7 +1071,7 @@ input,textarea,select,option{-webkit-user-drag:auto}
       ['성명', payload.name],
       ['연락처', payload.phone],
       ['관심 현장', payload.projects],
-      ['선택 조건', condLine(' · ')]
+      ['선택 조건', conditionLine()]
     ].forEach(function (pair) {
       var row = document.createElement('div');
       var dt = document.createElement('dt');
@@ -1292,12 +1129,14 @@ input,textarea,select,option{-webkit-user-drag:auto}
 
     if (submitting) return;
 
-    var target = picked || topName;
+    var target = picked || (lastResult ? lastResult.top.name : '');
+    if (!target) target = '추천 희망';
+
     var payload = {
       name: name,
       phone: formatPhone(phoneDigits),
       projects: target,
-      source: '/simulator.html | 조건: ' + condLine(' / ')
+      source: '/simulator.html | 조건: ' + conditionLine()
     };
 
     submitError.hidden = true;
@@ -1340,7 +1179,7 @@ input,textarea,select,option{-webkit-user-drag:auto}
 
   /* initial render */
   syncChips();
-  renderResults();
+  requestSimulation(true);
 })();
 </script>
 <script>
