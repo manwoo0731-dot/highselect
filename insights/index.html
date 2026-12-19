@@ -158,7 +158,7 @@ img,svg{display:block;max-width:100%}
 .ins-card.is-hidden{display:none}
 .ins-card__link{position:absolute;inset:0;z-index:3}
 .ins-card__link:focus-visible{outline:2px solid var(--green);outline-offset:-2px}
-.ins-card__art{position:relative;isolation:isolate;height:200px;overflow:hidden;background:var(--green-dark)}
+.ins-card__art{position:relative;isolation:isolate;height:170px;overflow:hidden;background:var(--green-dark)}
 .ins-card__art::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(8,26,20,.5) 0%,rgba(8,26,20,.08) 42%,rgba(8,26,20,.78) 100%);pointer-events:none}
 .ins-card__art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .ins-card:hover .ins-card__art img{transform:scale(1.045)}
@@ -169,14 +169,20 @@ img,svg{display:block;max-width:100%}
 .ins-card__cat{display:inline-block;padding:6px 10px;border:1px solid rgba(255,255,255,.55);border-radius:999px;background:rgba(8,28,21,.48);font-size:12px;font-weight:700;line-height:1.2;color:#fff}
 .ins-card__no{font-size:13px;font-weight:700;letter-spacing:.08em;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.6)}
 .ins-card__artfoot{position:absolute;left:18px;right:18px;bottom:14px;z-index:2;font-size:12.5px;font-weight:700;letter-spacing:.08em;color:rgba(255,255,255,.95);text-shadow:0 1px 8px rgba(0,0,0,.6)}
-.ins-card__body{display:flex;flex:1;flex-direction:column;padding:20px 24px 22px}
-.ins-card__title{font-size:20px;font-weight:700;line-height:1.42;letter-spacing:-.03em;color:var(--ink)}
-.ins-card__dek{margin-top:10px;font-size:14.5px;line-height:1.68;color:#4a5058}
+.ins-card__body{display:flex;flex:1;flex-direction:column;padding:16px 22px 18px}
+.ins-card__title{font-size:19px;font-weight:700;line-height:1.42;letter-spacing:-.03em;color:var(--ink)}
+.ins-card__dek{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin-top:8px;font-size:14px;line-height:1.62;color:#4a5058}
 .ins-card__point{margin-top:14px;padding:12px 14px;border-left:3px solid var(--green);border-radius:0 6px 6px 0;background:var(--green-tint);font-size:13.5px;line-height:1.65;color:var(--ink-2)}
 .ins-card__point b{display:block;margin-bottom:3px;font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--green)}
-.ins-card__foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:16px;border-top:1px solid var(--line-soft);font-size:12.5px;color:var(--muted)}
+.ins-card__foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:12px;border-top:1px solid var(--line-soft);font-size:12.5px;color:var(--muted)}
 .ins-card__more{font-size:13.5px;font-weight:700;color:var(--green)}
 .ins-card__more i{font-style:normal}
+@media (max-width:760px){
+  .ins-section{padding:20px 0 56px}
+  .filter-bar{padding:8px 10px;margin-bottom:14px;gap:8px 6px}
+  .filter-btn{height:32px;padding:0 10px;font-size:12.5px}
+  .filter-tools{display:none}
+}
 .ins-empty{display:none;margin-top:8px;padding:44px 20px;border:1px dashed var(--gray-300);border-radius:var(--radius);text-align:center;font-size:14.5px;color:var(--muted)}
 .ins-empty.is-visible{display:block}
 .ins-note{margin-top:26px;font-size:13px;line-height:1.7;color:var(--muted)}
@@ -419,13 +425,22 @@ img,svg{display:block;max-width:100%}
 }
 @media (max-width:760px){
   .container{padding:0 20px}
-  .ins-hero{padding:36px 0 32px}
-  .ins-hero__lead{font-size:16px}
+  .ins-hero{padding:24px 0 22px}
+  .ins-hero__eyebrow{margin-bottom:8px;font-size:13px}
+  .ins-hero__title{font-size:32px}
+  .ins-hero__lead{margin-top:12px;font-size:15px;line-height:1.62}
+  .ins-hero__meta{margin-top:14px}
+  .ins-hero__cta{margin-top:18px}
   .ins-hero__cta .btn{flex:1 1 0}
-  .ins-section{padding:40px 0 64px}
+  .ins-section{padding:28px 0 60px}
+  .filter-bar{margin-bottom:16px}
   .ins-grid{grid-template-columns:1fr}
   .filter-tools{width:100%;justify-content:space-between}
-  .ins-card__body{padding:18px 18px 20px}
+  .ins-card__art{height:136px}
+  .ins-card__arttop{left:14px;right:14px;top:12px}
+  .ins-card__artfoot{left:14px;right:14px;bottom:10px}
+  .ins-card__body{padding:14px 16px 16px}
+  .ins-card__title{font-size:18px}
   .prose{font-size:16px}
   .prose h2{font-size:22px;margin-top:40px}
   .prose h3{font-size:17.5px}
@@ -445,8 +460,8 @@ img,svg{display:block;max-width:100%}
   .consult{padding:64px 0 72px}
 }
 @media (max-width:520px){
-  .ins-hero__meta,.article-hero__meta{flex-direction:column;align-items:flex-start;gap:3px}
-  .ins-hero__meta li + li::before,.article-hero__meta li + li::before{display:none}
+  .ins-hero__meta,.article-hero__meta{flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 0;font-size:12.5px}
+  .ins-hero__meta li + li::before,.article-hero__meta li + li::before{content:"";display:inline-block;width:3px;height:3px;margin:0 8px;border-radius:50%;background:#b9c0c8}
   .inline-cta__btns{width:100%}
   .inline-cta__btns .btn{width:100%}
   .prose ol.checklist li{padding:12px 14px 12px 44px}
@@ -543,8 +558,7 @@ input,textarea,select,option{-webkit-user-drag:auto}
         </div>
         <div class="ins-card__body">
           <h2 class="ins-card__title">더 파크사이드 스위트 — 29.8억의 문턱, 그 너머의 유엔사 부지</h2>
-          <p class="ins-card__dek">취득세 4.6%, 중도금 60% 무이자의 끝에 오는 잔금. 높은 문턱을 먼저 짚고도 이 현장이 대체재가 없는 이유를 설명합니다.</p>
-          <p class="ins-card__point"><b>한 줄 결론</b>계약금과 취득세 4억 4,000만 원 안팎, 2027년 6월 잔금 약 8억 9,500만 원. 준비된 분께는 유엔사 부지·신세계 리테일 몰·로즈우드 서울의 조합이 독보적입니다.</p>
+          <p class="ins-card__dek">취득세 4.6%, 중도금 60% 무이자. 높은 문턱과 그래도 대체재가 없는 이유.</p>
           <div class="ins-card__foot">
             <span>2026.12.19 · 약 8분</span>
             <span class="ins-card__more">칼럼 읽기 <i>→</i></span>
@@ -563,8 +577,7 @@ input,textarea,select,option{-webkit-user-drag:auto}
         </div>
         <div class="ins-card__body">
           <h2 class="ins-card__title">디에이치 반포 124 — ‘로또 청약’이라는 말 뒤의 세 가지 계산</h2>
-          <p class="ins-card__dek">분상제 3.3㎡당 9,768만 원, 84㎡ 약 33.4억. 토허제·실거주 의무·3차 연기까지, 청약 전에 계산해야 할 숫자를 정리했습니다.</p>
-          <p class="ins-card__point"><b>한 줄 결론</b>주담대 2억 원 가정 시 총 자기자본 약 32.5억 원. 30억 원 이상 현금 동원력이 없는 청약은 아닙니다.</p>
+          <p class="ins-card__dek">분상제 84㎡ 약 33.4억. 토허제·실거주 의무·3차 연기, 청약 전 계산.</p>
           <div class="ins-card__foot">
             <span>2026.12.19 · 약 8분</span>
             <span class="ins-card__more">칼럼 읽기 <i>→</i></span>
@@ -583,8 +596,7 @@ input,textarea,select,option{-webkit-user-drag:auto}
         </div>
         <div class="ins-card__body">
           <h2 class="ins-card__title">더클라브 60 — 2,000만 원 바우처와 60실, 실익으로 계산했습니다</h2>
-          <p class="ins-card__dek">참고 분양가 10.6억~28.3억 원(VAT 별도). 바우처·1년 무상 서비스·중도금 40% 무이자는 실질 가격을 얼마나 낮춰 줄까요.</p>
-          <p class="ins-card__point"><b>한 줄 결론</b>VAT 약 1억 600만 원, 취득세 약 4,850만 원. 바우처 2,000만 원은 ‘가격 인하’가 아니라 계약을 앞당기는 장치입니다.</p>
+          <p class="ins-card__dek">10.6억~28.3억, 60실. 바우처·1년 무상 서비스·중도금 40% 무이자의 실익.</p>
           <div class="ins-card__foot">
             <span>2026.12.19 · 약 7분</span>
             <span class="ins-card__more">칼럼 읽기 <i>→</i></span>
@@ -603,8 +615,7 @@ input,textarea,select,option{-webkit-user-drag:auto}
         </div>
         <div class="ins-card__body">
           <h2 class="ins-card__title">코르디아 용산 — 28.1억부터 253.0억, 아홉 배 차이를 같은 잣대로 보면 안 됩니다</h2>
-          <p class="ins-card__dek">서울드래곤시티 직영 88실. 프리미어·스위트·펜트하우스가 사실상 다른 시장인 이유와 서비스 유지비를 짚습니다.</p>
-          <p class="ins-card__point"><b>한 줄 결론</b>28.1억 기준 취득세 약 1.29억 원, 253억 기준 약 11.6억 원. 등급마다 대체재가 완전히 다릅니다.</p>
+          <p class="ins-card__dek">서울드래곤시티 직영 88실. 프리미어~펜트하우스, 등급마다 다른 시장.</p>
           <div class="ins-card__foot">
             <span>2026.12.19 · 약 8분</span>
             <span class="ins-card__more">칼럼 읽기 <i>→</i></span>
