@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>하이셀렉트 시뮬레이터 — 내 조건에 맞는 하이엔드 분양 찾기 | HIGHSELECT</title>
 <meta name="description" content="하이셀렉트(HIGHSELECT) 자금·규제 시뮬레이터. 매입 명의, 가용 자기자본, 목적, 규제 선호 4가지 조건으로 서울 하이엔드 분양 4개 현장의 적합도 순위와 계약금·중도금·잔금 시점별 필요 자기자본, 명의·규제 체크포인트를 한눈에 확인하세요.">
@@ -12,6 +13,8 @@
 <link rel="canonical" href="https://highselect.co.kr/simulator.html">
 <meta name="robots" content="index, follow">
 <meta property="og:url" content="https://highselect.co.kr/simulator.html">
+<meta property="og:image" content="https://highselect.co.kr/images/parkside.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23144D38'/%3E%3Cpath d='M19 14v36M45 14v36M19 32h26' stroke='%23ffffff' stroke-width='5' fill='none'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -207,7 +210,9 @@ img,svg{display:block;max-width:100%}
 .sim-card__checks li::before{content:"";position:absolute;left:0;top:8px;width:4px;height:4px;border-radius:1px;background:var(--green)}
 .sim-card__foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:16px}
 .sim-card__site{font-size:13px;font-weight:700;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--gray-300)}
+.sim-card__links{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
 .sim-card__site:hover{color:var(--green);border-color:var(--green)}
+.sim-card__site--pdf{color:var(--green);border-color:var(--green)}
 .sim-card__pick{height:36px;padding:0 12px;border:1px solid var(--gray-300);border-radius:6px;background:#fff;font-family:inherit;font-size:13px;font-weight:700;color:var(--ink-2);cursor:pointer;transition:border-color .15s,background-color .15s,color .15s}
 .sim-card__pick:hover{border-color:var(--green);background:var(--green-tint);color:var(--green)}
 .sim-card.is-picked .sim-card__pick{background:var(--green);border-color:var(--green);color:#fff}
@@ -365,6 +370,12 @@ img,svg{display:block;max-width:100%}
   .footer-grid{grid-template-columns:1fr}
   .success__summary > div{grid-template-columns:76px 1fr}
 }
+
+/* ===== Front-end protection (parkside-suites 동일 수준) ===== */
+html,body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;-webkit-touch-callout:none}
+img,video{-webkit-user-drag:none;user-drag:none;-webkit-user-select:none;user-select:none}
+input,textarea,select,option,label,[contenteditable="true"]{-webkit-user-select:text !important;-moz-user-select:text !important;-ms-user-select:text !important;user-select:text !important;-webkit-touch-callout:default}
+input,textarea,select,option{-webkit-user-drag:auto}
 </style>
 </head>
 <body>
@@ -388,7 +399,7 @@ img,svg{display:block;max-width:100%}
       <a class="nav__link" href="index.html#projects">현장 비교</a>
       <a class="nav__link" href="index.html#compare">핵심 비교표</a>
       <a class="nav__link" href="simulator.html" aria-current="page">시뮬레이터</a>
-      <a class="nav__link" href="index.html#apply">VIP 자료 신청</a>
+      <a class="nav__link" href="index.html#apply">1:1 상담 신청</a>
       <a class="btn btn--green nav__mobile-cta" href="#consult">상담 신청</a>
     </nav>
 
@@ -520,9 +531,9 @@ img,svg{display:block;max-width:100%}
   <div class="container">
     <div class="sim-consult__grid">
       <div class="sim-consult__intro">
-        <p class="eyebrow">맞춤 리포트 · 상담</p>
-        <h2 class="section-title" id="consultTitle">이 조건으로 맞춤 리포트·<br>상담 받기</h2>
-        <p>지금 선택하신 조건과 추천 현장을 그대로 담아 접수합니다. 담당자가 조건에 맞는 분양가·계약 조건·규제·자금 계획을 정리해 연락드립니다.</p>
+        <p class="eyebrow">방문 예약 · 1:1 상담</p>
+        <h2 class="section-title" id="consultTitle">이 조건으로 방문 예약·<br>1:1 상담 신청하기</h2>
+        <p>지금 선택하신 조건과 추천 현장을 그대로 담아 접수합니다. 담당자가 확인 후 1:1 상담과 방문 예약 일정을 안내해 드립니다.</p>
 
         <dl class="sim-consult__cond" aria-live="polite">
           <dt>선택 조건</dt>
@@ -566,23 +577,23 @@ img,svg{display:block;max-width:100%}
             <p class="consent__error" id="consentError">개인정보 수집·이용 동의가 필요합니다.</p>
             <details class="consent__details">
               <summary>수집 항목 · 이용 목적 보기</summary>
-              <p>수집·이용 항목: 성명, 연락처, 시뮬레이터 선택 조건 / 이용 목적: 맞춤 리포트 제공 및 분양 상담 / 보유 기간: 상담 목적 달성 시까지. 동의를 거부할 수 있으나, 거부 시 상담 신청이 제한됩니다.</p>
+              <p>수집·이용 항목: 성명, 연락처, 시뮬레이터 선택 조건 / 이용 목적: 1:1 분양 상담 및 방문 예약 안내 / 보유 기간: 상담 목적 달성 시까지. 동의를 거부할 수 있으나, 거부 시 상담 신청이 제한됩니다.</p>
             </details>
           </div>
 
-          <button class="btn btn--green btn--lg btn--full" type="submit" id="submitBtn">이 조건으로 맞춤 리포트·상담 신청하기 <span class="btn__arrow" aria-hidden="true">→</span></button>
+          <button class="btn btn--green btn--lg btn--full" type="submit" id="submitBtn">이 조건으로 1:1 상담 신청하기 <span class="btn__arrow" aria-hidden="true">→</span></button>
           <p class="form__error" id="formSubmitError" role="alert" hidden></p>
-          <p class="form__demo"><b>안내</b> 접수하신 정보는 맞춤 리포트 발송과 상담 연락 목적으로만 사용됩니다.</p>
+          <p class="form__demo"><b>안내</b> 접수하신 정보는 1:1 상담 및 방문 예약 연락 목적으로만 사용됩니다.</p>
         </form>
 
         <div class="form-success" id="simSuccess" hidden aria-live="polite">
           <div class="success__icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </div>
-          <h3 class="success__title" id="successTitle" tabindex="-1">맞춤 리포트·상담 신청이 접수되었습니다.</h3>
-          <p class="success__desc">담당자가 확인 후 선택하신 조건에 맞는 리포트와 상담 일정을 안내드립니다.</p>
+          <h3 class="success__title" id="successTitle" tabindex="-1">1:1 상담 신청이 접수되었습니다.</h3>
+          <p class="success__desc">담당자가 확인 후 선택하신 조건에 맞는 상담과 방문 예약 일정을 안내드립니다.</p>
           <dl class="success__summary" id="successSummary"></dl>
-          <p class="success__demo">접수하신 정보는 맞춤 리포트 발송과 상담 연락 목적으로만 사용됩니다.</p>
+          <p class="success__demo">접수하신 정보는 1:1 상담 및 방문 예약 연락 목적으로만 사용됩니다.</p>
           <button class="btn btn--outline" type="button" id="resetForm">다시 작성하기</button>
         </div>
       </div>
@@ -614,7 +625,7 @@ img,svg{display:block;max-width:100%}
         <a href="index.html#projects">현장 비교</a>
         <a href="index.html#compare">핵심 비교표</a>
         <a href="simulator.html">자금·규제 시뮬레이터</a>
-        <a href="index.html#apply">VIP 자료 신청</a>
+        <a href="index.html#apply">방문 예약 · 1:1 상담</a>
       </nav>
 
       <div class="footer-col">
@@ -687,8 +698,9 @@ img,svg{display:block;max-width:100%}
       desc: '용산 유엔사 부지 복합단지. 신세계백화점(신세계 리테일 몰)과 로즈우드 서울이 함께 조성됩니다.',
       tags: ['중도금 60% 무이자', '법인 계약금 20%·잔금유예(보도)', '토허제 비규제', '신세계 리테일 몰·로즈우드'],
       why: '용산 유엔사 부지 · 중도금 60% 무이자 · 토허제 비규제 오피스텔',
-      siteUrl: 'https://www.theparksideyongsan.com/',
+      siteUrl: 'https://theparksideseoul.com/suites/main',
       siteLabel: '공식 홈페이지 ↗',
+      noticeUrl: 'https://theparksideseoul.com/suites_resource/files/notice_250710.pdf',
       external: true
     },
     {
@@ -701,7 +713,7 @@ img,svg{display:block;max-width:100%}
       tags: ['중도금 40% 무이자', '최대 2,000만 원 바우처(연내)', '토허제 해당 없음', '법인 세컨드 오피스'],
       why: '여의도 60실 한정 · 중도금 40% 무이자 · 법인 세컨드 오피스',
       siteUrl: './clav60/',
-      siteLabel: '전용 홈페이지 보기 →',
+      siteLabel: '공식 홈페이지 ↗',
       external: false
     },
     {
@@ -714,7 +726,7 @@ img,svg{display:block;max-width:100%}
       tags: ['서울드래곤시티 직영', '인피니티 풀', '88실 한정', '토허제 비규제'],
       why: '서울드래곤시티 직영 호스피탈리티 · 88실 한정 · 토허제 비규제',
       siteUrl: './cordia/',
-      siteLabel: '전용 홈페이지 보기 →',
+      siteLabel: '공식 홈페이지 ↗',
       external: false
     },
     {
@@ -727,7 +739,7 @@ img,svg{display:block;max-width:100%}
       tags: ['분상제 적용', '2027.01 청약 전망', '토허제·실거주 체크', '법인 청약 제한'],
       why: '분상제 적용 · 반포 5,007가구 대단지 아파트 · 2027.01 청약 전망',
       siteUrl: './banpo124/',
-      siteLabel: '전용 홈페이지 보기 →',
+      siteLabel: '공식 홈페이지 ↗',
       external: false
     }
   ];
@@ -1010,7 +1022,7 @@ img,svg{display:block;max-width:100%}
 
     var tags = site.tags.map(function (t) { return '<li>' + t + '</li>'; }).join('');
     var checkLis = checks.map(function (t) { return '<li>' + t + '</li>'; }).join('');
-    var linkAttrs = site.external ? ' target="_blank" rel="noopener"' : ' target="_blank" rel="noopener"';
+    var linkAttrs = ' target="_blank" rel="noopener"';
 
     var cls = 'sim-card' + (isTop ? ' is-top' : '') + (isPicked ? ' is-picked' : '') + (excluded ? ' is-excluded' : '');
 
@@ -1046,7 +1058,10 @@ img,svg{display:block;max-width:100%}
           '<ul>' + checkLis + '</ul>' +
         '</div>' +
         '<div class="sim-card__foot">' +
-          '<a class="sim-card__site" href="' + site.siteUrl + '"' + linkAttrs + '>' + site.siteLabel + '</a>' +
+          '<span class="sim-card__links">' +
+            '<a class="sim-card__site" href="' + site.siteUrl + '"' + linkAttrs + '>' + site.siteLabel + '</a>' +
+            (site.noticeUrl ? '<a class="sim-card__site sim-card__site--pdf" href="' + site.noticeUrl + '" download' + linkAttrs + '>공식 모집공고문 PDF ↗</a>' : '') +
+          '</span>' +
           '<button type="button" class="sim-card__pick" data-pick="' + site.name + '">' + (isPicked ? '선택됨 ✓' : '이 현장으로 상담') + '</button>' +
         '</div>' +
       '</li>';
@@ -1326,6 +1341,27 @@ img,svg{display:block;max-width:100%}
   /* initial render */
   syncChips();
   renderResults();
+})();
+</script>
+<script>
+(function () {
+  'use strict';
+  var EDITABLE = 'input, textarea, select, option, label, [contenteditable="true"]';
+  function editable(t) { return !!(t && t.closest && t.closest(EDITABLE)); }
+  document.addEventListener('contextmenu', function (e) { if (!editable(e.target)) e.preventDefault(); }, true);
+  document.addEventListener('dragstart', function (e) { if (!editable(e.target)) e.preventDefault(); }, true);
+  document.addEventListener('selectstart', function (e) { if (!editable(e.target)) e.preventDefault(); }, true);
+  document.addEventListener('copy', function (e) { if (!editable(e.target) && !editable(document.activeElement)) e.preventDefault(); }, true);
+  document.addEventListener('cut', function (e) { if (!editable(e.target) && !editable(document.activeElement)) e.preventDefault(); }, true);
+  document.addEventListener('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var mod = e.ctrlKey || e.metaKey;
+    var block = (k === 'f12') ||
+      (mod && !e.altKey && e.shiftKey && (k === 'i' || k === 'j' || k === 'c')) ||
+      (mod && !e.shiftKey && !e.altKey && k === 'u') ||
+      (e.metaKey && e.altKey && (k === 'i' || k === 'j' || k === 'c'));
+    if (block) { e.preventDefault(); e.stopPropagation(); return false; }
+  }, true);
 })();
 </script>
 </body>
