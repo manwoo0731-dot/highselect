@@ -497,6 +497,8 @@ body.modal-open{overflow:hidden}
   .hero__stat{border-left:0;padding-left:0}
   .hero__stat:nth-child(even){padding-left:18px;border-left:1px solid var(--line)}
   .cards{grid-template-columns:1fr}
+  .insights-grid{grid-template-columns:1fr}
+  .faq-grid{grid-template-columns:1fr}
   .pillars{grid-template-columns:1fr;gap:18px}
   .section-head{flex-direction:column;align-items:flex-start;gap:0}
   .filter-bar{padding:10px 12px}
@@ -528,12 +530,40 @@ body.modal-open{overflow:hidden}
   .art__metric strong{font-size:48px}
 }
 
+
+/* ---------------------------------------------------------------------
+   Insights preview (v0.12)
+   --------------------------------------------------------------------- */
+.insights-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.insight-card{position:relative;display:flex;flex-direction:column;gap:8px;padding:22px 24px 22px;border:1px solid var(--line);border-top:3px solid var(--green);border-radius:var(--radius);background:#fff;text-decoration:none;transition:border-color .15s,box-shadow .15s}
+.insight-card:hover{border-color:#b4c9c0;box-shadow:0 12px 30px rgba(17,19,21,.07)}
+.insight-card__top{display:flex;align-items:center;gap:8px}
+.insight-card__no{font-size:13px;font-weight:700;color:var(--green)}
+.insight-card__cat{padding:5px 9px;border-radius:4px;background:var(--green-tint);font-size:12px;font-weight:700;line-height:1.2;color:var(--green)}
+.insight-card__title{margin-top:2px;font-size:19px;font-weight:700;line-height:1.42;letter-spacing:-.03em;color:var(--ink);-webkit-text-stroke:0.25px rgba(17,19,21,.18);text-shadow:0 1px 1px rgba(0,0,0,.06)}
+.insight-card__dek{font-size:14px;line-height:1.68;color:#4a5058}
+.insight-card__more{margin-top:auto;padding-top:8px;font-size:13.5px;font-weight:700;color:var(--green)}
+.insight-card__more i{font-style:normal}
+
+/* ---------------------------------------------------------------------
+   FAQ (v0.12)
+   --------------------------------------------------------------------- */
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.faq-item{padding:20px 22px;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
+.faq-item__q{position:relative;padding-left:26px;font-size:16px;font-weight:700;line-height:1.5;letter-spacing:-.02em;color:var(--ink)}
+.faq-item__q::before{content:"Q.";position:absolute;left:0;top:0;font-size:15px;font-weight:700;color:var(--green)}
+.faq-item__a{position:relative;margin-top:8px;padding-left:26px;font-size:14.5px;line-height:1.72;color:#4a5058}
+.faq-item__a::before{content:"A.";position:absolute;left:0;top:0;font-size:14px;font-weight:700;color:var(--green)}
+.footer-legal .footer-org{font-weight:700;color:rgba(255,255,255,.92)}
+
 /* ===== Front-end protection (parkside-suites 동일 수준) ===== */
 html,body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;-webkit-touch-callout:none}
 img,video{-webkit-user-drag:none;user-drag:none;-webkit-user-select:none;user-select:none}
 input,textarea,select,option,label,[contenteditable="true"]{-webkit-user-select:text !important;-moz-user-select:text !important;-ms-user-select:text !important;user-select:text !important;-webkit-touch-callout:default}
 input,textarea,select,option{-webkit-user-drag:auto}
 </style>
+<link rel="stylesheet" href="assets/gallery.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://highselect.co.kr/#organization", "name": "하이셀렉트 HIGHSELECT", "alternateName": ["하이셀렉트", "HIGHSELECT"], "url": "https://highselect.co.kr/", "logo": {"@type": "ImageObject", "url": "https://highselect.co.kr/images/logo-highselect.png", "width": 512, "height": 512}, "founder": {"@type": "Person", "name": "이민우"}, "telephone": "+82-1800-1887", "contactPoint": {"@type": "ContactPoint", "telephone": "+82-1800-1887", "contactType": "customer service", "areaServed": "KR", "availableLanguage": "ko"}, "description": "서울 핵심 입지(용산·강남·서초·여의도)의 하이엔드 주거·오피스텔 분양 현장을 규모·규제·입지·취득 체크포인트까지 비교하는 정보 서비스입니다."}, {"@type": "WebSite", "@id": "https://highselect.co.kr/#website", "name": "하이셀렉트 HIGHSELECT", "alternateName": "하이셀렉트", "url": "https://highselect.co.kr/", "inLanguage": "ko-KR", "publisher": {"@id": "https://highselect.co.kr/#organization"}}, {"@type": "LocalBusiness", "@id": "https://highselect.co.kr/#business", "name": "하이셀렉트 HIGHSELECT", "url": "https://highselect.co.kr/", "telephone": "+82-1800-1887", "image": "https://highselect.co.kr/images/logo-highselect.png", "description": "서울 핵심 입지 하이엔드 분양 4개 현장 비교와 1:1 방문·조건 상담 안내를 제공하는 분양 정보 서비스입니다.", "areaServed": {"@type": "AdministrativeArea", "name": "서울특별시"}, "knowsLanguage": "ko"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "하이셀렉트는 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "하이셀렉트(HIGHSELECT)는 서울 핵심 입지(용산·강남·서초·여의도)의 하이엔드 주거·오피스텔 분양 현장 4곳을 규모·규제·입지·취득 체크포인트까지 한눈에 비교하는 정보 서비스입니다."}}, {"@type": "Question", "name": "어떤 현장을 비교하나요?", "acceptedAnswer": {"@type": "Answer", "text": "더 파크사이드 스위트(용산), 더클라브60 워크앤 스테이 여의도(여의도), 디에이치 반포124(강남·서초), 코르디아 용산(용산) 4개 현장을 비교합니다. 자료 기준일은 2026.12.19입니다."}}, {"@type": "Question", "name": "분양가와 잔여 호실 정보는 어떻게 확인하나요?", "acceptedAnswer": {"@type": "Answer", "text": "각 현장 카드와 상세 모달, 핵심 비교표에서 분양가·규모·규제·취득 체크포인트를 확인할 수 있습니다. 분양가·잔여 호실·계약 조건은 사업 주체의 공식 공고와 상담을 통해 최종 확인하시기 바랍니다."}}, {"@type": "Question", "name": "내 자금과 규제 조건에 맞는 현장은 어떻게 찾나요?", "acceptedAnswer": {"@type": "Answer", "text": "자금·규제 시뮬레이터에서 매입 명의, 가용 자기자본, 주요 목적, 규제 선호 4가지 조건을 고르면 4개 현장의 적합도 순위와 계약금·중도금·잔금 시점별 필요 자기자본을 확인할 수 있습니다."}}, {"@type": "Question", "name": "방문 예약과 1:1 상담은 어떻게 신청하나요?", "acceptedAnswer": {"@type": "Answer", "text": "메인 페이지의 '방문 예약 · 1:1 상담 신청' 섹션에서 성명·연락처·관심 현장을 남기고 개인정보 수집·이용에 동의하면 접수됩니다. 담당자가 확인 후 방문 예약과 1:1 상담 일정을 안내드립니다."}}, {"@type": "Question", "name": "하이셀렉트는 분양 계약의 당사자인가요?", "acceptedAnswer": {"@type": "Answer", "text": "아닙니다. 하이셀렉트는 정보 제공 목적의 비교 정리 서비스이며 분양 권유 및 계약의 당사자가 아닙니다. 분양가·잔여 호실·계약 조건은 사업 주체의 공식 공고와 상담으로 확인하시기 바랍니다."}}]}]}</script>
 </head>
 <body>
 
@@ -555,6 +585,7 @@ input,textarea,select,option{-webkit-user-drag:auto}
     <nav class="nav" id="primaryNav" aria-label="주요 메뉴">
       <a class="nav__link" href="#projects">현장 비교</a>
       <a class="nav__link" href="#compare">핵심 비교표</a>
+      <a class="nav__link" href="./insights/">현장 인사이트</a>
       <a class="nav__link" href="./simulator.html">자금·규제 시뮬레이터</a>
       <a class="nav__link" href="#apply">1:1 상담 신청</a>
       <a class="btn btn--green nav__mobile-cta" href="#apply">방문 예약 · 1:1 상담</a>
@@ -903,6 +934,28 @@ input,textarea,select,option{-webkit-user-drag:auto}
 </section>
 
 <!-- =====================================================================
+     SITE GALLERY — 더 파크사이드 스위트
+     ===================================================================== -->
+<section class="hs-gallery-sec" id="gallery" aria-labelledby="galleryTitle" style="--g-bg:#ffffff;--g-ink:#111315;--g-line:#e4e7eb;--g-muted:#4b525c;--g-accent:#144d38;--g-card:#0f3b2b;--g-cap-bg:#ffffff;border-top:1px solid var(--line)">
+  <div class="hs-gallery__inner">
+    <div class="hs-gallery__head">
+      <p class="hs-gallery__eyebrow">현장 갤러리</p>
+      <h2 class="hs-gallery__title" id="galleryTitle">더 파크사이드 스위트, 사진으로 먼저 봅니다</h2>
+      <p class="hs-gallery__note">관계자 제공 사진이 준비되는 대로 순차적으로 추가됩니다.</p>
+    </div>
+    <div class="hs-gallery" data-gallery="parkside" data-root="">
+      <figure class="hs-gallery__main">
+        <button class="hs-gallery__zoom" type="button" aria-label="더 파크사이드 스위트 단지 야경 항공 조감도 크게 보기">
+          <img src="images/parkside.jpg" alt="더 파크사이드 스위트 단지 야경 항공 조감도" width="1400" height="930" loading="lazy" decoding="async">
+        </button>
+        <figcaption class="hs-gallery__caption"><b>더 파크사이드 스위트</b><span class="hs-gallery__credit">사업 주체 공개 투시도(CG)</span></figcaption>
+      </figure>
+      <div class="hs-gallery__thumbs" aria-label="더 파크사이드 스위트 사진 목록" hidden></div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
      COMPARE TABLE
      ===================================================================== -->
 <section class="section section--gray" id="compare" aria-labelledby="compareTitle">
@@ -1040,6 +1093,49 @@ input,textarea,select,option{-webkit-user-drag:auto}
 </section>
 
 <!-- =====================================================================
+     INSIGHTS PREVIEW (v0.12)
+     ===================================================================== -->
+<section class="section section--white" id="insights" aria-labelledby="insightsTitle" style="border-top:1px solid var(--line)">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">현장 인사이트</p>
+        <h2 class="section-title" id="insightsTitle">숫자 뒤의 이야기, 현장 인사이트</h2>
+        <p class="section-desc">17년 차 강남·용산 하이엔드 분양·중개 실무의 시선으로 현장의 허들과 그럼에도 선택할 이유를 정리한 전문가 칼럼입니다.</p>
+      </div>
+      <a class="btn btn--outline" href="./insights/">현장 인사이트 전체 보기 <span class="btn__arrow" aria-hidden="true">→</span></a>
+    </div>
+
+    <div class="insights-grid">
+      <a class="insight-card" href="./insights/parkside-suites.html">
+        <div class="insight-card__top"><span class="insight-card__no">01</span><span class="insight-card__cat">용산·강북</span></div>
+        <h3 class="insight-card__title">더 파크사이드 스위트 — 29.8억의 문턱, 그 너머의 유엔사 부지</h3>
+        <p class="insight-card__dek">취득세 4.6%, 중도금 60% 무이자의 끝에 오는 잔금. 높은 문턱을 먼저 짚고도 이 현장이 대체재가 없는 이유를 설명합니다.</p>
+        <span class="insight-card__more">칼럼 읽기 <i aria-hidden="true">→</i></span>
+      </a>
+      <a class="insight-card" href="./insights/dh-banpo124.html">
+        <div class="insight-card__top"><span class="insight-card__no">02</span><span class="insight-card__cat">강남·서초</span></div>
+        <h3 class="insight-card__title">디에이치 반포 124 — ‘로또 청약’이라는 말 뒤의 세 가지 계산</h3>
+        <p class="insight-card__dek">분상제 3.3㎡당 9,768만 원, 84㎡ 약 33.4억. 토허제·실거주 의무·3차 연기까지, 청약 전에 계산해야 할 숫자를 정리했습니다.</p>
+        <span class="insight-card__more">칼럼 읽기 <i aria-hidden="true">→</i></span>
+      </a>
+      <a class="insight-card" href="./insights/the-clav60.html">
+        <div class="insight-card__top"><span class="insight-card__no">03</span><span class="insight-card__cat">세무·규제·전략</span></div>
+        <h3 class="insight-card__title">더클라브 60 — 2,000만 원 바우처와 60실, 실익으로 계산했습니다</h3>
+        <p class="insight-card__dek">참고 분양가 10.6억~28.3억 원(VAT 별도). 바우처·1년 무상 서비스·중도금 40% 무이자는 실질 가격을 얼마나 낮춰 줄까요.</p>
+        <span class="insight-card__more">칼럼 읽기 <i aria-hidden="true">→</i></span>
+      </a>
+      <a class="insight-card" href="./insights/cordia-yongsan.html">
+        <div class="insight-card__top"><span class="insight-card__no">04</span><span class="insight-card__cat">용산·강북</span></div>
+        <h3 class="insight-card__title">코르디아 용산 — 28.1억부터 253.0억, 아홉 배 차이를 같은 잣대로 보면 안 됩니다</h3>
+        <p class="insight-card__dek">서울드래곤시티 직영 88실. 프리미어·스위트·펜트하우스가 사실상 다른 시장인 이유와 서비스 유지비를 짚습니다.</p>
+        <span class="insight-card__more">칼럼 읽기 <i aria-hidden="true">→</i></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
      APPLY / VIP FORM
      ===================================================================== -->
 <section class="section section--white" id="apply" aria-labelledby="applyTitle">
@@ -1061,7 +1157,7 @@ input,textarea,select,option{-webkit-user-drag:auto}
             <small>대표 상담번호</small>
             <a href="tel:18001887">1800-1887</a>
           </div>
-          <span>운영 주체<br>가디스 주식회사</span>
+          <span>하이셀렉트<br>HIGHSELECT</span>
         </div>
       </div>
 
@@ -1136,6 +1232,47 @@ input,textarea,select,option{-webkit-user-drag:auto}
   </div>
 </section>
 
+<!-- =====================================================================
+     FAQ (v0.12)
+     ===================================================================== -->
+<section class="section section--gray" id="faq" aria-labelledby="faqTitle">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">자주 묻는 질문</p>
+        <h2 class="section-title" id="faqTitle">하이셀렉트 자주 묻는 질문</h2>
+        <p class="section-desc">사이트 이용과 상담 신청에 대해 자주 묻는 내용을 정리했습니다.</p>
+      </div>
+    </div>
+    <div class="faq-grid">
+      <article class="faq-item">
+        <h3 class="faq-item__q">하이셀렉트는 무엇인가요?</h3>
+        <p class="faq-item__a">하이셀렉트(HIGHSELECT)는 서울 핵심 입지(용산·강남·서초·여의도)의 하이엔드 주거·오피스텔 분양 현장 4곳을 규모·규제·입지·취득 체크포인트까지 한눈에 비교하는 정보 서비스입니다.</p>
+      </article>
+      <article class="faq-item">
+        <h3 class="faq-item__q">어떤 현장을 비교하나요?</h3>
+        <p class="faq-item__a">더 파크사이드 스위트(용산), 더클라브60 워크앤 스테이 여의도(여의도), 디에이치 반포124(강남·서초), 코르디아 용산(용산) 4개 현장을 비교합니다. 자료 기준일은 2026.12.19입니다.</p>
+      </article>
+      <article class="faq-item">
+        <h3 class="faq-item__q">분양가와 잔여 호실 정보는 어떻게 확인하나요?</h3>
+        <p class="faq-item__a">각 현장 카드와 상세 모달, 핵심 비교표에서 분양가·규모·규제·취득 체크포인트를 확인할 수 있습니다. 분양가·잔여 호실·계약 조건은 사업 주체의 공식 공고와 상담을 통해 최종 확인하시기 바랍니다.</p>
+      </article>
+      <article class="faq-item">
+        <h3 class="faq-item__q">내 자금과 규제 조건에 맞는 현장은 어떻게 찾나요?</h3>
+        <p class="faq-item__a">자금·규제 시뮬레이터에서 매입 명의, 가용 자기자본, 주요 목적, 규제 선호 4가지 조건을 고르면 4개 현장의 적합도 순위와 계약금·중도금·잔금 시점별 필요 자기자본을 확인할 수 있습니다.</p>
+      </article>
+      <article class="faq-item">
+        <h3 class="faq-item__q">방문 예약과 1:1 상담은 어떻게 신청하나요?</h3>
+        <p class="faq-item__a">메인 페이지의 '방문 예약 · 1:1 상담 신청' 섹션에서 성명·연락처·관심 현장을 남기고 개인정보 수집·이용에 동의하면 접수됩니다. 담당자가 확인 후 방문 예약과 1:1 상담 일정을 안내드립니다.</p>
+      </article>
+      <article class="faq-item">
+        <h3 class="faq-item__q">하이셀렉트는 분양 계약의 당사자인가요?</h3>
+        <p class="faq-item__a">아닙니다. 하이셀렉트는 정보 제공 목적의 비교 정리 서비스이며 분양 권유 및 계약의 당사자가 아닙니다. 분양가·잔여 호실·계약 조건은 사업 주체의 공식 공고와 상담으로 확인하시기 바랍니다.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <!-- =====================================================================
@@ -1159,23 +1296,22 @@ input,textarea,select,option{-webkit-user-drag:auto}
         <h4>바로가기</h4>
         <a href="#projects">현장 비교</a>
         <a href="#compare">핵심 비교표</a>
+        <a href="./insights/">현장 인사이트</a>
         <a href="./simulator.html">자금·규제 시뮬레이터</a>
         <a href="#apply">방문 예약 · 1:1 상담</a>
+        <a href="#faq">자주 묻는 질문</a>
       </nav>
 
       <div class="footer-col">
         <h4>연락처</h4>
         <a class="footer-tel" href="tel:18001887">1800-1887</a>
         <p>대표번호</p>
-        <p>운영 주체: 가디스 주식회사</p>
-        <p>대표: 정현영</p>
-        <p>사업자등록번호: 350-86-03828</p>
         <p>자료 기준일: 2026.12.19</p>
       </div>
     </div>
 
     <div class="footer-legal">
-      <p>가디스 주식회사 / 350-86-03828 / 정현영 / 1800-1887</p>
+      <p class="footer-org">운영: 가디스 주식회사 · 사업자등록번호 350-86-03828 · 대표 정현영 · 대표번호 1800-1887</p>
       <p>본 페이지는 정보 제공 목적의 비교 정리로, 분양 권유 및 계약의 당사자가 아닙니다. 분양가·잔여 호실·계약 조건 등은 사업 주체의 공식 공고와 상담을 통해 확인하시기 바랍니다. 카드 상단 이미지는 사업 주체가 공개한 투시도·조감도(CG)로 실제 시공·외관과 다를 수 있습니다.</p>
       <p class="footer-ip">특허출원 제10-2026-0267489호 · 상표출원 제40-2026-0280471호(하이셀렉트) · 제40-2026-0280474호(HIGHSELECT)</p>
       <p>본 사이트의 비교 데이터·자금/규제 시뮬레이션 로직·UI 구성은 지식재산권 출원으로 보호되며 무단 복제·크롤링·도용을 금합니다.</p>
@@ -1923,5 +2059,7 @@ input,textarea,select,option{-webkit-user-drag:auto}
   }, true);
 })();
 </script>
+<script src="assets/gallery-data.js"></script>
+<script src="assets/gallery.js"></script>
 </body>
 </html>
