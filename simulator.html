@@ -477,15 +477,32 @@ img,svg{display:block;max-width:100%}
 
 
 /* ---------------------------------------------------------------------
-   FAQ (v0.12)
+   FAQ (v0.16 · accordion, index.html 동일 패턴)
    --------------------------------------------------------------------- */
 .sim-faq{padding:84px 0 88px;background:var(--gray-50);border-top:1px solid var(--line)}
-.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.faq-item{padding:20px 22px;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
-.faq-item__q{position:relative;padding-left:26px;font-size:16px;font-weight:700;line-height:1.5;letter-spacing:-.02em;color:var(--ink)}
-.faq-item__q::before{content:"Q.";position:absolute;left:0;top:0;font-size:15px;font-weight:700;color:var(--green)}
-.faq-item__a{position:relative;margin-top:8px;padding-left:26px;font-size:14.5px;line-height:1.72;color:#4a5058}
-.faq-item__a::before{content:"A.";position:absolute;left:0;top:0;font-size:14px;font-weight:700;color:var(--green)}
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.faq-item{border:1px solid var(--line);border-radius:var(--radius);background:#fff;overflow:hidden;transition:border-color .15s}
+.faq-item[open]{border-color:#b4c9c0}
+.faq-item summary{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:16px 18px;cursor:pointer;list-style:none;font-size:16px;font-weight:700;line-height:1.5;letter-spacing:-.02em;color:var(--ink)}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary:focus-visible{outline:2px solid var(--green);outline-offset:-2px}
+.faq-item__qt{position:relative;flex:1 1 auto;min-width:0;padding-left:24px;word-break:keep-all}
+.faq-item__qt::before{content:"Q.";position:absolute;left:0;top:0;font-size:15px;font-weight:700;color:var(--green)}
+.faq-item summary::after{content:"+";flex:none;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;margin-top:1px;border-radius:50%;background:var(--green-tint);color:var(--green);font-size:16px;font-weight:700;line-height:1}
+.faq-item[open] summary::after{content:"−"}
+.faq-a{position:relative;padding:0 18px 18px 42px;font-size:14.5px;line-height:1.72;color:#4a5058}
+.faq-a::before{content:"A.";position:absolute;left:18px;top:0;font-size:14px;font-weight:700;color:var(--green)}
+.faq-a p{margin:0}
+@media (max-width:760px){
+  .sim-faq{padding:56px 0 64px}
+  .faq-grid{grid-template-columns:1fr;gap:8px}
+  .faq-item summary{padding:13px 14px;font-size:14.5px;line-height:1.5;gap:10px}
+  .faq-item__qt{padding-left:22px}
+  .faq-item__qt::before{font-size:14px}
+  .faq-item summary::after{width:20px;height:20px;font-size:15px}
+  .faq-a{padding:0 14px 14px 36px;font-size:14.5px;line-height:1.68}
+  .faq-a::before{left:14px;font-size:14px}
+}
 .footer-legal .footer-org{font-weight:700;color:rgba(255,255,255,.92)}
 
 /* ===== Front-end protection (parkside-suites 동일 수준) ===== */
@@ -494,7 +511,7 @@ img,video{-webkit-user-drag:none;user-drag:none;-webkit-user-select:none;user-se
 input,textarea,select,option,label,[contenteditable="true"]{-webkit-user-select:text !important;-moz-user-select:text !important;-ms-user-select:text !important;user-select:text !important;-webkit-touch-callout:default}
 input,textarea,select,option{-webkit-user-drag:auto}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://highselect.co.kr/simulator.html#webapp", "name": "하이셀렉트 자금·규제 시뮬레이터", "url": "https://highselect.co.kr/simulator.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "ko-KR", "description": "매입 명의, 가용 자기자본, 주요 목적, 규제 선호 4가지 조건으로 서울 하이엔드 분양 4개 현장의 적합도 순위와 계약금·중도금·잔금 시점별 필요 자기자본, 명의·규제 체크포인트를 계산하는 무료 웹 시뮬레이터입니다.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "isPartOf": {"@id": "https://highselect.co.kr/#website"}, "provider": {"@id": "https://highselect.co.kr/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "하이셀렉트 자금·규제 시뮬레이터는 무엇을 계산하나요?", "acceptedAnswer": {"@type": "Answer", "text": "매입 명의, 가용 자기자본, 주요 목적, 규제 선호 4가지 조건을 고르면 4개 현장의 적합도 순위와 계약금·중도금·잔금 시점별 필요 자기자본, 명의·규제 체크포인트를 계산합니다."}}, {"@type": "Question", "name": "시뮬레이터 결과는 어떤 기준인가요?", "acceptedAnswer": {"@type": "Answer", "text": "2026.12.19 기준 공개된 분양 조건과 언론 보도를 바탕으로 한 참고용 추정입니다. 실제 분양가·계약 조건·대출·세금은 사업 주체의 공식 공고와 상담으로 확인하시기 바랍니다."}}, {"@type": "Question", "name": "정밀 조건 설정에서는 무엇을 고를 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "명의 구조(단독명의·부부 공동명의), 자금조달(현금 위주·기존주택 처분 조건부·전세·임대 잔금 활용), 프로모션(기본 조건·프로모션 반영)을 설정할 수 있습니다. 선택하면 결과 카드에 정밀 조건 반영 코멘트와 기준일 스냅샷이 함께 표시됩니다."}}, {"@type": "Question", "name": "계산 결과를 저장하거나 인쇄할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "결과 화면의 '결과표 저장 (인쇄/PDF 저장)' 버튼으로 인쇄하거나 PDF로 저장할 수 있습니다. 인쇄물에는 기준일 스냅샷과 지식재산권 출원 표기가 함께 출력됩니다."}}, {"@type": "Question", "name": "상담 신청은 어떻게 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "결과 화면 아래 '1:1 상담 신청'에서 성명과 연락처를 남기고 개인정보 수집·이용에 동의하면 선택한 조건과 관심 현장이 함께 접수됩니다."}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://highselect.co.kr/simulator.html#webapp", "name": "하이셀렉트 자금·규제 시뮬레이터", "url": "https://highselect.co.kr/simulator.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "ko-KR", "description": "매입 명의, 가용 자기자본, 주요 목적, 규제 선호 4가지 조건으로 서울 하이엔드 분양 4개 현장의 적합도 순위와 계약금·중도금·잔금 시점별 필요 자기자본, 명의·규제 체크포인트를 계산하는 무료 웹 시뮬레이터입니다.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "isPartOf": {"@id": "https://highselect.co.kr/#website"}, "provider": {"@id": "https://highselect.co.kr/#organization"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "하이셀렉트 자금·규제 시뮬레이터는 무엇을 계산하나요?", "acceptedAnswer": {"@type": "Answer", "text": "명의·자기자본·목적·규제 4가지 조건을 고르면 4개 현장 적합도와 계약금·중도금·잔금 시점별 필요 자기자본, 명의·규제 체크포인트를 계산합니다."}}, {"@type": "Question", "name": "시뮬레이터 결과는 어떤 기준인가요?", "acceptedAnswer": {"@type": "Answer", "text": "2026.12.19 기준 공개 분양 조건과 언론 보도 기반의 참고용 추정입니다. 실제 분양가·계약 조건·대출·세금은 공식 공고와 상담으로 확인하세요."}}, {"@type": "Question", "name": "정밀 조건 설정에서는 무엇을 고를 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "명의 구조(단독·부부 공동), 자금조달(현금·기존주택 처분 조건부·전세·임대 잔금), 프로모션(기본·반영) 설정 시 결과 카드에 기준일 스냅샷이 표시됩니다."}}, {"@type": "Question", "name": "계산 결과를 저장하거나 인쇄할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "'결과표 저장 (인쇄/PDF 저장)' 버튼으로 인쇄·PDF로 저장할 수 있습니다. 인쇄물에는 기준일 스냅샷과 지식재산권 출원 표기가 함께 출력됩니다."}}, {"@type": "Question", "name": "상담 신청은 어떻게 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "결과 화면 아래 '1:1 상담 신청'에서 성명·연락처를 남기고 개인정보 수집·이용에 동의하면 선택한 조건과 관심 현장이 함께 접수됩니다."}}]}]}</script>
 </head>
 <body>
 
@@ -806,26 +823,26 @@ input,textarea,select,option{-webkit-user-drag:auto}
       </div>
     </div>
     <div class="faq-grid">
-      <article class="faq-item">
-        <h3 class="faq-item__q">하이셀렉트 자금·규제 시뮬레이터는 무엇을 계산하나요?</h3>
-        <p class="faq-item__a">매입 명의, 가용 자기자본, 주요 목적, 규제 선호 4가지 조건을 고르면 4개 현장의 적합도 순위와 계약금·중도금·잔금 시점별 필요 자기자본, 명의·규제 체크포인트를 계산합니다.</p>
-      </article>
-      <article class="faq-item">
-        <h3 class="faq-item__q">시뮬레이터 결과는 어떤 기준인가요?</h3>
-        <p class="faq-item__a">2026.12.19 기준 공개된 분양 조건과 언론 보도를 바탕으로 한 참고용 추정입니다. 실제 분양가·계약 조건·대출·세금은 사업 주체의 공식 공고와 상담으로 확인하시기 바랍니다.</p>
-      </article>
-      <article class="faq-item">
-        <h3 class="faq-item__q">정밀 조건 설정에서는 무엇을 고를 수 있나요?</h3>
-        <p class="faq-item__a">명의 구조(단독명의·부부 공동명의), 자금조달(현금 위주·기존주택 처분 조건부·전세·임대 잔금 활용), 프로모션(기본 조건·프로모션 반영)을 설정할 수 있습니다. 선택하면 결과 카드에 정밀 조건 반영 코멘트와 기준일 스냅샷이 함께 표시됩니다.</p>
-      </article>
-      <article class="faq-item">
-        <h3 class="faq-item__q">계산 결과를 저장하거나 인쇄할 수 있나요?</h3>
-        <p class="faq-item__a">결과 화면의 '결과표 저장 (인쇄/PDF 저장)' 버튼으로 인쇄하거나 PDF로 저장할 수 있습니다. 인쇄물에는 기준일 스냅샷과 지식재산권 출원 표기가 함께 출력됩니다.</p>
-      </article>
-      <article class="faq-item">
-        <h3 class="faq-item__q">상담 신청은 어떻게 하나요?</h3>
-        <p class="faq-item__a">결과 화면 아래 '1:1 상담 신청'에서 성명과 연락처를 남기고 개인정보 수집·이용에 동의하면 선택한 조건과 관심 현장이 함께 접수됩니다.</p>
-      </article>
+      <details class="faq-item">
+        <summary><span class="faq-item__qt">하이셀렉트 자금·규제 시뮬레이터는 무엇을 계산하나요?</span></summary>
+        <div class="faq-a"><p>명의·자기자본·목적·규제 4가지 조건을 고르면 4개 현장 적합도와 계약금·중도금·잔금 시점별 필요 자기자본, 명의·규제 체크포인트를 계산합니다.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary><span class="faq-item__qt">시뮬레이터 결과는 어떤 기준인가요?</span></summary>
+        <div class="faq-a"><p>2026.12.19 기준 공개 분양 조건과 언론 보도 기반의 참고용 추정입니다. 실제 분양가·계약 조건·대출·세금은 공식 공고와 상담으로 확인하세요.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary><span class="faq-item__qt">정밀 조건 설정에서는 무엇을 고를 수 있나요?</span></summary>
+        <div class="faq-a"><p>명의 구조(단독·부부 공동), 자금조달(현금·기존주택 처분 조건부·전세·임대 잔금), 프로모션(기본·반영) 설정 시 결과 카드에 기준일 스냅샷이 표시됩니다.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary><span class="faq-item__qt">계산 결과를 저장하거나 인쇄할 수 있나요?</span></summary>
+        <div class="faq-a"><p>'결과표 저장 (인쇄/PDF 저장)' 버튼으로 인쇄·PDF로 저장할 수 있습니다. 인쇄물에는 기준일 스냅샷과 지식재산권 출원 표기가 함께 출력됩니다.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary><span class="faq-item__qt">상담 신청은 어떻게 하나요?</span></summary>
+        <div class="faq-a"><p>결과 화면 아래 '1:1 상담 신청'에서 성명·연락처를 남기고 개인정보 수집·이용에 동의하면 선택한 조건과 관심 현장이 함께 접수됩니다.</p></div>
+      </details>
     </div>
   </div>
 </section>
@@ -1467,6 +1484,17 @@ input,textarea,select,option{-webkit-user-drag:auto}
   /* initial render */
   syncChips();
   requestSimulation(true);
+})();
+</script>
+<script>
+/* FAQ accordion: one item open at a time */
+(function () {
+  var faqItems = Array.prototype.slice.call(document.querySelectorAll('#faq details.faq-item'));
+  faqItems.forEach(function (d) {
+    d.addEventListener('toggle', function () {
+      if (d.open) faqItems.forEach(function (o) { if (o !== d) o.open = false; });
+    });
+  });
 })();
 </script>
 <script>
