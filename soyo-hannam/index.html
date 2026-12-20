@@ -667,6 +667,37 @@ input,textarea,select,option{-webkit-user-drag:auto}
   var $ = function (sel, ctx) { return (ctx || document).querySelector(sel); };
   var $$ = function (sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); };
 
+  /* 유입경로 자동 추적 — 최초 외부 referrer + UTM을 세션에 보관 (highselect.co.kr 내부 이동 제외) */
+  (function () {
+    try {
+      var q = new URLSearchParams(window.location.search);
+      var parts = ['utm_source', 'utm_medium', 'utm_campaign'].map(function (k) { return q.get(k); }).filter(Boolean);
+      if (parts.length) sessionStorage.setItem('hs_entry_utm', parts.join(' / '));
+      if (document.referrer && !sessionStorage.getItem('hs_entry_ref')) {
+        var h = new URL(document.referrer).hostname.toLowerCase().replace(/^www\./, '');
+        var own = (window.location.hostname || '').toLowerCase().replace(/^www\./, '');
+        if (h && h !== own && h !== 'highselect.co.kr' && !/\.highselect\.co\.kr$/.test(h)) sessionStorage.setItem('hs_entry_ref', h);
+      }
+    } catch (err) {}
+  })();
+  function entrySuffix() {
+    var ref = '', utm = '';
+    try {
+      ref = sessionStorage.getItem('hs_entry_ref') || '';
+      utm = sessionStorage.getItem('hs_entry_utm') || '';
+      if (!utm) {
+        var q = new URLSearchParams(window.location.search);
+        var parts = ['utm_source', 'utm_medium', 'utm_campaign'].map(function (k) { return q.get(k); }).filter(Boolean);
+        if (parts.length) utm = parts.join(' / ');
+      }
+      if (!ref && document.referrer) {
+        var h = new URL(document.referrer).hostname.toLowerCase().replace(/^www\./, '');
+        var own = (window.location.hostname || '').toLowerCase().replace(/^www\./, '');
+        if (h && h !== own && h !== 'highselect.co.kr' && !/\.highselect\.co\.kr$/.test(h)) ref = h;
+      }
+    } catch (err) {}
+    return ' | 유입: ' + (ref || '직접방문') + (utm ? ' (utm: ' + utm + ')' : '');
+  }
   var WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxz66nhB7bXyhV_4J3E3S5lq7d9_G3YzNK3FBLw3vJXoIL2eAbvCOCIMfvaPZwHy2s/exec';
   var form = $('#applyForm');
   if (!form) return;
@@ -714,14 +745,6 @@ input,textarea,select,option{-webkit-user-drag:auto}
   phoneInput.addEventListener('input', function () { if (fieldPhone.classList.contains('has-error')) clearFieldError(fieldPhone, $('#errPhone')); });
   consentInput.addEventListener('change', function () { if (consentInput.checked) consentArea.classList.remove('has-error'); });
 
-  function utmSuffix() {
-    try {
-      var q = new URLSearchParams(window.location.search);
-      var parts = [q.get('utm_source'), q.get('utm_medium'), q.get('utm_campaign')].filter(Boolean);
-      if (parts.length) return ' / ' + parts.join(' / ');
-    } catch (err) {}
-    return '';
-  }
   function renderSuccess(payload) {
     var summary = $('#successSummary');
     summary.innerHTML = '';
@@ -783,7 +806,7 @@ input,textarea,select,option{-webkit-user-drag:auto}
       name: name,
       phone: formatPhone(phoneDigits),
       project: fixedProject || '추천 희망',
-      source: sourceBase + utmSuffix()
+      source: sourceBase + entrySuffix()
     };
 
     submitError.hidden = true;
