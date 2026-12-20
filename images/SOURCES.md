@@ -20,7 +20,7 @@
 
 | 현장 | 새 사진 폴더 | 출처·규격 기록 |
 | --- | --- | --- |
-| 더 파크사이드 스위트 | `images/parkside/` | `images/parkside/SOURCES.md` |
+| 더 파크사이드 스위트 | `images/parkside/` (15장 등록, 2026-12-20) | `images/parkside/SOURCES.md` |
 | 더클라브60 워크앤 스테이 여의도 | `images/clav60/` | `images/clav60/SOURCES.md` |
 | 코르디아 용산 | `images/cordia/` | `images/cordia/SOURCES.md` |
 | 디에이치 반포124 | `images/banpo124/` | `images/banpo124/SOURCES.md` |
