@@ -18,10 +18,6 @@
     {
       "key": "mapo",
       "label": "마포"
-    },
-    {
-      "key": "pangyo",
-      "label": "판교·분당"
     }
   ],
   "sites": [
@@ -164,26 +160,6 @@
       "hiddenOnMain": true
     },
     {
-      "slug": "dk-valleyview",
-      "name": "DK밸리뷰 용산",
-      "short": "DK밸리뷰 용산",
-      "region": "yongsan",
-      "regionLabel": "용산",
-      "type": "officetel",
-      "priceRange": "호실별 상이",
-      "priceNote": "보도 기준 최초 분양가 대비 최대 34% 할인 · 전담 상담 시 확인",
-      "listingStatus": "분양 중 (회사 보유분·계약 해지 세대 선착순)",
-      "page": "./dk-valleyview/",
-      "insight": null,
-      "insightCategory": [
-        "yongsan"
-      ],
-      "simulatorKey": null,
-      "image": null,
-      "galleryFolder": null,
-      "hiddenOnMain": true
-    },
-    {
       "slug": "hapjeong-ravium",
       "name": "라비움 한강",
       "short": "라비움 한강",
@@ -201,26 +177,6 @@
       "simulatorKey": null,
       "image": "hapjeong-ravium/images/hero.jpg",
       "galleryFolder": "hapjeong-ravium/images/",
-      "hiddenOnMain": true
-    },
-    {
-      "slug": "pangyo-th212",
-      "name": "판교 TH212",
-      "short": "판교 TH212",
-      "region": "pangyo",
-      "regionLabel": "판교·분당",
-      "type": "apartment",
-      "priceRange": "15억 9,300만 원 (2026.11 무순위 기준)",
-      "priceNote": "전용 128.83㎡ · 발코니 확장 720만 원 별도",
-      "listingStatus": "무순위 2차 마감 (2026.12.10 계약 종료) · 추가 잔여 세대 상담 확인",
-      "page": "./pangyo-th212/",
-      "insight": null,
-      "insightCategory": [
-        "pangyo"
-      ],
-      "simulatorKey": null,
-      "image": null,
-      "galleryFolder": null,
       "hiddenOnMain": true
     },
     {
@@ -299,8 +255,8 @@
         "gangnam"
       ],
       "simulatorKey": null,
-      "image": null,
-      "galleryFolder": null,
+      "image": "upperhouse-cheongdam2/images/hero.jpg",
+      "galleryFolder": "upperhouse-cheongdam2/images/",
       "hiddenOnMain": true
     },
     {
