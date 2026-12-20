@@ -1,11 +1,28 @@
 {
-  "updated": "2026-12-19",
-  "dataAsOf": "2026-12-19",
-  "note": "하이셀렉트 현장 목록 메타. 새 현장 추가 시 이 파일을 먼저 갱신하고 docs/site-registry.md 체크리스트를 따릅니다. (이번 단계에서는 페이지가 이 파일을 직접 읽지 않고, 수동 동기화 대상 목록의 기준으로 사용합니다.)",
+  "updated": "2026-12-20",
+  "dataAsOf": "2026-12-20",
+  "note": "하이셀렉트 현장 목록 메타. 새 현장 추가 시 이 파일을 먼저 갱신하고 docs/site-registry.md 체크리스트를 따릅니다. (이번 단계에서는 페이지가 이 파일을 직접 읽지 않고, 수동 동기화 대상 목록의 기준으로 사용합니다.) hiddenOnMain: true 인 현장은 메인 index.html에 노출하지 않고 개별 URL·사이트맵·llms.txt로만 제공합니다.",
   "categories": [
-    { "key": "yongsan", "label": "용산·강북" },
-    { "key": "gangnam", "label": "강남·서초" },
-    { "key": "strategy", "label": "세무·규제·전략" }
+    {
+      "key": "yongsan",
+      "label": "용산·강북"
+    },
+    {
+      "key": "gangnam",
+      "label": "강남·서초"
+    },
+    {
+      "key": "strategy",
+      "label": "세무·규제·전략"
+    },
+    {
+      "key": "mapo",
+      "label": "마포"
+    },
+    {
+      "key": "pangyo",
+      "label": "판교·분당"
+    }
   ],
   "sites": [
     {
@@ -20,7 +37,9 @@
       "listingStatus": "분양 중",
       "page": "./#projects",
       "insight": "insights/parkside-suites.html",
-      "insightCategory": ["yongsan"],
+      "insightCategory": [
+        "yongsan"
+      ],
       "simulatorKey": "parkside",
       "image": "images/parkside.jpg",
       "galleryFolder": "images/parkside/"
@@ -37,7 +56,9 @@
       "listingStatus": "분양 중",
       "page": "./clav60/",
       "insight": "insights/the-clav60.html",
-      "insightCategory": ["strategy"],
+      "insightCategory": [
+        "strategy"
+      ],
       "simulatorKey": "clav60",
       "image": "images/clav60.jpg",
       "galleryFolder": "images/clav60/"
@@ -54,7 +75,10 @@
       "listingStatus": "입주자모집공고 연기 (2027년 1월 청약 전망)",
       "page": "./banpo124/",
       "insight": "insights/dh-banpo124.html",
-      "insightCategory": ["gangnam", "strategy"],
+      "insightCategory": [
+        "gangnam",
+        "strategy"
+      ],
       "simulatorKey": "banpo124",
       "image": "images/banpo124.jpg",
       "galleryFolder": "images/banpo124/"
@@ -71,10 +95,133 @@
       "listingStatus": "분양 중",
       "page": "./cordia/",
       "insight": "insights/cordia-yongsan.html",
-      "insightCategory": ["yongsan", "strategy"],
+      "insightCategory": [
+        "yongsan",
+        "strategy"
+      ],
       "simulatorKey": "cordia",
       "image": "images/cordia.jpg",
       "galleryFolder": "images/cordia/"
+    },
+    {
+      "slug": "eterno-yongsan",
+      "name": "에테르노 용산",
+      "short": "에테르노 용산",
+      "region": "yongsan",
+      "regionLabel": "용산",
+      "type": "apartment",
+      "priceRange": "분양가 비공개",
+      "priceNote": "세대·타입별 전담 상담 시 확인",
+      "listingStatus": "잔여 세대 선착순 분양 중 (2026.10 보도 기준)",
+      "page": "./eterno-yongsan/",
+      "insight": null,
+      "insightCategory": [
+        "yongsan"
+      ],
+      "simulatorKey": null,
+      "image": "eterno-yongsan/images/hero.jpg",
+      "galleryFolder": "eterno-yongsan/images/",
+      "hiddenOnMain": true
+    },
+    {
+      "slug": "bosque-namsan",
+      "name": "보스크 남산",
+      "short": "보스크 남산",
+      "region": "yongsan",
+      "regionLabel": "용산",
+      "type": "apartment",
+      "priceRange": "분양가 비공개",
+      "priceNote": "세대·타입별 전담 상담 시 확인",
+      "listingStatus": "분양가 비공개 · 방문 예약제 1:1 상담",
+      "page": "./bosque-namsan/",
+      "insight": null,
+      "insightCategory": [
+        "yongsan"
+      ],
+      "simulatorKey": null,
+      "image": "bosque-namsan/images/hero.jpg",
+      "galleryFolder": "bosque-namsan/images/",
+      "hiddenOnMain": true
+    },
+    {
+      "slug": "soyo-hannam",
+      "name": "소요 한남 by 파르나스",
+      "short": "소요 한남 by 파르나스",
+      "region": "yongsan",
+      "regionLabel": "용산",
+      "type": "senior",
+      "priceRange": "보증금 48억~54억 원 (전용 99㎡)",
+      "priceNote": "보도·분양자료 기준 · 월 생활비 별도",
+      "listingStatus": "99㎡ 잔여 세대 선착순 계약 중 (2026.09 보도 기준)",
+      "page": "./soyo-hannam/",
+      "insight": null,
+      "insightCategory": [
+        "yongsan"
+      ],
+      "simulatorKey": null,
+      "image": "soyo-hannam/images/hero.jpg",
+      "galleryFolder": "soyo-hannam/images/",
+      "hiddenOnMain": true
+    },
+    {
+      "slug": "dk-valleyview",
+      "name": "DK밸리뷰 용산",
+      "short": "DK밸리뷰 용산",
+      "region": "yongsan",
+      "regionLabel": "용산",
+      "type": "officetel",
+      "priceRange": "호실별 상이",
+      "priceNote": "보도 기준 최초 분양가 대비 최대 34% 할인 · 전담 상담 시 확인",
+      "listingStatus": "분양 중 (회사 보유분·계약 해지 세대 선착순)",
+      "page": "./dk-valleyview/",
+      "insight": null,
+      "insightCategory": [
+        "yongsan"
+      ],
+      "simulatorKey": null,
+      "image": null,
+      "galleryFolder": null,
+      "hiddenOnMain": true
+    },
+    {
+      "slug": "hapjeong-ravium",
+      "name": "라비움 한강",
+      "short": "라비움 한강",
+      "region": "mapo",
+      "regionLabel": "마포",
+      "type": "officetel",
+      "priceRange": "오피스텔 23.3억~83.1억 원",
+      "priceNote": "VAT 포함 · 2025.12 공고 기준",
+      "listingStatus": "오피스텔 일부 잔여 호실 접수 중 · 도시형생활주택 2027년 재분양 예정(보도)",
+      "page": "./hapjeong-ravium/",
+      "insight": null,
+      "insightCategory": [
+        "mapo"
+      ],
+      "simulatorKey": null,
+      "image": "hapjeong-ravium/images/hero.jpg",
+      "galleryFolder": "hapjeong-ravium/images/",
+      "hiddenOnMain": true
+    },
+    {
+      "slug": "pangyo-th212",
+      "name": "판교 TH212",
+      "short": "판교 TH212",
+      "region": "pangyo",
+      "regionLabel": "판교·분당",
+      "type": "apartment",
+      "priceRange": "15억 9,300만 원 (2026.11 무순위 기준)",
+      "priceNote": "전용 128.83㎡ · 발코니 확장 720만 원 별도",
+      "listingStatus": "무순위 2차 마감 (2026.12.10 계약 종료) · 추가 잔여 세대 상담 확인",
+      "page": "./pangyo-th212/",
+      "insight": null,
+      "insightCategory": [
+        "pangyo"
+      ],
+      "simulatorKey": null,
+      "image": null,
+      "galleryFolder": null,
+      "hiddenOnMain": true
     }
   ]
 }

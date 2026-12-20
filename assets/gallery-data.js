@@ -74,5 +74,33 @@ window.HS_GALLERIES = {
       { src: 'cordia/images/gallery-dusk.jpg', alt: '코르디아 용산 한강로3가 석양 조감도', w: 1200, h: 602, credit: '공식 홈페이지 CG' },
       { src: 'cordia/images/gallery-aerial.jpg', alt: '코르디아 용산 일대 용산 항공 전경', w: 1100, h: 639, credit: '공식 홈페이지 항공 이미지' }
     ]
+  },
+
+  /* 숨은 현장 1차 (2026-12-20) — 공식 공개 투시도(CG) */
+  'eterno-yongsan': {
+    site: '에테르노 용산',
+    photos: [
+      { src: 'eterno-yongsan/images/hero.jpg', alt: '에테르노 용산 조감도 — 용산공원 앞 2개동의 하이엔드 주거단지', w: 1920, h: 1478, credit: '사업 주체 공개 투시도(CG)' }
+    ]
+  },
+  'bosque-namsan': {
+    site: '보스크 남산',
+    photos: [
+      { src: 'bosque-namsan/images/hero.jpg', alt: '보스크 남산 야경 조감도 — 남산 자락의 14세대 하이엔드 레지던스', w: 1200, h: 630, credit: '사업 주체 공개 투시도(CG)' }
+    ]
+  },
+  'soyo-hannam': {
+    site: '소요 한남 by 파르나스',
+    photos: [
+      { src: 'soyo-hannam/images/hero.jpg', alt: '소요 한남 by 파르나스 외관 조감도', w: 1440, h: 1080, credit: '공식 홈페이지 CG' },
+      { src: 'soyo-hannam/images/dropoff.jpg', alt: '소요 한남 by 파르나스 드롭오프 공간', w: 1200, h: 1796, credit: '공식 홈페이지 CG' },
+      { src: 'soyo-hannam/images/pavilion.jpg', alt: '소요 한남 by 파르나스 파빌리온 정원', w: 1333, h: 751, credit: '공식 홈페이지 CG' }
+    ]
+  },
+  'hapjeong-ravium': {
+    site: '라비움 한강',
+    photos: [
+      { src: 'hapjeong-ravium/images/hero.jpg', alt: '라비움 한강 외관 조감도 — 한강과 합정역을 마주한 38층 주상복합', w: 1920, h: 1080, credit: '공식 홈페이지 CG' }
+    ]
   }
 };
