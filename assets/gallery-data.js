@@ -80,13 +80,13 @@ window.HS_GALLERIES = {
   'eterno-yongsan': {
     site: '에테르노 용산',
     photos: [
-      { src: 'eterno-yongsan/images/hero.jpg', alt: '에테르노 용산 조감도 — 용산공원 앞 2개동의 하이엔드 주거단지', w: 1920, h: 1478, credit: '사업 주체 공개 투시도(CG)' }
+      { src: 'eterno-yongsan/images/hero.jpg', alt: '에테르노 용산 조감도 — 용산공원 앞 2개동의 하이엔드 주거단지', w: 600, h: 437, credit: '시행사(넥스플랜) 제공 투시도(CG) · 언론 보도' }
     ]
   },
   'bosque-namsan': {
     site: '보스크 남산',
     photos: [
-      { src: 'bosque-namsan/images/hero.jpg', alt: '보스크 남산 야경 조감도 — 남산 자락의 14세대 하이엔드 레지던스', w: 1200, h: 630, credit: '사업 주체 공개 투시도(CG)' }
+      { src: 'bosque-namsan/images/hero.jpg', alt: '보스크 남산 야경 조감도 — 남산 자락의 14세대 하이엔드 레지던스', w: 1920, h: 1000, credit: '시행사 공식 홈페이지 공개 투시도(CG)' }
     ]
   },
   'soyo-hannam': {
@@ -104,44 +104,37 @@ window.HS_GALLERIES = {
     ]
   },
 
-  /* 숨은 현장 2차 — 강남·서초 (2026-12-20) — 공식 홈페이지 공개 투시도(CG) */
+  /* 숨은 현장 2차 — 강남·서초 (2026-12-20) — 공식 홈페이지 공개 투시도(CG)·언론 보도 이미지 (출처별 상이) */
   'leel-upperhouse': {
     site: '르엘 어퍼하우스',
     photos: [
-      { src: 'leel-upperhouse/images/hero.jpg', alt: '르엘 어퍼하우스 조감도 — 숲으로 둘러싸인 서초 내곡 222세대 저층 주거단지', w: 1600, h: 900, credit: '사업 주체 공개 투시도(CG)' },
-      { src: 'leel-upperhouse/images/gallery-01.jpg', alt: '르엘 어퍼하우스 단지 전경 투시도', w: 1600, h: 900, credit: '사업 주체 공개 투시도(CG)' },
-      { src: 'leel-upperhouse/images/gallery-02.jpg', alt: '르엘 어퍼하우스 야경 조감도', w: 1600, h: 900, credit: '사업 주체 공개 투시도(CG)' },
-      { src: 'leel-upperhouse/images/gallery-03.jpg', alt: '르엘 어퍼하우스 저층 세대 외부 공간 투시도', w: 1600, h: 900, credit: '사업 주체 공개 투시도(CG)' }
+      { src: 'leel-upperhouse/images/hero.jpg', alt: '르엘 어퍼하우스 단지 조감도 — 숲으로 둘러싸인 서초 내곡 222세대 저층 주거단지', w: 1450, h: 815, credit: '공식 홈페이지 공개 투시도(CG)' },
+      { src: 'leel-upperhouse/images/gallery-01.jpg', alt: '르엘 어퍼하우스 진입부·수목 산책로 투시도', w: 1450, h: 815, credit: '공식 홈페이지 공개 투시도(CG)' },
+      { src: 'leel-upperhouse/images/gallery-02.jpg', alt: '르엘 어퍼하우스 거실에서 바라본 정원 투시도', w: 1451, h: 815, credit: '공식 홈페이지 공개 투시도(CG)' },
+      { src: 'leel-upperhouse/images/gallery-03.jpg', alt: '르엘 어퍼하우스 테라스 라운지 투시도', w: 1450, h: 815, credit: '공식 홈페이지 공개 투시도(CG)' }
     ]
   },
   'eterno-apgujeong': {
     site: '에테르노 압구정',
     photos: [
-      { src: 'eterno-apgujeong/images/hero.jpg', alt: '에테르노 압구정 정면 투시도 — 청담동 29세대 하이엔드 레지던스', w: 1600, h: 1076, credit: '공식 홈페이지 공개 투시도(CG)' },
-      { src: 'eterno-apgujeong/images/gallery-01.jpg', alt: '에테르노 압구정 야경 투시도', w: 1600, h: 1073, credit: '공식 홈페이지 공개 투시도(CG)' },
-      { src: 'eterno-apgujeong/images/gallery-02.jpg', alt: '에테르노 압구정 열주 디테일 투시도', w: 1600, h: 1074, credit: '공식 홈페이지 공개 투시도(CG)' },
-      { src: 'eterno-apgujeong/images/gallery-03.jpg', alt: '에테르노 압구정 청담 조감 투시도', w: 1600, h: 1076, credit: '공식 홈페이지 공개 투시도(CG)' }
+      { src: 'eterno-apgujeong/images/hero.jpg', alt: '에테르노 압구정 조감도 — 청담동 29세대 하이엔드 레지던스', w: 600, h: 398, credit: '시행사(넥스플랜) 제공 투시도(CG) · 블로터 2026.07.09 보도' },
+      { src: 'eterno-apgujeong/images/gallery-01.jpg', alt: '에테르노 압구정 조감도 — 다른 각도', w: 640, h: 485, credit: '시행사(넥스플랜) 제공 투시도(CG) · 더벨 2025.11.21 보도' }
     ]
   },
   'larbre27': {
     site: '라브르 27',
     photos: [
-      { src: 'larbre27/images/hero.jpg', alt: '라브르 27 조감도 — 삼성동 2개동 27세대 고급 공동주택', w: 900, h: 642, credit: '공식 홈페이지 공개 투시도(CG)' },
-      { src: 'larbre27/images/gallery-01.jpg', alt: '라브르 27 저층부 진입부 투시도', w: 1600, h: 898, credit: '공식 홈페이지 공개 투시도(CG)' },
-      { src: 'larbre27/images/gallery-02.jpg', alt: '라브르 27 커뮤니티 \'THE WELL\' 투시도', w: 900, h: 579, credit: '공식 홈페이지 공개 투시도(CG)' },
-      { src: 'larbre27/images/gallery-03.jpg', alt: '라브르 27 단면 개요 및 외부공간 계획', w: 900, h: 797, credit: '공식 홈페이지 공개 자료' },
-      { src: 'larbre27/images/gallery-04.jpg', alt: '라브르 27 삼성동·영동대로 입지 조감', w: 900, h: 964, credit: '공식 홈페이지 공개 자료' }
+      { src: 'larbre27/images/hero.jpg', alt: '라브르 27 조감도 — 삼성동 2개동 27세대 고급 공동주택', w: 1600, h: 753, credit: '공식 홈페이지 공개 투시도(CG)' },
+      { src: 'larbre27/images/gallery-01.jpg', alt: '라브르 27 테라스하우스 테라스 투시도', w: 1600, h: 753, credit: '공식 홈페이지 공개 투시도(CG)' },
+      { src: 'larbre27/images/gallery-02.jpg', alt: '라브르 27 커뮤니티 공간 투시도', w: 1600, h: 1064, credit: '공식 홈페이지 공개 투시도(CG)' },
+      { src: 'larbre27/images/gallery-03.jpg', alt: '라브르 27 프라이빗 네이처 산책로 투시도', w: 1600, h: 894, credit: '공식 홈페이지 공개 투시도(CG)' },
+      { src: 'larbre27/images/gallery-04.jpg', alt: '라브르 27 단지 배치·입지 안내도', w: 1600, h: 1029, credit: '공식 홈페이지 공개 안내도' }
     ]
   },
   'seocho-ph1603': {
     site: '서초 PH1603 프라이빗 오뜨 갤러리',
     photos: [
-      { src: 'seocho-ph1603/images/hero.jpg', alt: '서초 PH1603 외관 야경 조감도 — 남부터미널역 앞 16층 도시형생활주택', w: 1600, h: 1333, credit: '공식 홈페이지 공개 투시도(CG)' },
-      { src: 'seocho-ph1603/images/gallery-01.jpg', alt: '서초 PH1603 주간 외관 조감도', w: 1600, h: 907, credit: '공식 홈페이지 공개 투시도(CG)' },
-      { src: 'seocho-ph1603/images/gallery-02.jpg', alt: '서초 PH1603 거실 인테리어 투시도', w: 1300, h: 820, credit: '공식 홈페이지 공개 투시도(CG)' },
-      { src: 'seocho-ph1603/images/gallery-03.jpg', alt: '서초 PH1603 수경재배 라운지 커뮤니티', w: 1300, h: 820, credit: '공식 홈페이지 공개 투시도(CG)' },
-      { src: 'seocho-ph1603/images/gallery-04.jpg', alt: '서초 PH1603 갤러리 커뮤니티 야경', w: 1300, h: 820, credit: '공식 홈페이지 공개 투시도(CG)' },
-      { src: 'seocho-ph1603/images/gallery-05.jpg', alt: '서초 PH1603 선큰 가든 산책로', w: 1600, h: 1071, credit: '공식 홈페이지 공개 투시도(CG)' }
+      { src: 'seocho-ph1603/images/hero.jpg', alt: '서초 PH1603 조감도 — 남부터미널역 인근 16층 도시형생활주택', w: 640, h: 360, credit: '흥국자산운용 제공 조감도 · 더벨 2026.10.22 보도' }
     ]
   },
   'the-peak-dosan': {
