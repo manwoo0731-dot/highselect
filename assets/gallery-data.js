@@ -21,6 +21,21 @@ window.HS_GALLERIES = {
   parkside: {
     site: '더 파크사이드 스위트',
     photos: [
+      { src: 'images/parkside/parkside-terrace-01.jpg', alt: '더 파크사이드 스위트 파크프론트 테라스에서 바라본 용산공원 조망', w: 1600, h: 539, credit: '공식 투시도(CG)' },
+      { src: 'images/parkside/parkside-reception.jpg', alt: '더 파크사이드 스위트 리셉션·로비 투시도', w: 1131, h: 1600, credit: '공식 투시도(CG)' },
+      { src: 'images/parkside/parkside-amenity-map.jpg', alt: '더 파크사이드 스위트 어메니티·더파크사이드몰 아이소메트릭 안내도', w: 1600, h: 1203, credit: '공식 어메니티 안내도' },
+      { src: 'images/parkside/parkside-spa.jpg', alt: '더 파크사이드 스위트 프라이빗 스파 공간', w: 1280, h: 1600, credit: '공식 투시도(CG)' },
+      { src: 'images/parkside/parkside-courtyard.jpg', alt: '더 파크사이드 스위트 어메니티 중정', w: 1600, h: 1130, credit: '공식 투시도(CG)' },
+      { src: 'images/parkside/parkside-lounge-01.jpg', alt: '더 파크사이드 스위트 라운지·다이닝 공간', w: 1500, h: 1500, credit: '공식 투시도(CG)' },
+      { src: 'images/parkside/parkside-lounge-02.jpg', alt: '더 파크사이드 스위트 라운지 휴게 공간', w: 1500, h: 1500, credit: '공식 투시도(CG)' },
+      { src: 'images/parkside/parkside-lounge-03.jpg', alt: '더 파크사이드 스위트 라운지 전경', w: 1600, h: 1203, credit: '공식 투시도(CG)' },
+      { src: 'images/parkside/parkside-fitness.jpg', alt: '더 파크사이드 스위트 피트니스 짐', w: 1600, h: 800, credit: '공식 투시도(CG)' },
+      { src: 'images/parkside/parkside-screen-golf.jpg', alt: '더 파크사이드 스위트 스크린골프 룸', w: 1600, h: 1131, credit: '공식 투시도(CG)' },
+      { src: 'images/parkside/parkside-avenue.jpg', alt: '더 파크사이드 스위트 더파크사이드 애비뉴 거리', w: 1280, h: 1600, credit: '공식 투시도(CG)' },
+      { src: 'images/parkside/parkside-market-inner.jpg', alt: '더 파크사이드 스위트 고급 푸드 마켓 내부', w: 1600, h: 1067, credit: '공식 투시도(CG)' },
+      { src: 'images/parkside/parkside-market-entrance.jpg', alt: '더 파크사이드 스위트 키친 애비뉴 마켓 출입구', w: 1600, h: 800, credit: '공식 투시도(CG)' },
+      { src: 'images/parkside/parkside-pet-lounge.jpg', alt: '더 파크사이드 스위트 펫 라운지·카페', w: 1600, h: 889, credit: '공식 투시도(CG)' },
+      { src: 'images/parkside/parkside-tasty-boutique.jpg', alt: '더 파크사이드 스위트 테이스티 부티크', w: 1600, h: 889, credit: '공식 투시도(CG)' },
       { src: 'images/parkside.jpg', alt: '더 파크사이드 스위트 단지 야경 항공 조감도', w: 1400, h: 930, credit: '사업 주체 공개 투시도(CG)' }
     ]
   },
