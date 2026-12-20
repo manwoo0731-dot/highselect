@@ -23,6 +23,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://cdn.jsdelivr.net/npm/font-kopubworld@1.0.3/css/dotum.min.css" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css" integrity="sha256-V2sIX92Uh6ZaGSFTKMHghsB85b9toJtmazgG09AI2uk=" crossorigin="">
 <style>
 :root{
   --white:#ffffff;--gray-50:#f7f8f9;--gray-100:#f1f3f5;--gray-200:#e4e7eb;--gray-300:#c9d0d6;
@@ -479,6 +480,92 @@ body.modal-open{overflow:hidden}
   .modal__title{font-size:24px}
   .modal__specs{grid-template-columns:1fr}
 }
+
+/* ===== /sites/ 서울 14개 현장 지도 (Leaflet · 모노톤 아이보리) ===== */
+.dir-map{padding:46px 0 14px;background:linear-gradient(180deg,#fbfaf6 0%,#ffffff 72%)}
+.dir-map__head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px 28px;flex-wrap:wrap;margin-bottom:16px}
+.dir-map__eyebrow{margin:0 0 6px;font-size:11.5px;font-weight:700;letter-spacing:.16em;color:var(--green)}
+.dir-map__title{margin:0;font-size:26px;line-height:1.3;letter-spacing:-.02em;color:var(--ink)}
+.dir-map__desc{max-width:680px;margin-top:8px;font-size:14.5px;line-height:1.68;color:var(--muted);word-break:keep-all}
+.dir-map__bar{display:flex;align-items:center;justify-content:space-between;gap:8px 18px;flex-wrap:wrap;margin-bottom:12px}
+.dir-map__filters{display:flex;flex-wrap:wrap;gap:6px}
+.dir-map__filter{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:#fff;font-family:inherit;font-size:13px;font-weight:700;line-height:1;color:var(--ink-2);cursor:pointer;transition:border-color .15s,background-color .15s,color .15s}
+.dir-map__filter b{font-size:11px;font-weight:700;color:var(--muted)}
+.dir-map__filter:hover{border-color:var(--green);color:var(--green)}
+.dir-map__filter.is-active{background:var(--green);border-color:var(--green);color:#fff}
+.dir-map__filter.is-active b{color:rgba(255,255,255,.75)}
+.dir-map__legend{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;font-size:12.5px;font-weight:700;color:var(--ink-2)}
+.dir-map__legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.dir-map__dot{display:inline-block;width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 2px #fff,0 0 0 3px rgba(17,19,21,.10)}
+.dir-map__dot--main{background:#144d38}
+.dir-map__dot--add{background:#b89552}
+.dir-map__frame{position:relative;overflow:hidden;border:1px solid #e2dbcc;border-radius:16px;background:#f5f1e7;box-shadow:0 16px 40px rgba(17,19,21,.08)}
+.dir-map__canvas{position:relative;width:100%;height:480px;background:#f5f1e7;z-index:0}
+.dir-map__hint{position:absolute;left:12px;bottom:12px;z-index:520;display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border:1px solid rgba(20,77,56,.16);border-radius:999px;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);font-size:11.5px;font-weight:700;line-height:1.3;color:var(--green);pointer-events:none}
+.dir-map__fallback{display:grid;place-items:center;height:100%;padding:24px;font-size:14px;color:var(--muted);text-align:center}
+.dir-map__frame.is-fallback .dir-map__zoom,.dir-map__frame.is-fallback .dir-map__hint,.dir-map__frame.is-fallback .dir-map__attr{display:none}
+.dir-map__note{margin-top:10px;font-size:12px;line-height:1.6;color:var(--muted)}
+.dir-map__canvas.maplibregl-map{font-family:var(--font);background:#f4f0e6}
+.dir-map__canvas .maplibregl-canvas{filter:sepia(.28) saturate(.82) brightness(1.01) contrast(.94);outline:none}
+.dir-map__canvas .maplibregl-canvas:focus-visible{outline:2px solid var(--green);outline-offset:-2px}
+.dir-map__zoom{position:absolute;top:14px;left:14px;z-index:520;display:flex;flex-direction:column;overflow:hidden;border:1px solid #dcd4c3;border-radius:10px;background:#fffdf9;box-shadow:0 6px 18px rgba(17,19,21,.12)}
+.dir-map__zoom button{display:grid;place-items:center;width:34px;height:34px;padding:0;border:0;background:transparent;font-family:var(--font);font-size:20px;font-weight:700;line-height:1;color:var(--green);cursor:pointer;transition:background-color .15s}
+.dir-map__zoom button + button{border-top:1px solid #ece5d6}
+.dir-map__zoom button:hover{background:var(--green-tint);color:var(--green-dark)}
+.dir-map__attr{position:absolute;right:0;bottom:0;z-index:520;padding:2px 8px;border-radius:8px 0 0 0;background:rgba(253,251,246,.82);font-size:10px;line-height:16px;color:#7c8078;white-space:nowrap}
+.dir-map__attr a{color:#646a62;text-decoration:none}
+.dir-map__attr a:hover{text-decoration:underline}
+.hs-district{pointer-events:none;user-select:none;-webkit-user-select:none}
+.hs-district span{display:block;white-space:nowrap;font-family:var(--font);font-size:10.5px;font-weight:700;line-height:1.2;letter-spacing:.34em;color:rgba(20,77,56,.50);text-shadow:0 1px 0 rgba(255,255,255,.85),0 0 8px rgba(255,255,255,.85)}
+.hs-district--city span{font-size:12.5px;letter-spacing:.46em;color:rgba(20,77,56,.42)}
+.hs-district--river span{font-size:11.5px;letter-spacing:.62em;font-style:italic;color:rgba(92,112,120,.52)}
+.hs-marker{width:34px;height:44px;cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none!important;background:none;border:0}
+.hs-marker--add{width:26px;height:34px}
+.hs-marker .hs-stem{position:absolute;left:50%;bottom:-1px;width:0;height:2px;border-radius:2px;opacity:0;transform-origin:0 50%;pointer-events:none}
+.hs-marker--main .hs-stem{background:var(--green)}
+.hs-marker--add .hs-stem{background:#b89552}
+.hs-marker .hs-pin{position:absolute;left:0;top:0;width:100%;height:100%;transform:translate3d(0,0,0);transition:transform .32s cubic-bezier(.22,.8,.24,1);will-change:transform}
+.hs-marker .hs-pin__svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 4px 5px rgba(15,32,24,.30));transform-origin:50% 100%;transition:transform .18s ease,filter .18s ease}
+.hs-marker--main .hs-pin__body{fill:#144d38;stroke:#fffdf8;stroke-width:1.6}
+.hs-marker--main .hs-pin__ring{fill:none;stroke:#d9bd7f;stroke-width:1;opacity:.72}
+.hs-marker--main .hs-pin__core{fill:#d9bd7f}
+.hs-marker--add .hs-pin__body{fill:#b89552;stroke:#fffdf8;stroke-width:1.5}
+.hs-marker--add .hs-pin__core{fill:#fff8ea}
+@media (hover:hover){
+  .hs-marker:hover{z-index:99999!important}
+  .hs-marker:hover .hs-pin__svg{transform:translateY(-2px) scale(1.07);filter:drop-shadow(0 7px 9px rgba(15,32,24,.34))}
+  .hs-marker:hover .hs-tip{opacity:1;visibility:visible;transform:translateY(0)}
+}
+.hs-marker:focus-visible{z-index:99999!important}
+.hs-marker:focus-visible .hs-pin__svg{filter:drop-shadow(0 0 0 #fff) drop-shadow(0 0 7px rgba(20,77,56,.6)) drop-shadow(0 4px 5px rgba(15,32,24,.30));transform:translateY(-2px) scale(1.06)}
+.hs-marker:focus-visible .hs-tip{opacity:1;visibility:visible;transform:translateY(0)}
+.hs-tip{position:absolute;left:50%;bottom:calc(100% + 8px);translate:-50% 0;z-index:5;width:max-content;max-width:252px;padding:10px 13px 9px;border:1px solid rgba(20,77,56,.16);border-top:3px solid var(--green);border-radius:10px;background:rgba(255,255,255,.98);box-shadow:0 14px 34px rgba(17,19,21,.18);text-align:left;white-space:normal;pointer-events:none;opacity:0;visibility:hidden;transform:translateY(7px);transition:opacity .16s ease,transform .16s ease,visibility .16s}
+.hs-tip--add{border-top-color:#b89552}
+.hs-marker.is-tip-left .hs-tip{left:-8px;translate:0 0}
+.hs-marker.is-tip-right .hs-tip{left:auto;right:-8px;translate:0 0}
+.hs-marker.is-tip-down .hs-tip{bottom:auto;top:calc(100% + 8px)}
+.hs-tip__k{display:block;font-size:10.5px;font-weight:700;line-height:1.4;letter-spacing:.05em;color:var(--green)}
+.hs-tip--add .hs-tip__k{color:#8f6d31}
+.hs-tip__name{display:block;margin-top:2px;font-size:14px;font-weight:700;line-height:1.35;letter-spacing:-.01em;color:var(--ink);word-break:keep-all}
+.hs-tip__price{display:block;margin-top:5px;font-size:12.5px;font-weight:700;line-height:1.45;color:var(--ink-2);white-space:nowrap}
+.hs-tip__cta{display:block;margin-top:8px;padding-top:7px;border-top:1px solid var(--line-soft);font-size:11.5px;font-weight:700;line-height:1.3;color:var(--green)}
+@media(max-width:760px){
+  .dir-map{padding:34px 0 10px}
+  .dir-map__title{font-size:22px}
+  .dir-map__desc{font-size:13.5px;line-height:1.62}
+  .dir-map__bar{gap:8px 10px;margin-bottom:10px}
+  .dir-map__filter{height:34px;padding:0 12px;font-size:12.5px;gap:5px}
+  .dir-map__legend{font-size:11.5px;gap:4px 12px}
+  .dir-map__canvas{height:350px}
+  .dir-map__hint{left:auto;right:8px;top:8px;bottom:auto;padding:5px 9px;font-size:10.5px}
+  .dir-map__frame{border-radius:14px}
+  .dir-map__zoom{top:auto;bottom:10px;left:10px}
+  .dir-map__zoom button{width:30px;height:30px;font-size:18px}
+  .dir-map__attr{font-size:9px;line-height:14px;padding:2px 6px}
+  .dir-map__frame:not(.is-filtered) .hs-district--area span{display:none}
+  .hs-district--city span{font-size:10.5px;letter-spacing:.3em}
+  .hs-district--river span{font-size:10px;letter-spacing:.4em}
+}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "name": "전체 현장 안내 — 하이셀렉트 HIGHSELECT", "description": "하이셀렉트에 등록된 전체 14곳의 하이엔드 주거·오피스텔 분양 현장을 권역별로 정리한 디렉토리입니다.", "url": "https://highselect.co.kr/sites/", "inLanguage": "ko-KR", "isPartOf": {"@type": "WebSite", "name": "하이셀렉트 HIGHSELECT", "url": "https://highselect.co.kr/"}}, {"@type": "ItemList", "name": "하이셀렉트 전체 현장 목록", "numberOfItems": 14, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "더 파크사이드 스위트", "url": "https://highselect.co.kr/#projects"}, {"@type": "ListItem", "position": 2, "name": "코르디아 용산", "url": "https://highselect.co.kr/cordia/"}, {"@type": "ListItem", "position": 3, "name": "에테르노 용산", "url": "https://highselect.co.kr/eterno-yongsan/"}, {"@type": "ListItem", "position": 4, "name": "보스크 남산", "url": "https://highselect.co.kr/bosque-namsan/"}, {"@type": "ListItem", "position": 5, "name": "소요 한남 by 파르나스", "url": "https://highselect.co.kr/soyo-hannam/"}, {"@type": "ListItem", "position": 6, "name": "에테르노 압구정", "url": "https://highselect.co.kr/eterno-apgujeong/"}, {"@type": "ListItem", "position": 7, "name": "라브르 27", "url": "https://highselect.co.kr/larbre27/"}, {"@type": "ListItem", "position": 8, "name": "어퍼하우스 청담 2차", "url": "https://highselect.co.kr/upperhouse-cheongdam2/"}, {"@type": "ListItem", "position": 9, "name": "더 피크 도산", "url": "https://highselect.co.kr/the-peak-dosan/"}, {"@type": "ListItem", "position": 10, "name": "디에이치 반포124", "url": "https://highselect.co.kr/banpo124/"}, {"@type": "ListItem", "position": 11, "name": "르엘 어퍼하우스", "url": "https://highselect.co.kr/leel-upperhouse/"}, {"@type": "ListItem", "position": 12, "name": "서초 PH1603 프라이빗 오뜨 갤러리", "url": "https://highselect.co.kr/seocho-ph1603/"}, {"@type": "ListItem", "position": 13, "name": "더클라브60 워크앤 스테이 여의도", "url": "https://highselect.co.kr/clav60/"}, {"@type": "ListItem", "position": 14, "name": "라비움 한강", "url": "https://highselect.co.kr/hapjeong-ravium/"}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "하이셀렉트", "item": "https://highselect.co.kr/"}, {"@type": "ListItem", "position": 2, "name": "전체 현장 안내", "item": "https://highselect.co.kr/sites/"}]}]}</script>
 </head>
@@ -533,6 +620,40 @@ body.modal-open{overflow:hidden}
       <nav class="dir-jump" aria-label="권역 바로가기">
         <a href="#region-yongsan">용산 <span>5</span></a><a href="#region-gangnam">강남 <span>4</span></a><a href="#region-seocho">서초 <span>3</span></a><a href="#region-yeouido">여의도 <span>1</span></a><a href="#region-mapo">마포 <span>1</span></a>
       </nav>
+    </div>
+  </section>
+
+  <section class="section dir-map" id="site-map" aria-labelledby="siteMapTitle">
+    <div class="container">
+      <div class="dir-map__head">
+        <div>
+          <p class="dir-map__eyebrow">HIGHLIGHT MAP &middot; SEOUL</p>
+          <h2 class="dir-map__title" id="siteMapTitle">서울 하이엔드 현장 지도</h2>
+          <p class="dir-map__desc">용산·강남·서초·여의도·마포 5개 권역 14개 현장의 실제 위치를 한눈에 비교해 보세요. 지도 위 핀을 누르면 해당 현장의 요약이 바로 열리고, 마우스를 올리면 현장명과 가격대를 미리 볼 수 있습니다.</p>
+        </div>
+      </div>
+      <div class="dir-map__bar">
+        <div class="dir-map__filters" role="group" aria-label="권역 필터">
+          <button type="button" class="dir-map__filter is-active" data-map-group="all" aria-pressed="true">전체 <b>14</b></button>
+          <button type="button" class="dir-map__filter" data-map-group="yongsan" aria-pressed="false">용산·한남 <b>5</b></button>
+          <button type="button" class="dir-map__filter" data-map-group="gangnam-seocho" aria-pressed="false">강남·서초 <b>7</b></button>
+          <button type="button" class="dir-map__filter" data-map-group="yeouido-mapo" aria-pressed="false">여의도·마포 <b>2</b></button>
+        </div>
+        <div class="dir-map__legend" aria-label="지도 범례">
+          <span><i class="dir-map__dot dir-map__dot--main"></i>대표 현장 4곳</span>
+          <span><i class="dir-map__dot dir-map__dot--add"></i>추가 안내 10곳</span>
+        </div>
+      </div>
+      <div class="dir-map__frame">
+        <div class="dir-map__canvas" id="siteMapCanvas" role="region" aria-label="서울 하이엔드 현장 14곳 위치 지도"></div>
+        <div class="dir-map__zoom" role="group" aria-label="지도 확대·축소">
+          <button type="button" data-map-zoom="in" aria-label="지도 확대">+</button>
+          <button type="button" data-map-zoom="out" aria-label="지도 축소">−</button>
+        </div>
+        <span class="dir-map__hint" aria-hidden="true">핀을 누르면 현장 요약이 열립니다</span>
+        <div class="dir-map__attr">&copy; <a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a> &middot; &copy; <a href="https://openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> &middot; &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</div>
+      </div>
+      <p class="dir-map__note">※ 위치는 각 현장의 지번 주소를 기준으로 표시한 참고용 지도입니다. 실제 사업 부지 경계와 다를 수 있으며, 정확한 위치는 현장 안내를 통해 확인하시기 바랍니다.</p>
     </div>
   </section>
 
@@ -867,6 +988,7 @@ body.modal-open{overflow:hidden}
   <button type="button" class="float__close" id="floatClose" aria-label="배너 닫기">×</button>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js" integrity="sha256-vpYzxNhw4m+zfxz+XFp3GBZnEUAD6hYgeseFDY2ordE=" crossorigin=""></script>
 <script>
 (function () {
   'use strict';
@@ -1791,6 +1913,352 @@ body.modal-open{overflow:hidden}
       }
     });
   }
+
+  /* -------------------------------------------------------------------
+     /sites/ 서울 14개 현장 지도 (MapLibre GL · OpenFreeMap Positron · 모노톤 아이보리)
+     핀 클릭 → 기존 요약 모달(openModal) 재사용
+     ------------------------------------------------------------------- */
+  var MAP_SITES = [
+    { slug: 'parkside', name: '더 파크사이드 스위트', group: 'yongsan', region: '용산', type: '오피스텔', main: true, price: '29.8억~185억 원 · 부가세 포함', lat: 37.53029, lng: 126.99402 },
+    { slug: 'cordia', name: '코르디아 용산', group: 'yongsan', region: '용산', type: '오피스텔', main: true, price: '28.1억~253.0억 원 · VAT 포함', lat: 37.53282, lng: 126.96242 },
+    { slug: 'eterno-yongsan', name: '에테르노 용산', group: 'yongsan', region: '용산', type: '공동주택+오피스텔', main: false, price: '분양가 비공개', lat: 37.53144, lng: 126.99081 },
+    { slug: 'bosque-namsan', name: '보스크 남산', group: 'yongsan', region: '용산', type: '아파트(고급 레지던스)', main: false, price: '분양가 비공개', lat: 37.54026, lng: 126.99584 },
+    { slug: 'soyo-hannam', name: '소요 한남 by 파르나스', group: 'yongsan', region: '용산', type: '노인복지주택(임대형)', main: false, price: '보증금 48억~54억 원', lat: 37.53788, lng: 127.00404 },
+    { slug: 'clav60', name: '더클라브60 워크앤 스테이 여의도', group: 'yeouido-mapo', region: '여의도', type: '오피스텔', main: true, price: '10.6억~28.3억 원 · VAT 별도', lat: 37.52960, lng: 126.91969 },
+    { slug: 'hapjeong-ravium', name: '라비움 한강', group: 'yeouido-mapo', region: '마포', type: '오피스텔+도시형생활주택', main: false, price: '오피스텔 23.3억~83.1억 원', lat: 37.54828, lng: 126.91238 },
+    { slug: 'eterno-apgujeong', name: '에테르노 압구정', group: 'gangnam-seocho', region: '강남', type: '공동주택(하이엔드 레지던스)', main: false, price: '분양가 비공개', lat: 37.52614, lng: 127.04291 },
+    { slug: 'larbre27', name: '라브르 27', group: 'gangnam-seocho', region: '강남', type: '공동주택(고급빌라)', main: false, price: '분양가 비공개', lat: 37.51671, lng: 127.06050 },
+    { slug: 'upperhouse-cheongdam2', name: '어퍼하우스 청담 2차', group: 'gangnam-seocho', region: '강남', type: '공동주택(고급빌라)', main: false, price: '분양가 비공개', lat: 37.52062, lng: 127.05059 },
+    { slug: 'the-peak-dosan', name: '더 피크 도산', group: 'gangnam-seocho', region: '강남', type: '공동주택(개발 추진)', main: false, price: '분양 일정 미정', lat: 37.52457, lng: 127.03373 },
+    { slug: 'banpo124', name: '디에이치 반포124', group: 'gangnam-seocho', region: '서초', type: '아파트', main: true, price: '약 33.4억 원 예상 · 전용 84㎡', lat: 37.50329, lng: 126.98744 },
+    { slug: 'leel-upperhouse', name: '르엘 어퍼하우스', group: 'gangnam-seocho', region: '서초', type: '저층 고급주택(아파트)', main: false, price: '분양가 비공개', lat: 37.45956, lng: 127.08698 },
+    { slug: 'seocho-ph1603', name: '서초 PH1603 프라이빗 오뜨 갤러리', group: 'gangnam-seocho', region: '서초', type: '도시형생활주택', main: false, price: '16억~71억 원 (타입별)', lat: 37.48588, lng: 127.01821 }
+  ];
+  var MAP_GROUPS = {
+    'yongsan': ['parkside', 'cordia', 'eterno-yongsan', 'bosque-namsan', 'soyo-hannam'],
+    'gangnam-seocho': ['eterno-apgujeong', 'larbre27', 'upperhouse-cheongdam2', 'the-peak-dosan', 'banpo124', 'leel-upperhouse', 'seocho-ph1603'],
+    'yeouido-mapo': ['clav60', 'hapjeong-ravium']
+  };
+  var MAP_DISTRICTS = [
+    { name: '용산', kind: 'city', lat: 37.5405, lng: 126.9750 },
+    { name: '강남', kind: 'city', lat: 37.5050, lng: 127.0450 },
+    { name: '서초', kind: 'city', lat: 37.4965, lng: 127.0150 },
+    { name: '한강', kind: 'river', lat: 37.5200, lng: 126.9990 },
+    { name: '이태원', kind: 'area', lat: 37.5270, lng: 126.9890 },
+    { name: '한남', kind: 'area', lat: 37.5480, lng: 127.0115 },
+    { name: '여의도', kind: 'area', lat: 37.5222, lng: 126.9288 },
+    { name: '합정', kind: 'area', lat: 37.5495, lng: 126.9250 },
+    { name: '신사', kind: 'area', lat: 37.5270, lng: 127.0235 },
+    { name: '청담', kind: 'area', lat: 37.5312, lng: 127.0545 },
+    { name: '삼성', kind: 'area', lat: 37.5125, lng: 127.0630 },
+    { name: '반포', kind: 'area', lat: 37.5100, lng: 127.0040 },
+    { name: '내곡', kind: 'area', lat: 37.4640, lng: 127.0790 }
+  ];
+
+  function mapPinSvg(site) {
+    if (site.main) {
+      return '<svg class="hs-pin__svg" width="34" height="44" viewBox="0 0 34 44" aria-hidden="true" focusable="false">' +
+        '<path class="hs-pin__body" d="M17 43.6C16 42 4 28.6 4 17A13 13 0 1 1 30 17C30 28.6 18 42 17 43.6Z"/>' +
+        '<circle class="hs-pin__ring" cx="17" cy="17" r="8.4"/>' +
+        '<circle class="hs-pin__core" cx="17" cy="17" r="4.4"/>' +
+        '</svg>';
+    }
+    return '<svg class="hs-pin__svg" width="26" height="34" viewBox="0 0 26 34" aria-hidden="true" focusable="false">' +
+      '<path class="hs-pin__body" d="M13 33.6C12.2 32.3 3.4 22 3.4 12.9A9.6 9.6 0 1 1 22.6 12.9C22.6 22 13.8 32.3 13 33.6Z"/>' +
+      '<circle class="hs-pin__core" cx="13" cy="12.9" r="3.4"/>' +
+      '</svg>';
+  }
+
+  function mapTipHtml(site) {
+    var kicker = (site.main ? '대표 현장' : '추가 안내') + ' · ' + site.region + ' · ' + site.type;
+    return '<span class="hs-tip' + (site.main ? '' : ' hs-tip--add') + '">' +
+      '<span class="hs-tip__k">' + kicker + '</span>' +
+      '<strong class="hs-tip__name">' + site.name + '</strong>' +
+      '<span class="hs-tip__price">' + site.price + '</span>' +
+      '<span class="hs-tip__cta">눌러서 현장 요약 보기 <span aria-hidden="true">→</span></span>' +
+      '</span>';
+  }
+
+  function initSiteMap() {
+    var canvas = document.getElementById('siteMapCanvas');
+    if (!canvas) return;
+    var frame = canvas.parentNode;
+    function showMapFallback() {
+      frame.classList.add('is-fallback');
+      canvas.innerHTML = '<p class="dir-map__fallback">지도를 불러오지 못했습니다. 아래 권역별 목록에서 현장별 위치와 정보를 확인하실 수 있습니다.</p>';
+    }
+    if (!window.maplibregl || typeof window.maplibregl.Map !== 'function') { showMapFallback(); return; }
+
+    var map;
+    try {
+      map = new window.maplibregl.Map({
+        container: canvas,
+        style: 'https://tiles.openfreemap.org/styles/positron',
+        center: [126.985, 37.505], zoom: 12.25,
+        minZoom: 10, maxZoom: 17.5,
+        attributionControl: false,
+        dragRotate: false, pitchWithRotate: false, touchPitch: false,
+        scrollZoom: false, fadeDuration: 100, renderWorldCopies: false
+      });
+    } catch (err) { showMapFallback(); return; }
+    if (map.dragRotate && map.dragRotate.disable) map.dragRotate.disable();
+    if (map.touchZoomRotate && map.touchZoomRotate.disableRotation) map.touchZoomRotate.disableRotation();
+    if (map.keyboard && map.keyboard.disableRotation) map.keyboard.disableRotation();
+
+    map.on('style.load', function () {
+      var st = map.getStyle();
+      if (st && st.layers) {
+        st.layers.forEach(function (l) {
+          if (l.type === 'symbol') {
+            try { map.setLayoutProperty(l.id, 'visibility', 'none'); } catch (e) {}
+          }
+        });
+      }
+    });
+
+    var districtLabels = [];
+    MAP_DISTRICTS.forEach(function (d) {
+      var el = document.createElement('div');
+      el.className = 'hs-district hs-district--' + (d.kind || 'area');
+      el.innerHTML = '<span>' + d.name + '</span>';
+      new window.maplibregl.Marker({ element: el, anchor: 'center' }).setLngLat([d.lng, d.lat]).addTo(map);
+      districtLabels.push({ el: el, span: el.querySelector('span') });
+    });
+
+    var siteItems = [];
+    var activeGroup = 'all';
+    function groupVisible(site) {
+      if (activeGroup === 'all') return true;
+      return (MAP_GROUPS[activeGroup] || []).indexOf(site.slug) !== -1;
+    }
+
+    MAP_SITES.forEach(function (site) {
+      var w = site.main ? 34 : 26, h = site.main ? 44 : 34;
+      var el = document.createElement('div');
+      el.className = 'hs-marker hs-marker--' + (site.main ? 'main' : 'add');
+      el.setAttribute('data-slug', site.slug);
+      el.setAttribute('data-main', site.main ? '1' : '0');
+      el.setAttribute('role', 'button');
+      el.setAttribute('tabindex', '0');
+      el.setAttribute('aria-label', site.name + ' 현장 요약 보기');
+      el.setAttribute('aria-haspopup', 'dialog');
+      el.style.zIndex = site.main ? '6' : '3';
+      el.innerHTML = '<span class="hs-stem" aria-hidden="true"></span>' +
+        '<span class="hs-pin">' + mapPinSvg(site) + mapTipHtml(site) + '</span>';
+      el.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); openModal(site.slug); });
+      el.addEventListener('keydown', function (e) {
+        var k = e.key;
+        if (k === 'Enter' || k === ' ' || k === 'Spacebar' || k === 'Space') { e.preventDefault(); e.stopPropagation(); openModal(site.slug); }
+      });
+      new window.maplibregl.Marker({ element: el, anchor: 'bottom' }).setLngLat([site.lng, site.lat]).addTo(map);
+      siteItems.push({ site: site, el: el, pin: el.querySelector('.hs-pin'), stem: el.querySelector('.hs-stem'), w: w, h: h, visible: true, ax: 0, ay: 0, ox: 0, oy: 0, fx: 0, fy: 0 });
+    });
+
+    function prefersReducedMotion() {
+      return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    }
+
+    function fitGroup(group, animate) {
+      var pts = siteItems.filter(function (it) { return groupVisible(it.site); });
+      if (!pts.length) return;
+      var b0 = [Infinity, Infinity], b1 = [-Infinity, -Infinity];
+      pts.forEach(function (it) {
+        if (it.site.lng < b0[0]) b0[0] = it.site.lng;
+        if (it.site.lat < b0[1]) b0[1] = it.site.lat;
+        if (it.site.lng > b1[0]) b1[0] = it.site.lng;
+        if (it.site.lat > b1[1]) b1[1] = it.site.lat;
+      });
+      var compact = canvas.clientWidth < 640;
+      var pad = compact ? { top: 54, bottom: 40, left: 30, right: 26 } : { top: 92, bottom: 52, left: 70, right: 70 };
+      map.fitBounds([[b0[0], b0[1]], [b1[0], b1[1]]], {
+        padding: pad,
+        duration: (animate && !prefersReducedMotion()) ? 600 : 0,
+        essential: true
+      });
+    }
+
+    function layoutPins() {
+      var size = { x: canvas.clientWidth, y: canvas.clientHeight };
+      if (!size.x || !size.y) return;
+      var compact = size.x < 640;
+      var items = siteItems.filter(function (it) { return it.visible; });
+      try {
+        items.forEach(function (it) {
+          var p = map.project([it.site.lng, it.site.lat]);
+          it.ax = p.x; it.ay = p.y; it.ox = 0; it.oy = 0;
+        });
+      } catch (err) { return; }
+      var PAD = compact ? 2 : 3;
+      var maxOff = compact ? 88 : 84;
+      function clampItems() {
+        items.forEach(function (it) {
+          var od = Math.sqrt(it.ox * it.ox + it.oy * it.oy);
+          if (od > maxOff) { it.ox = it.ox / od * maxOff; it.oy = it.oy / od * maxOff; }
+          var px = it.ax + it.ox, py = it.ay + it.oy;
+          var minX = it.w / 2 + 6, maxX = size.x - it.w / 2 - 6;
+          var minY = it.h + 8, maxY = size.y - (compact ? 30 : 38);
+          if (px < minX) it.ox += minX - px;
+          if (px > maxX) it.ox -= px - maxX;
+          if (py < minY) it.oy += minY - py;
+          if (py > maxY) it.oy -= py - maxY;
+        });
+      }
+      for (var iter = 0; iter < 800; iter++) {
+        var moved = false;
+        for (var i = 0; i < items.length; i++) {
+          for (var j = i + 1; j < items.length; j++) {
+            var a = items[i], b = items[j];
+            var aL = a.ax + a.ox - a.w / 2 - PAD, aR = a.ax + a.ox + a.w / 2 + PAD;
+            var aT = a.ay + a.oy - a.h - PAD, aB = a.ay + a.oy + PAD;
+            var bL = b.ax + b.ox - b.w / 2 - PAD, bR = b.ax + b.ox + b.w / 2 + PAD;
+            var bT = b.ay + b.oy - b.h - PAD, bB = b.ay + b.oy + PAD;
+            var ovX = Math.min(aR, bR) - Math.max(aL, bL);
+            var ovY = Math.min(aB, bB) - Math.max(aT, bT);
+            if (ovX > 0 && ovY > 0) {
+              moved = true;
+              if (ovX <= ovY) {
+                var dirX = (b.ax + b.ox) - (a.ax + a.ox);
+                if (Math.abs(dirX) < 0.01) dirX = ((i + j) % 2 ? 1 : -1);
+                var pX = (ovX / 2) * 0.62 + 0.05;
+                if (dirX > 0) { a.ox -= pX; b.ox += pX; } else { a.ox += pX; b.ox -= pX; }
+              } else {
+                var dirY = (b.ay + b.oy) - (a.ay + a.oy);
+                if (Math.abs(dirY) < 0.01) dirY = ((i + j) % 2 ? 1 : -1);
+                var pY = (ovY / 2) * 0.62 + 0.05;
+                if (dirY > 0) { a.oy -= pY; b.oy += pY; } else { a.oy += pY; b.oy -= pY; }
+              }
+            }
+          }
+        }
+        if (!moved) break;
+        clampItems();
+      }
+      clampItems();
+      items.forEach(function (it) {
+        it.fx = Math.round((it.ax + it.ox) * 10) / 10;
+        it.fy = Math.round((it.ay + it.oy) * 10) / 10;
+      });
+      items.forEach(function (it) {
+        var ox = it.fx - it.ax, oy = it.fy - it.ay;
+        it.pin.style.transform = 'translate3d(' + ox + 'px,' + oy + 'px,0)';
+        var len = Math.sqrt(ox * ox + oy * oy);
+        if (len > 1.5) {
+          var ang = Math.atan2(oy, ox) * 180 / Math.PI;
+          it.stem.style.width = Math.max(0, len - Math.min(it.w, it.h) * 0.3) + 'px';
+          it.stem.style.transform = 'rotate(' + ang.toFixed(2) + 'deg)';
+          it.stem.style.opacity = '.55';
+        } else {
+          it.stem.style.width = '0px';
+          it.stem.style.opacity = '0';
+        }
+        var topY = it.fy - it.h;
+        it.el.classList.toggle('is-tip-left', it.fx < (compact ? 118 : 150));
+        it.el.classList.toggle('is-tip-right', it.fx > size.x - (compact ? 118 : 150));
+        it.el.classList.toggle('is-tip-down', topY < (compact ? 24 : 108));
+      });
+      if (districtLabels.length) {
+        var cr = canvas.getBoundingClientRect();
+        districtLabels.forEach(function (dl) { if (dl.span) dl.span.style.transform = ''; });
+        var placed = [];
+        var OFFS = [[0, 0], [0, -32], [0, 32], [-40, 0], [40, 0], [0, -62], [0, 62], [-48, -32], [48, -32], [-48, 32], [48, 32], [-64, 0], [64, 0], [0, -92], [0, 92]];
+        districtLabels.forEach(function (dl) {
+          if (!dl.span) return;
+          if (window.getComputedStyle(dl.span).display === 'none' || dl.el.style.display === 'none') { dl.el.style.visibility = 'hidden'; return; }
+          var r = dl.span.getBoundingClientRect();
+          if (!r.width) { dl.el.style.visibility = 'hidden'; return; }
+          var bx1 = r.left - cr.left, by1 = r.top - cr.top, bw = r.width, bh = r.height;
+          var chosen = null;
+          for (var oi = 0; oi < OFFS.length; oi++) {
+            var x1 = bx1 + OFFS[oi][0], y1 = by1 + OFFS[oi][1], x2 = x1 + bw, y2 = y1 + bh;
+            if (x1 < 6 || x2 > cr.width - 6 || y1 < 8 || y2 > cr.height - 8) continue;
+            var bad = false;
+            for (var k = 0; k < items.length && !bad; k++) {
+              var pk = items[k];
+              if (x2 > pk.fx - pk.w / 2 - 3 && x1 < pk.fx + pk.w / 2 + 3 && y2 > pk.fy - pk.h - 3 && y1 < pk.fy + 3) bad = true;
+            }
+            for (var q = 0; q < placed.length && !bad; q++) {
+              var pb = placed[q];
+              if (x2 > pb[0] - 4 && x1 < pb[2] + 4 && y2 > pb[1] - 4 && y1 < pb[3] + 4) bad = true;
+            }
+            if (!bad) { chosen = { ox: OFFS[oi][0], oy: OFFS[oi][1], rect: [x1, y1, x2, y2] }; break; }
+          }
+          if (chosen) {
+            dl.el.style.visibility = '';
+            dl.span.style.transform = (chosen.ox === 0 && chosen.oy === 0) ? '' : 'translate(' + chosen.ox + 'px, ' + chosen.oy + 'px)';
+            placed.push(chosen.rect);
+          } else {
+            dl.el.style.visibility = 'hidden';
+          }
+        });
+      }
+    }
+
+    var layoutQueued = false;
+    function queueLayout() {
+      if (layoutQueued) return;
+      layoutQueued = true;
+      window.requestAnimationFrame(function () { layoutQueued = false; layoutPins(); });
+    }
+
+    var filterBtns = Array.prototype.slice.call(document.querySelectorAll('.dir-map__filter'));
+    function setFilter(group, animate) {
+      activeGroup = group;
+      frame.classList.toggle('is-filtered', group !== 'all');
+      filterBtns.forEach(function (b) {
+        var on = b.getAttribute('data-map-group') === group;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      siteItems.forEach(function (it) {
+        it.visible = groupVisible(it.site);
+        it.el.style.display = it.visible ? '' : 'none';
+      });
+      fitGroup(group, animate);
+      queueLayout();
+    }
+    filterBtns.forEach(function (b) {
+      b.addEventListener('click', function () { setFilter(b.getAttribute('data-map-group') || 'all', true); });
+    });
+
+    Array.prototype.forEach.call(frame.querySelectorAll('[data-map-zoom]'), function (btn) {
+      btn.addEventListener('click', function () {
+        var dir = btn.getAttribute('data-map-zoom');
+        if (dir === 'in') map.zoomIn({ duration: prefersReducedMotion() ? 0 : 260 });
+        else map.zoomOut({ duration: prefersReducedMotion() ? 0 : 260 });
+      });
+    });
+
+    map.on('load', function () {
+      canvas.setAttribute('data-map-ready', '1');
+      fitGroup(activeGroup, false);
+      layoutPins();
+    });
+    map.on('move', queueLayout);
+    map.on('zoom', queueLayout);
+    map.on('moveend', layoutPins);
+    map.on('idle', layoutPins);
+
+    var resizeTimer = null;
+    function onMapResize() {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(function () {
+        map.resize();
+        fitGroup(activeGroup, false);
+        layoutPins();
+      }, 140);
+    }
+    if (typeof window.ResizeObserver === 'function') {
+      new window.ResizeObserver(onMapResize).observe(canvas);
+    } else {
+      window.addEventListener('resize', onMapResize);
+    }
+
+    fitGroup('all', false);
+    layoutPins();
+    window.requestAnimationFrame(layoutPins);
+    window.setTimeout(layoutPins, 400);
+  }
+  initSiteMap();
 })();
 </script>
 
