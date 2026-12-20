@@ -102,5 +102,54 @@ window.HS_GALLERIES = {
     photos: [
       { src: 'hapjeong-ravium/images/hero.jpg', alt: '라비움 한강 외관 조감도 — 한강과 합정역을 마주한 38층 주상복합', w: 1920, h: 1080, credit: '공식 홈페이지 CG' }
     ]
+  },
+
+  /* 숨은 현장 2차 — 강남·서초 (2026-12-20) — 공식 홈페이지 공개 투시도(CG) */
+  'leel-upperhouse': {
+    site: '르엘 어퍼하우스',
+    photos: [
+      { src: 'leel-upperhouse/images/hero.jpg', alt: '르엘 어퍼하우스 조감도 — 숲으로 둘러싸인 서초 내곡 222세대 저층 주거단지', w: 1600, h: 900, credit: '사업 주체 공개 투시도(CG)' },
+      { src: 'leel-upperhouse/images/gallery-01.jpg', alt: '르엘 어퍼하우스 단지 전경 투시도', w: 1600, h: 900, credit: '사업 주체 공개 투시도(CG)' },
+      { src: 'leel-upperhouse/images/gallery-02.jpg', alt: '르엘 어퍼하우스 야경 조감도', w: 1600, h: 900, credit: '사업 주체 공개 투시도(CG)' },
+      { src: 'leel-upperhouse/images/gallery-03.jpg', alt: '르엘 어퍼하우스 저층 세대 외부 공간 투시도', w: 1600, h: 900, credit: '사업 주체 공개 투시도(CG)' }
+    ]
+  },
+  'eterno-apgujeong': {
+    site: '에테르노 압구정',
+    photos: [
+      { src: 'eterno-apgujeong/images/hero.jpg', alt: '에테르노 압구정 정면 투시도 — 청담동 29세대 하이엔드 레지던스', w: 1600, h: 1076, credit: '공식 홈페이지 공개 투시도(CG)' },
+      { src: 'eterno-apgujeong/images/gallery-01.jpg', alt: '에테르노 압구정 야경 투시도', w: 1600, h: 1073, credit: '공식 홈페이지 공개 투시도(CG)' },
+      { src: 'eterno-apgujeong/images/gallery-02.jpg', alt: '에테르노 압구정 열주 디테일 투시도', w: 1600, h: 1074, credit: '공식 홈페이지 공개 투시도(CG)' },
+      { src: 'eterno-apgujeong/images/gallery-03.jpg', alt: '에테르노 압구정 청담 조감 투시도', w: 1600, h: 1076, credit: '공식 홈페이지 공개 투시도(CG)' }
+    ]
+  },
+  'larbre27': {
+    site: '라브르 27',
+    photos: [
+      { src: 'larbre27/images/hero.jpg', alt: '라브르 27 조감도 — 삼성동 2개동 27세대 고급 공동주택', w: 900, h: 642, credit: '공식 홈페이지 공개 투시도(CG)' },
+      { src: 'larbre27/images/gallery-01.jpg', alt: '라브르 27 저층부 진입부 투시도', w: 1600, h: 898, credit: '공식 홈페이지 공개 투시도(CG)' },
+      { src: 'larbre27/images/gallery-02.jpg', alt: '라브르 27 커뮤니티 \'THE WELL\' 투시도', w: 900, h: 579, credit: '공식 홈페이지 공개 투시도(CG)' },
+      { src: 'larbre27/images/gallery-03.jpg', alt: '라브르 27 단면 개요 및 외부공간 계획', w: 900, h: 797, credit: '공식 홈페이지 공개 자료' },
+      { src: 'larbre27/images/gallery-04.jpg', alt: '라브르 27 삼성동·영동대로 입지 조감', w: 900, h: 964, credit: '공식 홈페이지 공개 자료' }
+    ]
+  },
+  'seocho-ph1603': {
+    site: '서초 PH1603 프라이빗 오뜨 갤러리',
+    photos: [
+      { src: 'seocho-ph1603/images/hero.jpg', alt: '서초 PH1603 외관 야경 조감도 — 남부터미널역 앞 16층 도시형생활주택', w: 1600, h: 1333, credit: '공식 홈페이지 공개 투시도(CG)' },
+      { src: 'seocho-ph1603/images/gallery-01.jpg', alt: '서초 PH1603 주간 외관 조감도', w: 1600, h: 907, credit: '공식 홈페이지 공개 투시도(CG)' },
+      { src: 'seocho-ph1603/images/gallery-02.jpg', alt: '서초 PH1603 거실 인테리어 투시도', w: 1300, h: 820, credit: '공식 홈페이지 공개 투시도(CG)' },
+      { src: 'seocho-ph1603/images/gallery-03.jpg', alt: '서초 PH1603 수경재배 라운지 커뮤니티', w: 1300, h: 820, credit: '공식 홈페이지 공개 투시도(CG)' },
+      { src: 'seocho-ph1603/images/gallery-04.jpg', alt: '서초 PH1603 갤러리 커뮤니티 야경', w: 1300, h: 820, credit: '공식 홈페이지 공개 투시도(CG)' },
+      { src: 'seocho-ph1603/images/gallery-05.jpg', alt: '서초 PH1603 선큰 가든 산책로', w: 1600, h: 1071, credit: '공식 홈페이지 공개 투시도(CG)' }
+    ]
+  },
+  'the-peak-dosan': {
+    site: '더 피크 도산',
+    photos: [
+      { src: 'the-peak-dosan/images/hero.jpg', alt: '더 피크 도산 구 사업 계획 공개 투시도 — 도산공원 인근 신사동 633-3', w: 800, h: 400, credit: '구 사업 계획 공개 투시도(CG)' },
+      { src: 'the-peak-dosan/images/gallery-01.jpg', alt: '더 피크 도산 구 계획 조감도 — 숲으로 둘러싸인 타워', w: 640, h: 640, credit: '구 사업 계획 공개 투시도(CG)' },
+      { src: 'the-peak-dosan/images/gallery-02.jpg', alt: '더 피크 도산 구 계획 입면 디테일 투시도', w: 640, h: 640, credit: '구 사업 계획 공개 투시도(CG)' }
+    ]
   }
 };

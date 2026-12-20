@@ -222,6 +222,126 @@
       "image": null,
       "galleryFolder": null,
       "hiddenOnMain": true
+    },
+    {
+      "slug": "leel-upperhouse",
+      "name": "르엘 어퍼하우스",
+      "short": "르엘 어퍼하우스",
+      "region": "gangnam",
+      "regionLabel": "강남·서초",
+      "type": "apartment",
+      "priceRange": "분양가 비공개",
+      "priceNote": "블록·평형별 전담 상담 시 확인",
+      "listingStatus": "잔여 세대 선착순 분양 중 (2026.12 공식 홈페이지 기준)",
+      "page": "./leel-upperhouse/",
+      "insight": null,
+      "insightCategory": [
+        "gangnam"
+      ],
+      "simulatorKey": null,
+      "image": "leel-upperhouse/images/hero.jpg",
+      "galleryFolder": "leel-upperhouse/images/",
+      "hiddenOnMain": true
+    },
+    {
+      "slug": "eterno-apgujeong",
+      "name": "에테르노 압구정",
+      "short": "에테르노 압구정",
+      "region": "gangnam",
+      "regionLabel": "강남·서초",
+      "type": "apartment",
+      "priceRange": "분양가 비공개",
+      "priceNote": "보도 기준 약 200억~700억 원 · 전담 상담 시 확인",
+      "listingStatus": "일부 펜트하우스 잔여 세대 상담 중 (2026.05 보도 기준 29세대 중 27세대 계약)",
+      "page": "./eterno-apgujeong/",
+      "insight": null,
+      "insightCategory": [
+        "gangnam"
+      ],
+      "simulatorKey": null,
+      "image": "eterno-apgujeong/images/hero.jpg",
+      "galleryFolder": "eterno-apgujeong/images/",
+      "hiddenOnMain": true
+    },
+    {
+      "slug": "larbre27",
+      "name": "라브르 27",
+      "short": "라브르 27",
+      "region": "gangnam",
+      "regionLabel": "강남·서초",
+      "type": "apartment",
+      "priceRange": "분양가 비공개",
+      "priceNote": "보도 기준 140억~400억 원대 · 호실별 전담 상담 시 확인",
+      "listingStatus": "잔여 세대 분양·일부 세대 전매 진행 중 (2026.10~12 보도 기준)",
+      "page": "./larbre27/",
+      "insight": null,
+      "insightCategory": [
+        "gangnam"
+      ],
+      "simulatorKey": null,
+      "image": "larbre27/images/hero.jpg",
+      "galleryFolder": "larbre27/images/",
+      "hiddenOnMain": true
+    },
+    {
+      "slug": "upperhouse-cheongdam2",
+      "name": "어퍼하우스 청담 2차",
+      "short": "어퍼하우스 청담 2차",
+      "region": "gangnam",
+      "regionLabel": "강남·서초",
+      "type": "apartment",
+      "priceRange": "분양가 비공개",
+      "priceNote": "보도 기준 복층 약 200억 원대 · 전담 상담 시 확인",
+      "listingStatus": "잔여 세대 1:1 상담 · 사전 예약제 (2026.10 기준)",
+      "page": "./upperhouse-cheongdam2/",
+      "insight": null,
+      "insightCategory": [
+        "gangnam"
+      ],
+      "simulatorKey": null,
+      "image": null,
+      "galleryFolder": null,
+      "hiddenOnMain": true
+    },
+    {
+      "slug": "seocho-ph1603",
+      "name": "서초 PH1603 프라이빗 오뜨 갤러리",
+      "short": "서초 PH1603",
+      "region": "gangnam",
+      "regionLabel": "강남·서초",
+      "type": "officetel",
+      "priceRange": "16억~71억 원 (타입별)",
+      "priceNote": "보도·시행사 제공 자료 기준 · 호실별 전담 상담 시 확인",
+      "listingStatus": "일부 세대 한정 선착순 분양 중 (2026.12 공식 홈페이지 기준)",
+      "page": "./seocho-ph1603/",
+      "insight": null,
+      "insightCategory": [
+        "gangnam"
+      ],
+      "simulatorKey": null,
+      "image": "seocho-ph1603/images/hero.jpg",
+      "galleryFolder": "seocho-ph1603/images/",
+      "hiddenOnMain": true
+    },
+    {
+      "slug": "the-peak-dosan",
+      "name": "더 피크 도산",
+      "short": "더 피크 도산",
+      "region": "gangnam",
+      "regionLabel": "강남·서초",
+      "type": "apartment",
+      "priceRange": "분양 일정 미정",
+      "priceNote": "신규 개발 계획 확정 전 · 전담 상담 시 확인",
+      "listingStatus": "분양 진행 없음 (2026.07 한화갤러리아 낙찰 · 2026.09 소유권 이전, 신규 개발 추진 중)",
+      "page": "./the-peak-dosan/",
+      "insight": null,
+      "insightCategory": [
+        "gangnam"
+      ],
+      "simulatorKey": null,
+      "image": "the-peak-dosan/images/hero.jpg",
+      "galleryFolder": "the-peak-dosan/images/",
+      "hiddenOnMain": true
     }
   ]
 }
