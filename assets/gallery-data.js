@@ -80,7 +80,15 @@ window.HS_GALLERIES = {
   'eterno-yongsan': {
     site: '에테르노 용산',
     photos: [
-      { src: 'eterno-yongsan/images/hero.jpg', alt: '에테르노 용산 조감도 — 용산공원 앞 2개동의 하이엔드 주거단지', w: 600, h: 437, credit: '시행사(넥스플랜) 제공 투시도(CG) · 언론 보도' }
+      { src: 'eterno-yongsan/images/gallery-01.jpg', alt: '에테르노 용산 조감도 — 용산공원을 마주한 두 개동의 전경', w: 1600, h: 1230, credit: '에테르노 공식 홈페이지(eterno-official.com) 공개 투시도(CG)' },
+      { src: 'eterno-yongsan/images/gallery-02.jpg', alt: '에테르노 용산 항공 조감도 — 용산공원과 서울 도심이 내려다보이는 입지', w: 1600, h: 1195, credit: '에테르노 공식 홈페이지(eterno-official.com) 공개 투시도(CG)' },
+      { src: 'eterno-yongsan/images/gallery-03.jpg', alt: '에테르노 용산 투시도 — 수목 사이로 올라오는 두 개동의 모습', w: 1600, h: 959, credit: '에테르노 공식 홈페이지(eterno-official.com) 공개 투시도(CG)' },
+      { src: 'eterno-yongsan/images/gallery-04.jpg', alt: '에테르노 용산 가을 정원 투시도 — 단지 내 조경과 휴게 공간', w: 1600, h: 1195, credit: '에테르노 공식 홈페이지(eterno-official.com) 공개 투시도(CG)' },
+      { src: 'eterno-yongsan/images/gallery-05.jpg', alt: '에테르노 용산 진입부 거리 투시도 — 벚꽃과 어우러진 단지 입구', w: 1574, h: 1176, credit: '에테르노 공식 홈페이지(eterno-official.com) 공개 투시도(CG)' },
+      { src: 'eterno-yongsan/images/gallery-06.jpg', alt: '에테르노 용산 가든 펜트하우스 진입로 투시도', w: 1600, h: 959, credit: '에테르노 공식 홈페이지(eterno-official.com) 공개 투시도(CG)' },
+      { src: 'eterno-yongsan/images/gallery-07.jpg', alt: '에테르노 용산 가든 펜트하우스 거실 투시도 — 용산공원 조망', w: 1600, h: 1131, credit: '에테르노 공식 홈페이지(eterno-official.com) 공개 투시도(CG)' },
+      { src: 'eterno-yongsan/images/gallery-08.jpg', alt: '에테르노 용산 싱글 레이어 마스터룸 투시도', w: 1600, h: 598, credit: '에테르노 공식 홈페이지(eterno-official.com) 공개 투시도(CG)' },
+      { src: 'eterno-yongsan/images/gallery-09.jpg', alt: '에테르노 용산 커뮤니티 PDR 라운지 투시도', w: 1600, h: 1098, credit: '에테르노 공식 홈페이지(eterno-official.com) 공개 투시도(CG)' }
     ]
   },
   'bosque-namsan': {
@@ -117,8 +125,12 @@ window.HS_GALLERIES = {
   'eterno-apgujeong': {
     site: '에테르노 압구정',
     photos: [
-      { src: 'eterno-apgujeong/images/hero.jpg', alt: '에테르노 압구정 조감도 — 청담동 29세대 하이엔드 레지던스', w: 600, h: 398, credit: '시행사(넥스플랜) 제공 투시도(CG) · 블로터 2026.07.09 보도' },
-      { src: 'eterno-apgujeong/images/gallery-01.jpg', alt: '에테르노 압구정 조감도 — 다른 각도', w: 640, h: 485, credit: '시행사(넥스플랜) 제공 투시도(CG) · 더벨 2025.11.21 보도' }
+      { src: 'eterno-apgujeong/images/gallery-01.jpg', alt: '에테르노 압구정 조감도 — 청담동 도심 속 15층 규모의 단지 전경', w: 1600, h: 1268, credit: '에테르노 공식 홈페이지(eterno-official.com) 공개 투시도(CG)' },
+      { src: 'eterno-apgujeong/images/gallery-02.jpg', alt: '에테르노 압구정 투시도 — 노을 아래 바라본 외관', w: 1600, h: 1198, credit: '에테르노 공식 홈페이지(eterno-official.com) 공개 투시도(CG)' },
+      { src: 'eterno-apgujeong/images/gallery-03.jpg', alt: '에테르노 압구정 반조감도 — 단지 정면의 계단식 매스', w: 1600, h: 1273, credit: '에테르노 공식 홈페이지(eterno-official.com) 공개 투시도(CG)' },
+      { src: 'eterno-apgujeong/images/gallery-04.jpg', alt: '에테르노 압구정 투시도 — 프레임 구조의 외관 정면', w: 1600, h: 1582, credit: '에테르노 공식 홈페이지(eterno-official.com) 공개 투시도(CG)' },
+      { src: 'eterno-apgujeong/images/gallery-05.jpg', alt: '에테르노 압구정 투시도 — 측면에서 바라본 입면과 조경', w: 1600, h: 1957, credit: '에테르노 공식 홈페이지(eterno-official.com) 공개 투시도(CG)' },
+      { src: 'eterno-apgujeong/images/gallery-06.jpg', alt: '에테르노 압구정 야경 조감도 — 도심 불빛과 함께한 외관', w: 1600, h: 1791, credit: '에테르노 공식 홈페이지(eterno-official.com) 공개 투시도(CG)' }
     ]
   },
   'larbre27': {
@@ -143,6 +155,23 @@ window.HS_GALLERIES = {
       { src: 'the-peak-dosan/images/hero.jpg', alt: '더 피크 도산 구 사업 계획 공개 투시도 — 도산공원 인근 신사동 633-3', w: 800, h: 400, credit: '구 사업 계획 공개 투시도(CG)' },
       { src: 'the-peak-dosan/images/gallery-01.jpg', alt: '더 피크 도산 구 계획 조감도 — 숲으로 둘러싸인 타워', w: 640, h: 640, credit: '구 사업 계획 공개 투시도(CG)' },
       { src: 'the-peak-dosan/images/gallery-02.jpg', alt: '더 피크 도산 구 계획 입면 디테일 투시도', w: 640, h: 640, credit: '구 사업 계획 공개 투시도(CG)' }
+    ]
+  },
+
+  /* 어퍼하우스 청담 2차 — 공식 홈페이지(upperhouse.co.kr) 공개 투시도·입지도 + 청담 1차 아카이브 (2026-12-20) */
+  'upperhouse-cheongdam2': {
+    site: '어퍼하우스 청담 2차',
+    photos: [
+      { src: 'upperhouse-cheongdam2/images/hero.jpg', alt: '어퍼하우스 청담 2차 공식 투시도 — 청담근린공원 옆 18세대 공동주택', w: 1024, h: 770, credit: '공식 홈페이지 공개 청담 2차 투시도(CG)' },
+      { src: 'upperhouse-cheongdam2/images/gallery-map.jpg', alt: '어퍼하우스 청담 2차 공식 입지 안내도 — 청담공원과 청담역', w: 1280, h: 909, credit: '공식 홈페이지 청담 2차 입지도' },
+      { src: 'upperhouse-cheongdam2/images/archive-01.jpg', alt: '어퍼하우스 청담 1차 공식 아카이브 — 단지 전경(청담 2차 아님)', w: 1600, h: 724, credit: '어퍼하우스 청담 1차 공식 아카이브 (청담 2차 시공·외관 아님)' },
+      { src: 'upperhouse-cheongdam2/images/archive-02.jpg', alt: '어퍼하우스 청담 1차 공식 아카이브 — 외관(청담 2차 아님)', w: 1600, h: 900, credit: '어퍼하우스 청담 1차 공식 아카이브 (청담 2차 시공·외관 아님)' },
+      { src: 'upperhouse-cheongdam2/images/archive-03.jpg', alt: '어퍼하우스 청담 1차 공식 아카이브 — 점토벽돌 외벽(청담 2차 아님)', w: 1600, h: 724, credit: '어퍼하우스 청담 1차 공식 아카이브 (청담 2차 시공·외관 아님)' },
+      { src: 'upperhouse-cheongdam2/images/archive-04.jpg', alt: '어퍼하우스 청담 1차 공식 아카이브 — 진입부(청담 2차 아님)', w: 1600, h: 900, credit: '어퍼하우스 청담 1차 공식 아카이브 (청담 2차 시공·외관 아님)' },
+      { src: 'upperhouse-cheongdam2/images/archive-05.jpg', alt: '어퍼하우스 청담 1차 공식 아카이브 — 다이닝·주방(청담 2차 아님)', w: 1600, h: 724, credit: '어퍼하우스 청담 1차 공식 아카이브 (청담 2차 시공·외관 아님)' },
+      { src: 'upperhouse-cheongdam2/images/archive-06.jpg', alt: '어퍼하우스 청담 1차 공식 아카이브 — 주거 공간(청담 2차 아님)', w: 1568, h: 882, credit: '어퍼하우스 청담 1차 공식 아카이브 (청담 2차 시공·외관 아님)' },
+      { src: 'upperhouse-cheongdam2/images/archive-07.jpg', alt: '어퍼하우스 청담 1차 공식 아카이브 — 프라이빗 가든(청담 2차 아님)', w: 1600, h: 900, credit: '어퍼하우스 청담 1차 공식 아카이브 (청담 2차 시공·외관 아님)' },
+      { src: 'upperhouse-cheongdam2/images/archive-08.jpg', alt: '어퍼하우스 청담 1차 공식 아카이브 — 커뮤니티 라운지(청담 2차 아님)', w: 1600, h: 724, credit: '어퍼하우스 청담 1차 공식 아카이브 (청담 2차 시공·외관 아님)' }
     ]
   }
 };
