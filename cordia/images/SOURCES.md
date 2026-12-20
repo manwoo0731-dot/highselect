@@ -1,6 +1,6 @@
 # 코르디아 용산 — v2 브랜드 자산 출처 (2026.12.19)
 
-공식 홈페이지 `공식 홈페이지 ` 의 로고·CG 이미지를 로컬에 저장해 사용합니다.
+공식 홈페이지 `https://cordia.co.kr/`(시행 서부T&D / 운영 서울드래곤시티, 온라인대행 ㈜리얼투데이 214-88-75980, 대표번호 02-2223-7887)의 로고·CG 이미지를 로컬에 저장해 사용합니다.
 
 | 파일 | 용도 | 원본 | 출처 |
 | --- | --- | --- | --- |
@@ -16,7 +16,7 @@
 - 아이보리 `#EEE7DF`, 베이지 `#DFD4C5` / `#E9E0D6` / `#E3DDD4`, 딥브라운 `#4D3328` (보조 `#624537`), 블랙 `#000000`, 다크 `#231F20`
 - 히어로 배경 `#060505`, 버튼 글자 `#FBF6F0`(브라운 위 크림)
 
-## v3 추가 공식 자산 (2026.12.19, 공식 홈페이지 )
+## v3 추가 공식 자산 (2026.12.19, 공식 홈페이지 cordia.co.kr)
 - `main2-cg.jpg` (1920×777) 주간 CG, `main4-cg-after.jpg` (1920×1207) 야경 CG, `main5-cg.jpg` (1920×963) 석양 CG, `main3-before.jpg` (1321×767) 용산 항공
 - `hero-tit1.svg` / `hero-tit2.svg` / `hero-tit3.svg` — 공식 홈페이지 히어로 타이틀 아트("The Only / HOTEL HOUSE / The First Hospitality House · 지금까지 경험해 보지 못한 호텔과 하우스의 만남")
 - `operated-by.svg`, `operated-city.svg`, `nav-logo.svg`, `main5-logo.svg`, `main5-tit.svg`, `main3-tit.svg` — 공식 로고·타이틀 아트
