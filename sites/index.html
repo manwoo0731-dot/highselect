@@ -5,7 +5,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>전체 현장 안내 — 하이셀렉트 HIGHSELECT 현장 디렉토리</title>
-<meta name="description" content="하이셀렉트에 등록된 전체 16곳의 하이엔드 주거·오피스텔 분양 현장을 용산·강남·서초·여의도·마포·판교 등 권역별로 정리한 디렉토리입니다. 각 현장의 안내 페이지로 바로 이동할 수 있습니다.">
+<meta name="description" content="하이셀렉트에 등록된 전체 14곳의 하이엔드 주거·오피스텔 분양 현장을 용산·강남·서초·여의도·마포 등 권역별로 정리한 디렉토리입니다. 각 현장의 안내 페이지로 바로 이동할 수 있습니다.">
 <meta name="theme-color" content="#144D38">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://highselect.co.kr/sites/">
@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="하이셀렉트 HIGHSELECT">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="전체 현장 안내 — 하이셀렉트 HIGHSELECT">
-<meta property="og:description" content="하이셀렉트에 등록된 전체 16곳의 하이엔드 분양 현장을 권역별로 정리한 현장 디렉토리입니다.">
+<meta property="og:description" content="하이셀렉트에 등록된 전체 14곳의 하이엔드 분양 현장을 권역별로 정리한 현장 디렉토리입니다.">
 <meta property="og:url" content="https://highselect.co.kr/sites/">
 <meta property="og:image" content="https://highselect.co.kr/images/logo-highselect.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -412,8 +412,61 @@ input,textarea,select,option{-webkit-user-drag:auto}
   .dir-cta{margin-top:38px;padding:22px 18px}
   .dir-cta__title{font-size:18px}
 }
+/* ===== Directory summary modal (card → 요약 → 현장 홈페이지) ===== */
+.dir-card{position:relative;cursor:pointer}
+.dir-card__hit{position:absolute;inset:0;z-index:2;padding:0;border:0;border-radius:var(--radius);background:transparent;cursor:pointer}
+.dir-card__hit:focus-visible{outline:2px solid var(--green);outline-offset:-2px}
+.dir-card__foot{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:12px;border-top:1px solid var(--line-soft)}
+.dir-card__more{margin-top:0;padding-top:0;font-size:13px;font-weight:700;color:var(--green)}
+.dir-card__more i{font-style:normal}
+.dir-card__site{position:relative;z-index:3;font-size:12.5px;font-weight:700;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--gray-300);white-space:nowrap}
+.dir-card__site:hover{color:var(--green);border-color:var(--green)}
+.modal{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:24px}
+.modal__backdrop{position:absolute;inset:0;background:rgba(17,19,21,.56)}
+.modal__dialog{position:relative;width:min(880px,100%);max-height:calc(100vh - 48px);overflow-y:auto;border-radius:14px;background:#fff;box-shadow:0 24px 64px rgba(17,19,21,.24);animation:modalIn .2s ease both}
+.modal__close{position:absolute;top:14px;right:14px;z-index:5;width:38px;height:38px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.94);font-family:inherit;font-size:22px;font-weight:700;line-height:1;color:var(--ink);cursor:pointer}
+.modal__close:hover{background:#fff;color:var(--green)}
+.modal__art{background:var(--green-dark)}
+.dir-art{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;height:232px;padding:18px 32px 20px;overflow:hidden;background:linear-gradient(135deg,#0f3b2b 0%,#1d6349 100%);color:#fff}
+.dir-art::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(8,26,20,.52) 0%,rgba(8,26,20,.14) 30%,rgba(8,26,20,.16) 52%,rgba(8,26,20,.84) 100%);pointer-events:none}
+.dir-art__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 50%}
+.dir-art__img[hidden]{display:none}
+.dir-art__top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.dir-art__type{display:inline-block;padding:6px 11px;border:1px solid rgba(255,255,255,.55);border-radius:999px;background:rgba(8,28,21,.48);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);font-size:12.5px;font-weight:700;line-height:1.2;letter-spacing:.01em;color:#fff}
+.dir-art__main{position:relative;z-index:2;margin-top:auto}
+.dir-art__metric{display:flex;align-items:baseline;gap:6px}
+.dir-art__metric strong{font-size:38px;font-weight:700;line-height:1;letter-spacing:-.03em;color:#fff}
+.dir-art__metric span{font-size:15px;font-weight:700;color:rgba(255,255,255,.95)}
+.dir-art__meta{margin-top:5px;font-size:13px;font-weight:700;line-height:1.5;color:rgba(255,255,255,.95);text-shadow:0 1px 8px rgba(0,0,0,.55)}
+.modal__body{padding:22px 36px 26px}
+.modal__eyebrow{font-size:13px;font-weight:700;color:var(--green)}
+.modal__title{margin-top:5px;font-size:28px;font-weight:700;line-height:1.3;letter-spacing:-.04em;color:var(--ink)}
+.modal__en{margin-top:4px;font-size:11.5px;font-weight:700;letter-spacing:.12em;color:#4b525c}
+.modal__summary{margin-top:12px;font-size:15px;line-height:1.7;color:#4a5058}
+.modal__h{display:flex;align-items:center;gap:8px;margin:18px 0 10px;font-size:16px;font-weight:700;color:var(--ink)}
+.modal__h::before{content:"";display:inline-block;width:4px;height:15px;border-radius:1px;background:var(--green)}
+.modal__specs{display:grid;grid-template-columns:1fr 1fr;column-gap:28px;border-top:1px solid var(--ink)}
+.modal__specs > div{display:grid;grid-template-columns:104px 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--line-soft)}
+.modal__specs dt{font-size:13px;line-height:1.5;color:var(--muted)}
+.modal__specs dd{font-size:14px;font-weight:700;line-height:1.5;color:var(--ink-2)}
+.modal__points{display:grid;gap:5px}
+.modal__points li{position:relative;padding-left:16px;font-size:14px;line-height:1.62;color:var(--text)}
+.modal__points li::before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:1px;background:var(--green)}
+.modal__note{margin-top:14px;padding:10px 14px;border-left:3px solid var(--green);border-radius:0 6px 6px 0;background:var(--gray-50);font-size:12.5px;line-height:1.65;color:var(--muted)}
+.modal__actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.modal__actions .btn{flex:1 1 200px}
+@keyframes modalIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+body.modal-open{overflow:hidden}
+@media (max-width:760px){
+  .modal{padding:0;align-items:flex-end}
+  .modal__dialog{width:100%;max-height:92vh;border-radius:16px 16px 0 0}
+  .dir-art{height:168px;padding:14px 20px 16px}
+  .modal__body{padding:20px 20px 26px}
+  .modal__title{font-size:24px}
+  .modal__specs{grid-template-columns:1fr}
+}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "name": "전체 현장 안내 — 하이셀렉트 HIGHSELECT", "description": "하이셀렉트에 등록된 전체 16곳의 하이엔드 주거·오피스텔 분양 현장을 권역별로 정리한 디렉토리입니다.", "url": "https://highselect.co.kr/sites/", "inLanguage": "ko-KR", "isPartOf": {"@type": "WebSite", "name": "하이셀렉트 HIGHSELECT", "url": "https://highselect.co.kr/"}}, {"@type": "ItemList", "name": "하이셀렉트 전체 현장 목록", "numberOfItems": 16, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "더 파크사이드 스위트", "url": "https://highselect.co.kr/#projects"}, {"@type": "ListItem", "position": 2, "name": "코르디아 용산", "url": "https://highselect.co.kr/cordia/"}, {"@type": "ListItem", "position": 3, "name": "에테르노 용산", "url": "https://highselect.co.kr/eterno-yongsan/"}, {"@type": "ListItem", "position": 4, "name": "보스크 남산", "url": "https://highselect.co.kr/bosque-namsan/"}, {"@type": "ListItem", "position": 5, "name": "소요 한남 by 파르나스", "url": "https://highselect.co.kr/soyo-hannam/"}, {"@type": "ListItem", "position": 6, "name": "DK밸리뷰 용산", "url": "https://highselect.co.kr/dk-valleyview/"}, {"@type": "ListItem", "position": 7, "name": "에테르노 압구정", "url": "https://highselect.co.kr/eterno-apgujeong/"}, {"@type": "ListItem", "position": 8, "name": "라브르 27", "url": "https://highselect.co.kr/larbre27/"}, {"@type": "ListItem", "position": 9, "name": "어퍼하우스 청담 2차", "url": "https://highselect.co.kr/upperhouse-cheongdam2/"}, {"@type": "ListItem", "position": 10, "name": "더 피크 도산", "url": "https://highselect.co.kr/the-peak-dosan/"}, {"@type": "ListItem", "position": 11, "name": "디에이치 반포124", "url": "https://highselect.co.kr/banpo124/"}, {"@type": "ListItem", "position": 12, "name": "르엘 어퍼하우스", "url": "https://highselect.co.kr/leel-upperhouse/"}, {"@type": "ListItem", "position": 13, "name": "서초 PH1603 프라이빗 오뜨 갤러리", "url": "https://highselect.co.kr/seocho-ph1603/"}, {"@type": "ListItem", "position": 14, "name": "더클라브60 워크앤 스테이 여의도", "url": "https://highselect.co.kr/clav60/"}, {"@type": "ListItem", "position": 15, "name": "라비움 한강", "url": "https://highselect.co.kr/hapjeong-ravium/"}, {"@type": "ListItem", "position": 16, "name": "판교 TH212", "url": "https://highselect.co.kr/pangyo-th212/"}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "하이셀렉트", "item": "https://highselect.co.kr/"}, {"@type": "ListItem", "position": 2, "name": "전체 현장 안내", "item": "https://highselect.co.kr/sites/"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CollectionPage", "name": "전체 현장 안내 — 하이셀렉트 HIGHSELECT", "description": "하이셀렉트에 등록된 전체 14곳의 하이엔드 주거·오피스텔 분양 현장을 권역별로 정리한 디렉토리입니다.", "url": "https://highselect.co.kr/sites/", "inLanguage": "ko-KR", "isPartOf": {"@type": "WebSite", "name": "하이셀렉트 HIGHSELECT", "url": "https://highselect.co.kr/"}}, {"@type": "ItemList", "name": "하이셀렉트 전체 현장 목록", "numberOfItems": 14, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "더 파크사이드 스위트", "url": "https://highselect.co.kr/#projects"}, {"@type": "ListItem", "position": 2, "name": "코르디아 용산", "url": "https://highselect.co.kr/cordia/"}, {"@type": "ListItem", "position": 3, "name": "에테르노 용산", "url": "https://highselect.co.kr/eterno-yongsan/"}, {"@type": "ListItem", "position": 4, "name": "보스크 남산", "url": "https://highselect.co.kr/bosque-namsan/"}, {"@type": "ListItem", "position": 5, "name": "소요 한남 by 파르나스", "url": "https://highselect.co.kr/soyo-hannam/"}, {"@type": "ListItem", "position": 6, "name": "에테르노 압구정", "url": "https://highselect.co.kr/eterno-apgujeong/"}, {"@type": "ListItem", "position": 7, "name": "라브르 27", "url": "https://highselect.co.kr/larbre27/"}, {"@type": "ListItem", "position": 8, "name": "어퍼하우스 청담 2차", "url": "https://highselect.co.kr/upperhouse-cheongdam2/"}, {"@type": "ListItem", "position": 9, "name": "더 피크 도산", "url": "https://highselect.co.kr/the-peak-dosan/"}, {"@type": "ListItem", "position": 10, "name": "디에이치 반포124", "url": "https://highselect.co.kr/banpo124/"}, {"@type": "ListItem", "position": 11, "name": "르엘 어퍼하우스", "url": "https://highselect.co.kr/leel-upperhouse/"}, {"@type": "ListItem", "position": 12, "name": "서초 PH1603 프라이빗 오뜨 갤러리", "url": "https://highselect.co.kr/seocho-ph1603/"}, {"@type": "ListItem", "position": 13, "name": "더클라브60 워크앤 스테이 여의도", "url": "https://highselect.co.kr/clav60/"}, {"@type": "ListItem", "position": 14, "name": "라비움 한강", "url": "https://highselect.co.kr/hapjeong-ravium/"}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "하이셀렉트", "item": "https://highselect.co.kr/"}, {"@type": "ListItem", "position": 2, "name": "전체 현장 안내", "item": "https://highselect.co.kr/sites/"}]}]}</script>
 </head>
 <body id="top">
 <a class="skip-link" href="#main">본문 바로가기</a>
@@ -454,16 +507,16 @@ input,textarea,select,option{-webkit-user-drag:auto}
     <div class="container">
       <p class="dir-hero__eyebrow">ALL SITES DIRECTORY</p>
       <h1 class="dir-hero__title" id="dirTitle">전체 현장 안내</h1>
-      <p class="dir-hero__lead">하이셀렉트에 등록된 전체 16곳의 하이엔드 주거·오피스텔 분양 현장을 권역별로 정리했습니다. 대표 현장 4곳과 추가 안내 현장 12곳의 개별 페이지로 바로 이동할 수 있습니다.</p>
+      <p class="dir-hero__lead">하이셀렉트에 등록된 전체 14곳의 하이엔드 주거·오피스텔 분양 현장을 권역별로 정리했습니다. 카드를 누르면 현장 요약이 먼저 열리며, 요약 안의 '현장 홈페이지' 버튼으로 개별 단독 페이지에 이동할 수 있습니다.</p>
       <div class="dir-hero__meta" aria-label="등록 현장 요약">
-        <span class="dir-hero__chip">전체 <b>16곳</b></span>
+        <span class="dir-hero__chip">전체 <b>14곳</b></span>
         <span class="dir-hero__chip">대표 현장 <b>4곳</b></span>
-        <span class="dir-hero__chip">추가 안내 <b>12곳</b></span>
-        <span class="dir-hero__chip">권역 <b>6개</b></span>
+        <span class="dir-hero__chip">추가 안내 <b>10곳</b></span>
+        <span class="dir-hero__chip">권역 <b>5개</b></span>
         <span class="dir-hero__chip">자료 기준일 <b>2026-12-20</b></span>
       </div>
       <nav class="dir-jump" aria-label="권역 바로가기">
-        <a href="#region-yongsan">용산 <span>6</span></a><a href="#region-gangnam">강남 <span>4</span></a><a href="#region-seocho">서초 <span>3</span></a><a href="#region-yeouido">여의도 <span>1</span></a><a href="#region-mapo">마포 <span>1</span></a><a href="#region-pangyo">판교·분당 <span>1</span></a>
+        <a href="#region-yongsan">용산 <span>5</span></a><a href="#region-gangnam">강남 <span>4</span></a><a href="#region-seocho">서초 <span>3</span></a><a href="#region-yeouido">여의도 <span>1</span></a><a href="#region-mapo">마포 <span>1</span></a>
       </nav>
     </div>
   </section>
@@ -475,57 +528,69 @@ input,textarea,select,option{-webkit-user-drag:auto}
           <p class="dir-region__eyebrow">YONGSAN · 용산·한강북</p>
           <h2 class="dir-region__title" id="region-yongsan-title">용산</h2>
         </div>
-        <span class="dir-region__count">6곳</span>
+        <span class="dir-region__count">5곳</span>
       </div>
       <div class="dir-grid">
-        <a class="dir-card" href="../#projects">
+        <article class="dir-card" data-id="parkside">
+          <button class="dir-card__hit" type="button" data-open="parkside" aria-label="더 파크사이드 스위트 요약 보기"></button>
           <span class="dir-card__top"><span class="dir-card__badge dir-card__badge--main">대표 현장</span><span class="dir-card__type">오피스텔</span></span>
           <h3 class="dir-card__name">더 파크사이드 스위트</h3>
           <p class="dir-card__sub">용산 이태원동 유엔사 부지 · 오피스텔 775세대 · 현대건설 시공 · 2027년 6월 입주 예정</p>
           <p class="dir-card__facts"><b>29.8억~185억 원</b>부가세 포함</p>
           <p class="dir-card__status">분양 중</p>
-          <span class="dir-card__more">현장 안내 보기 →</span>
-        </a>
-        <a class="dir-card" href="../cordia/">
+          <div class="dir-card__foot">
+            <span class="dir-card__more" aria-hidden="true">요약 보기 <i>→</i></span>
+            <a class="dir-card__site" href="https://www.theparksideyongsan.com/" target="_blank" rel="noopener">현장 홈페이지 <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="dir-card" data-id="cordia">
+          <button class="dir-card__hit" type="button" data-open="cordia" aria-label="코르디아 용산 요약 보기"></button>
           <span class="dir-card__top"><span class="dir-card__badge dir-card__badge--main">대표 현장</span><span class="dir-card__type">오피스텔</span></span>
           <h3 class="dir-card__name">코르디아 용산</h3>
           <p class="dir-card__sub">용산 한강로3가 2-8 · 오피스텔 88실(전용 66.89~273.66㎡) · 서울드래곤시티 직영</p>
           <p class="dir-card__facts"><b>28.1억~253.0억 원</b>VAT 포함 · 타입·층별 상이</p>
           <p class="dir-card__status">분양 중</p>
-          <span class="dir-card__more">현장 안내 보기 →</span>
-        </a>
-        <a class="dir-card" href="../eterno-yongsan/">
+          <div class="dir-card__foot">
+            <span class="dir-card__more" aria-hidden="true">요약 보기 <i>→</i></span>
+            <a class="dir-card__site" href="../cordia/" target="_blank" rel="noopener">현장 홈페이지 <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="dir-card" data-id="eterno-yongsan">
+          <button class="dir-card__hit" type="button" data-open="eterno-yongsan" aria-label="에테르노 용산 요약 보기"></button>
           <span class="dir-card__top"><span class="dir-card__badge">추가 안내</span><span class="dir-card__type">아파트+오피스텔</span></span>
           <h3 class="dir-card__name">에테르노 용산</h3>
           <p class="dir-card__sub">이태원동 옛 크라운호텔 부지 · 33세대(공동주택 29+오피스텔 4) · 2029년 10월 준공 예정</p>
           <p class="dir-card__facts"><b>분양가 비공개</b>세대·타입별 전담 상담 시 확인</p>
           <p class="dir-card__status">잔여 세대 선착순 분양 중 (2026.10 보도 기준)</p>
-          <span class="dir-card__more">현장 안내 보기 →</span>
-        </a>
-        <a class="dir-card" href="../bosque-namsan/">
+          <div class="dir-card__foot">
+            <span class="dir-card__more" aria-hidden="true">요약 보기 <i>→</i></span>
+            <a class="dir-card__site" href="../eterno-yongsan/" target="_blank" rel="noopener">현장 홈페이지 <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="dir-card" data-id="bosque-namsan">
+          <button class="dir-card__hit" type="button" data-open="bosque-namsan" aria-label="보스크 남산 요약 보기"></button>
           <span class="dir-card__top"><span class="dir-card__badge">추가 안내</span><span class="dir-card__type">아파트(고급 레지던스)</span></span>
           <h3 class="dir-card__name">보스크 남산</h3>
           <p class="dir-card__sub">이태원동 남산 자락 · 14세대 · 유현준 설계 · 2029년 6월 준공 예정</p>
           <p class="dir-card__facts"><b>분양가 비공개</b>세대·타입별 전담 상담 시 확인</p>
           <p class="dir-card__status">분양가 비공개 · 방문 예약제 1:1 상담</p>
-          <span class="dir-card__more">현장 안내 보기 →</span>
-        </a>
-        <a class="dir-card" href="../soyo-hannam/">
+          <div class="dir-card__foot">
+            <span class="dir-card__more" aria-hidden="true">요약 보기 <i>→</i></span>
+            <a class="dir-card__site" href="../bosque-namsan/" target="_blank" rel="noopener">현장 홈페이지 <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="dir-card" data-id="soyo-hannam">
+          <button class="dir-card__hit" type="button" data-open="soyo-hannam" aria-label="소요 한남 by 파르나스 요약 보기"></button>
           <span class="dir-card__top"><span class="dir-card__badge">추가 안내</span><span class="dir-card__type">노인복지주택(임대형)</span></span>
           <h3 class="dir-card__name">소요 한남 by 파르나스</h3>
           <p class="dir-card__sub">한남동 시니어 레지던스 3개동 111가구 · 파르나스호텔 운영 · 2029년 2월 입주 예정</p>
           <p class="dir-card__facts"><b>보증금 48억~54억 원 (전용 99㎡)</b>보도·분양자료 기준 · 월 생활비 별도</p>
           <p class="dir-card__status">99㎡ 잔여 세대 선착순 계약 중 (2026.09 보도 기준)</p>
-          <span class="dir-card__more">현장 안내 보기 →</span>
-        </a>
-        <a class="dir-card" href="../dk-valleyview/">
-          <span class="dir-card__top"><span class="dir-card__badge">추가 안내</span><span class="dir-card__type">오피스텔+도시형생활주택</span></span>
-          <h3 class="dir-card__name">DK밸리뷰 용산</h3>
-          <p class="dir-card__sub">한강로3가 즉시 입주 투룸 오피스텔 83실+도생 24세대 · 회사 보유분 선착순</p>
-          <p class="dir-card__facts"><b>호실별 상이</b>보도 기준 최초 분양가 대비 최대 34% 할인 · 전담 상담 시 확인</p>
-          <p class="dir-card__status">분양 중 (회사 보유분·계약 해지 세대 선착순)</p>
-          <span class="dir-card__more">현장 안내 보기 →</span>
-        </a>
+          <div class="dir-card__foot">
+            <span class="dir-card__more" aria-hidden="true">요약 보기 <i>→</i></span>
+            <a class="dir-card__site" href="../soyo-hannam/" target="_blank" rel="noopener">현장 홈페이지 <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
       </div>
     </div>
   </section>  <section class="section dir-region" id="region-gangnam" aria-labelledby="region-gangnam-title">
@@ -538,38 +603,54 @@ input,textarea,select,option{-webkit-user-drag:auto}
         <span class="dir-region__count">4곳</span>
       </div>
       <div class="dir-grid">
-        <a class="dir-card" href="../eterno-apgujeong/">
+        <article class="dir-card" data-id="eterno-apgujeong">
+          <button class="dir-card__hit" type="button" data-open="eterno-apgujeong" aria-label="에테르노 압구정 요약 보기"></button>
           <span class="dir-card__top"><span class="dir-card__badge">추가 안내</span><span class="dir-card__type">공동주택(하이엔드 레지던스)</span></span>
           <h3 class="dir-card__name">에테르노 압구정</h3>
           <p class="dir-card__sub">청담동 82-7 · 29세대 · 라파엘 모네오 설계 · 장학건설 시공 · 준공 2028년 8월 예정</p>
           <p class="dir-card__facts"><b>분양가 비공개</b>보도 기준 약 200억~700억 원 · 전담 상담 시 확인</p>
           <p class="dir-card__status">일부 펜트하우스 잔여 세대 상담 중 (2026.05 보도 기준 29세대 중 27세대 계약)</p>
-          <span class="dir-card__more">현장 안내 보기 →</span>
-        </a>
-        <a class="dir-card" href="../larbre27/">
+          <div class="dir-card__foot">
+            <span class="dir-card__more" aria-hidden="true">요약 보기 <i>→</i></span>
+            <a class="dir-card__site" href="../eterno-apgujeong/" target="_blank" rel="noopener">현장 홈페이지 <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="dir-card" data-id="larbre27">
+          <button class="dir-card__hit" type="button" data-open="larbre27" aria-label="라브르 27 요약 보기"></button>
           <span class="dir-card__top"><span class="dir-card__badge">추가 안내</span><span class="dir-card__type">공동주택(고급빌라)</span></span>
           <h3 class="dir-card__name">라브르 27</h3>
           <p class="dir-card__sub">삼성동 90-20 · 27세대 · 현대건설 시공 · 2026년 12월 준공 예정</p>
           <p class="dir-card__facts"><b>분양가 비공개</b>보도 기준 140억~400억 원대 · 호실별 전담 상담 시 확인</p>
           <p class="dir-card__status">잔여 세대 분양·일부 세대 전매 진행 중 (2026.10~12 보도 기준)</p>
-          <span class="dir-card__more">현장 안내 보기 →</span>
-        </a>
-        <a class="dir-card" href="../upperhouse-cheongdam2/">
+          <div class="dir-card__foot">
+            <span class="dir-card__more" aria-hidden="true">요약 보기 <i>→</i></span>
+            <a class="dir-card__site" href="../larbre27/" target="_blank" rel="noopener">현장 홈페이지 <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="dir-card" data-id="upperhouse-cheongdam2">
+          <button class="dir-card__hit" type="button" data-open="upperhouse-cheongdam2" aria-label="어퍼하우스 청담 2차 요약 보기"></button>
           <span class="dir-card__top"><span class="dir-card__badge">추가 안내</span><span class="dir-card__type">공동주택(고급빌라)</span></span>
           <h3 class="dir-card__name">어퍼하우스 청담 2차</h3>
           <p class="dir-card__sub">청담동 64-2 · 18세대 · 스트락스 시공 · 2027년 9월 준공 예정</p>
           <p class="dir-card__facts"><b>분양가 비공개</b>보도 기준 복층 약 200억 원대 · 전담 상담 시 확인</p>
           <p class="dir-card__status">잔여 세대 1:1 상담 · 사전 예약제 (2026.10 기준)</p>
-          <span class="dir-card__more">현장 안내 보기 →</span>
-        </a>
-        <a class="dir-card" href="../the-peak-dosan/">
+          <div class="dir-card__foot">
+            <span class="dir-card__more" aria-hidden="true">요약 보기 <i>→</i></span>
+            <a class="dir-card__site" href="../upperhouse-cheongdam2/" target="_blank" rel="noopener">현장 홈페이지 <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="dir-card" data-id="the-peak-dosan">
+          <button class="dir-card__hit" type="button" data-open="the-peak-dosan" aria-label="더 피크 도산 요약 보기"></button>
           <span class="dir-card__top"><span class="dir-card__badge">추가 안내</span><span class="dir-card__type">공동주택(개발 추진)</span></span>
           <h3 class="dir-card__name">더 피크 도산</h3>
           <p class="dir-card__sub">신사동 633-3 · 한화갤러리아 신규 개발 추진(PFV) · 2031년 준공 목표 · 분양 일정 미정</p>
           <p class="dir-card__facts"><b>분양 일정 미정</b>신규 개발 계획 확정 전 · 전담 상담 시 확인</p>
           <p class="dir-card__status">분양 진행 없음 (2026.07 한화갤러리아 낙찰 · 2026.09 소유권 이전, 신규 개발 추진 중)</p>
-          <span class="dir-card__more">현장 안내 보기 →</span>
-        </a>
+          <div class="dir-card__foot">
+            <span class="dir-card__more" aria-hidden="true">요약 보기 <i>→</i></span>
+            <a class="dir-card__site" href="../the-peak-dosan/" target="_blank" rel="noopener">현장 홈페이지 <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
       </div>
     </div>
   </section>  <section class="section dir-region" id="region-seocho" aria-labelledby="region-seocho-title">
@@ -582,30 +663,42 @@ input,textarea,select,option{-webkit-user-drag:auto}
         <span class="dir-region__count">3곳</span>
       </div>
       <div class="dir-grid">
-        <a class="dir-card" href="../banpo124/">
+        <article class="dir-card" data-id="banpo124">
+          <button class="dir-card__hit" type="button" data-open="banpo124" aria-label="디에이치 반포124 요약 보기"></button>
           <span class="dir-card__top"><span class="dir-card__badge dir-card__badge--main">대표 현장</span><span class="dir-card__type">아파트</span></span>
           <h3 class="dir-card__name">디에이치 반포124</h3>
           <p class="dir-card__sub">반포주공1단지 1·2·4주구 재건축 · 1,801가구 일반분양(전용 59~130㎡) · 분양가상한제</p>
           <p class="dir-card__facts"><b>약 33.4억 원 예상</b>전용 84㎡ · 분상제</p>
           <p class="dir-card__status">입주자모집공고 연기 (2027년 1월 청약 전망)</p>
-          <span class="dir-card__more">현장 안내 보기 →</span>
-        </a>
-        <a class="dir-card" href="../leel-upperhouse/">
+          <div class="dir-card__foot">
+            <span class="dir-card__more" aria-hidden="true">요약 보기 <i>→</i></span>
+            <a class="dir-card__site" href="../banpo124/" target="_blank" rel="noopener">현장 홈페이지 <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="dir-card" data-id="leel-upperhouse">
+          <button class="dir-card__hit" type="button" data-open="leel-upperhouse" aria-label="르엘 어퍼하우스 요약 보기"></button>
           <span class="dir-card__top"><span class="dir-card__badge">추가 안내</span><span class="dir-card__type">저층 고급주택(아파트)</span></span>
           <h3 class="dir-card__name">르엘 어퍼하우스</h3>
           <p class="dir-card__sub">서초 내곡 헌인마을 · 222세대 저층 고급주택 · 롯데건설 시공 · 2027년 6월 준공 예정</p>
           <p class="dir-card__facts"><b>분양가 비공개</b>블록·평형별 전담 상담 시 확인</p>
           <p class="dir-card__status">분양 상담·방문 예약 진행 중 (공식 홈페이지에서 현장 전망대 운영 안내)</p>
-          <span class="dir-card__more">현장 안내 보기 →</span>
-        </a>
-        <a class="dir-card" href="../seocho-ph1603/">
+          <div class="dir-card__foot">
+            <span class="dir-card__more" aria-hidden="true">요약 보기 <i>→</i></span>
+            <a class="dir-card__site" href="../leel-upperhouse/" target="_blank" rel="noopener">현장 홈페이지 <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="dir-card" data-id="seocho-ph1603">
+          <button class="dir-card__hit" type="button" data-open="seocho-ph1603" aria-label="서초 PH1603 프라이빗 오뜨 갤러리 요약 보기"></button>
           <span class="dir-card__top"><span class="dir-card__badge">추가 안내</span><span class="dir-card__type">도시형생활주택</span></span>
           <h3 class="dir-card__name">서초 PH1603 프라이빗 오뜨 갤러리</h3>
           <p class="dir-card__sub">효령로 309 · 도시형생활주택 124세대 · 효성중공업 시공 · 2025년 8월 준공 후 분양</p>
           <p class="dir-card__facts"><b>16억~71억 원 (타입별)</b>보도·시행사 제공 자료 기준 · 호실별 전담 상담 시 확인</p>
           <p class="dir-card__status">일부 세대 한정 선착순 분양 중 (2026년 하반기 보도·분양 안내 기준)</p>
-          <span class="dir-card__more">현장 안내 보기 →</span>
-        </a>
+          <div class="dir-card__foot">
+            <span class="dir-card__more" aria-hidden="true">요약 보기 <i>→</i></span>
+            <a class="dir-card__site" href="../seocho-ph1603/" target="_blank" rel="noopener">현장 홈페이지 <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
       </div>
     </div>
   </section>  <section class="section dir-region" id="region-yeouido" aria-labelledby="region-yeouido-title">
@@ -618,14 +711,18 @@ input,textarea,select,option{-webkit-user-drag:auto}
         <span class="dir-region__count">1곳</span>
       </div>
       <div class="dir-grid">
-        <a class="dir-card" href="../clav60/">
+        <article class="dir-card" data-id="clav60">
+          <button class="dir-card__hit" type="button" data-open="clav60" aria-label="더클라브60 워크앤 스테이 여의도 요약 보기"></button>
           <span class="dir-card__top"><span class="dir-card__badge dir-card__badge--main">대표 현장</span><span class="dir-card__type">오피스텔</span></span>
           <h3 class="dir-card__name">더클라브60 워크앤 스테이 여의도</h3>
           <p class="dir-card__sub">여의도동 14-23 · 오피스텔 60실(전용 31~84㎡) · 2028년 2월 입주 예정</p>
           <p class="dir-card__facts"><b>10.6억~28.3억 원</b>VAT 별도 · 참고</p>
           <p class="dir-card__status">분양 중</p>
-          <span class="dir-card__more">현장 안내 보기 →</span>
-        </a>
+          <div class="dir-card__foot">
+            <span class="dir-card__more" aria-hidden="true">요약 보기 <i>→</i></span>
+            <a class="dir-card__site" href="../clav60/" target="_blank" rel="noopener">현장 홈페이지 <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
       </div>
     </div>
   </section>  <section class="section dir-region" id="region-mapo" aria-labelledby="region-mapo-title">
@@ -638,34 +735,18 @@ input,textarea,select,option{-webkit-user-drag:auto}
         <span class="dir-region__count">1곳</span>
       </div>
       <div class="dir-grid">
-        <a class="dir-card" href="../hapjeong-ravium/">
+        <article class="dir-card" data-id="hapjeong-ravium">
+          <button class="dir-card__hit" type="button" data-open="hapjeong-ravium" aria-label="라비움 한강 요약 보기"></button>
           <span class="dir-card__top"><span class="dir-card__badge">추가 안내</span><span class="dir-card__type">오피스텔+도시형생활주택</span></span>
           <h3 class="dir-card__name">라비움 한강</h3>
           <p class="dir-card__sub">합정동 38층 주상복합 · 오피스텔 65실+도생 198세대 · 2029년 3월 입주 예정</p>
           <p class="dir-card__facts"><b>오피스텔 23.3억~83.1억 원</b>VAT 포함 · 2025.12 공고 기준</p>
           <p class="dir-card__status">오피스텔 일부 잔여 호실 접수 중 · 도시형생활주택 2027년 재분양 예정(보도)</p>
-          <span class="dir-card__more">현장 안내 보기 →</span>
-        </a>
-      </div>
-    </div>
-  </section>  <section class="section dir-region" id="region-pangyo" aria-labelledby="region-pangyo-title">
-    <div class="container">
-      <div class="dir-region__head">
-        <div>
-          <p class="dir-region__eyebrow">PANGYO · 판교·분당</p>
-          <h2 class="dir-region__title" id="region-pangyo-title">판교·분당</h2>
-        </div>
-        <span class="dir-region__count">1곳</span>
-      </div>
-      <div class="dir-grid">
-        <a class="dir-card" href="../pangyo-th212/">
-          <span class="dir-card__top"><span class="dir-card__badge">추가 안내</span><span class="dir-card__type">아파트(테라스하우스)</span></span>
-          <h3 class="dir-card__name">판교 TH212</h3>
-          <p class="dir-card__sub">판교대장지구 테라스하우스 212세대 · 2025년 11월 준공 · 무순위 2차 마감</p>
-          <p class="dir-card__facts"><b>15억 9,300만 원 (2026.11 무순위 기준)</b>전용 128.83㎡ · 발코니 확장 720만 원 별도</p>
-          <p class="dir-card__status">무순위 2차 마감 (2026.12.10 계약 종료) · 추가 잔여 세대 상담 확인</p>
-          <span class="dir-card__more">현장 안내 보기 →</span>
-        </a>
+          <div class="dir-card__foot">
+            <span class="dir-card__more" aria-hidden="true">요약 보기 <i>→</i></span>
+            <a class="dir-card__site" href="../hapjeong-ravium/" target="_blank" rel="noopener">현장 홈페이지 <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -725,6 +806,45 @@ input,textarea,select,option{-webkit-user-drag:auto}
     </div>
   </div>
 </footer>
+<!-- =====================================================================
+     SUMMARY MODAL — 카드 클릭 → 현장 요약 → 현장 홈페이지
+     ===================================================================== -->
+<div class="modal" id="detailModal" hidden>
+  <div class="modal__backdrop" data-close="modal"></div>
+  <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1">
+    <button class="modal__close" type="button" data-close="modal" aria-label="요약 닫기">×</button>
+    <div class="modal__art">
+      <div class="dir-art" id="modalArt" aria-hidden="true">
+        <img class="dir-art__img" id="modalArtImg" src="" alt="" loading="lazy" decoding="async">
+        <div class="dir-art__top"><span class="dir-art__type" id="modalArtType"></span></div>
+        <div class="dir-art__main">
+          <p class="dir-art__metric"><strong id="modalArtMetric"></strong><span id="modalArtUnit"></span></p>
+          <p class="dir-art__meta" id="modalArtMeta"></p>
+        </div>
+      </div>
+    </div>
+    <div class="modal__body">
+      <p class="modal__eyebrow" id="modalEyebrow"></p>
+      <h2 class="modal__title" id="modalTitle"></h2>
+      <p class="modal__en" id="modalEn"></p>
+      <p class="modal__summary" id="modalSummary"></p>
+
+      <h3 class="modal__h">핵심 스펙</h3>
+      <dl class="modal__specs" id="modalSpecs"></dl>
+
+      <h3 class="modal__h">체크포인트</h3>
+      <ul class="modal__points" id="modalPoints"></ul>
+
+      <p class="modal__note" id="modalNote"></p>
+
+      <div class="modal__actions">
+        <a class="btn btn--green" id="modalApply" href="../index.html#apply">방문 예약 · 1:1 상담 신청 <span class="btn__arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn--outline" id="modalSite" href="#" target="_blank" rel="noopener" hidden>현장 홈페이지 <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </div>
+</div>
+
 
 <div class="float" id="floatBar" role="complementary" aria-label="상담 바로가기">
   <a class="float__tel" href="tel:18001887"><span>대표 상담전화</span><strong>1800-1887</strong></a>
@@ -772,6 +892,888 @@ input,textarea,select,option{-webkit-user-drag:auto}
       floatBar.style.opacity = '0';
       floatBar.style.transform = 'translate(-50%, 10px)';
       window.setTimeout(function () { floatBar.hidden = true; }, 260);
+    });
+  }
+
+  /* -------------------------------------------------------------------
+     Summary modal (card → 요약 → 현장 홈페이지)
+     ------------------------------------------------------------------- */
+  var MODAL_DATA = [
+  {
+    "slug": "parkside",
+    "eyebrow": "용산 · 오피스텔 · 추천 현장",
+    "title": "더 파크사이드 스위트",
+    "en": "THE PARKSIDE SUITES",
+    "summary": "서울 용산구 이태원동 유엔사 부지에 들어서는 복합단지의 하이엔드 오피스텔입니다. 전용 53.5~185㎡, 오피스텔 775세대로 계획되어 있으며, 단지 안에는 신세계백화점(신세계 리테일 몰)과 로즈우드 서울이 함께 조성될 예정입니다.",
+    "specs": [
+      [
+        "위치",
+        "서울 용산구 이태원동 22-34 일대 (유엔사 부지)"
+      ],
+      [
+        "유형",
+        "오피스텔 (복합단지 · 신세계백화점(신세계 리테일 몰)·로즈우드 서울 포함)"
+      ],
+      [
+        "규모",
+        "오피스텔 775세대"
+      ],
+      [
+        "전용면적",
+        "53.5~185㎡"
+      ],
+      [
+        "시공",
+        "현대건설"
+      ],
+      [
+        "입주 예정",
+        "2027년 6월 예정"
+      ],
+      [
+        "분양가상한제",
+        "제외 — 오피스텔"
+      ],
+      [
+        "토지거래허가구역",
+        "오피스텔은 허가 비대상 (지번별 확인 필요)"
+      ]
+    ],
+    "points": [
+      "단지 안에 신세계백화점이 직접 운영하는 프리미엄 쇼핑·라이프스타일 몰(신세계 리테일 몰)이 조성될 예정입니다.",
+      "용산공원·남산을 낀 유엔사 부지 복합단지로, 신세계 리테일 몰과 로즈우드 서울이 함께 조성됩니다.",
+      "전용 53.5~185㎡로 소형부터 대형까지 폭넓은 면적대를 구성합니다.",
+      "용산 민간택지이지만 오피스텔은 분양가상한제 적용 대상이 아닙니다.",
+      "오피스텔 취득세는 4.6% 수준 — 계약 전에 명의와 취득세를 설계하고, 계약 후에는 공동명의 변경이 불가하므로 유의합니다."
+    ],
+    "note": "분양가·잔여 호실·계약 조건은 공식 홈페이지 및 상담을 통해 확인하시기 바랍니다. (자료 기준 2026.12.19)",
+    "site": "https://www.theparksideyongsan.com/",
+    "img": "../images/parkside.jpg",
+    "type": "오피스텔",
+    "metric": "775",
+    "unit": "세대",
+    "meta": "전용 53.5~185㎡ · 현대건설 시공",
+    "badge": "대표 현장"
+  },
+  {
+    "slug": "clav60",
+    "eyebrow": "여의도 · 오피스텔 · 법인 특화",
+    "title": "더클라브60 워크앤 스테이 여의도",
+    "en": "THE CLAV 60 · WORK & STAY",
+    "summary": "업무와 체류를 결합한 WORK & STAY 콘셉트의 하이엔드 오피스텔입니다. 지하 4층~지상 13층, 총 60실 한정 공급으로 한국투자부동산신탁이 시행·신탁을 맡고 대상건설이 시공합니다.",
+    "specs": [
+      [
+        "위치",
+        "서울 영등포구 여의도동 14-23"
+      ],
+      [
+        "유형",
+        "오피스텔 (업무·체류 결합형)"
+      ],
+      [
+        "규모",
+        "지하 4층~지상 13층, 오피스텔 60실 (전용 31~84㎡ · 5개 타입)"
+      ],
+      [
+        "시행·신탁",
+        "한국투자부동산신탁"
+      ],
+      [
+        "시공",
+        "대상건설"
+      ],
+      [
+        "입주 예정",
+        "2028년 2월 예정 (공개 자료 기준 · 확인 필요)"
+      ],
+      [
+        "분양가상한제",
+        "제외 — 오피스텔"
+      ],
+      [
+        "토지거래허가구역",
+        "오피스텔은 허가 비대상 (지번별 확인 필요)"
+      ]
+    ],
+    "points": [
+      "9호선 국회의사당역 인근 여의도 업무지구 — 금융·증권사와 국회의사당이 밀집한 권역입니다.",
+      "슬라이딩 히든도어와 빌트인 수납을 적용한 ‘히든 레이아웃’으로 업무 공간과 생활 공간을 분리합니다.",
+      "지하 1층 회의실·프라이빗 라운지·펍 등 소셜 라운지와 호텔식 컨시어지가 계획되어 있어 법인·세컨드 오피스 수요에 맞춘 상품입니다.",
+      "외부 보도 기준 중도금 무이자·전매 가능 조건이 소개되었으나, 시점별 조건은 상담 시 확인이 필요합니다.",
+      "홍보 라운지는 압구정역 인근(강남구 언주로 853)에 있으며 사전예약제로 운영됩니다."
+    ],
+    "note": "공식 분양가는 비공개로 보도되었고, 외부 분양안내 사이트에서 전용 31~84㎡ 10.6억~28.3억 원(VAT 별도) 수준으로 소개된 바 있습니다. 실제 조건은 상담으로 확인하시기 바랍니다.",
+    "site": "../clav60/",
+    "img": "../images/clav60.jpg",
+    "type": "오피스텔",
+    "metric": "60",
+    "unit": "실",
+    "meta": "전용 31~84㎡ · 한국투자부동산신탁 시행·신탁",
+    "badge": "대표 현장"
+  },
+  {
+    "slug": "banpo124",
+    "eyebrow": "서초 반포 · 아파트 · 분양가상한제 적용",
+    "title": "디에이치 반포124",
+    "en": "THE H BANPO 124",
+    "summary": "반포주공1단지 1·2·4주구를 재건축한 현대건설의 하이엔드 아파트입니다. 지하 5층~지상 최고 35층, 50개 동, 총 5,007가구 중 1,801가구를 일반분양하며 전용 84㎡가 일반분양의 75.4%를 차지합니다.",
+    "specs": [
+      [
+        "위치",
+        "서울 서초구 반포동 일대 (반포주공1단지 1·2·4주구)"
+      ],
+      [
+        "유형",
+        "아파트 (재건축)"
+      ],
+      [
+        "규모",
+        "지하 5층~지상 최고 35층, 50개 동, 총 5,007가구"
+      ],
+      [
+        "일반분양",
+        "1,801가구 (전용 59~130㎡ · 84㎡ 1,358가구)"
+      ],
+      [
+        "시공",
+        "현대건설"
+      ],
+      [
+        "분양가상한제",
+        "적용 — 3.3㎡당 평균 9,768만 원 확정 (2026.12.04 심의)"
+      ],
+      [
+        "입주자모집공고",
+        "연기 (내년 1월 예상) — 2026.12.18 기준 3차 연기"
+      ],
+      [
+        "입주 예정",
+        "2027년 12월 예정 (후분양)"
+      ]
+    ],
+    "points": [
+      "서초구 분양가심사위원회 심의(2026.12.04)로 3.3㎡당 9,768만 원이 확정됐습니다. 전용 84㎡ 예상 분양가는 약 33.4억 원 수준으로 보도되었습니다.",
+      "입주자모집공고는 서류 미비 등으로 3차 연기(2026.12.18 기준)되어 내년 1월 공고·청약이 예상됩니다. 갤러리는 논현역 4번 출구 인근(서초구 반포동 707-5)에 있습니다.",
+      "토지거래허가구역 대상 아파트입니다. 최초 분양 계약은 허가 비대상이지만, 분양권 전매는 허가 대상입니다.",
+      "9억 원 초과 주택 — 취득세 3% + 지방교육세 0.3%가 기본이며(전용 85㎡ 초과는 농특세 0.2% 추가), 다주택·법인 등 중과 여부와 대출 규제는 세무·금융 상담이 필요합니다."
+    ],
+    "note": "최종 분양가·주택형별 조건은 입주자모집공고와 사업 주체 공고로 확인하시기 바랍니다. (자료 기준 2026.12.19)",
+    "site": "../banpo124/",
+    "img": "../images/banpo124.jpg",
+    "type": "아파트",
+    "metric": "1,801",
+    "unit": "가구",
+    "meta": "전용 59~130㎡ · 현대건설 시공",
+    "badge": "대표 현장"
+  },
+  {
+    "slug": "cordia",
+    "eyebrow": "용산 · 오피스텔 · 호텔식 운영",
+    "title": "코르디아 용산",
+    "en": "CORDIA YONGSAN",
+    "summary": "용산 전자상가 일대(한강로3가 2-8)에 들어서는 하이엔드 주거형 오피스텔입니다. 서부 T&D가 시행하고 서울드래곤시티가 운영하는 프리미엄 호텔 하우스로, 지하 8층~지상 27층, 총 88실입니다.",
+    "specs": [
+      [
+        "위치",
+        "서울 용산구 한강로3가 2-8 일원"
+      ],
+      [
+        "유형",
+        "오피스텔 (오피스·판매·운동시설 복합)"
+      ],
+      [
+        "규모",
+        "지하 8층~지상 27층, 오피스텔 88실"
+      ],
+      [
+        "전용면적",
+        "66.89~273.66㎡"
+      ],
+      [
+        "분양가",
+        "28.1억~253.0억 원 (VAT 포함 · 타입·층별 상이)"
+      ],
+      [
+        "시행",
+        "서부 T&D"
+      ],
+      [
+        "운영",
+        "서울드래곤시티 (호텔 서비스 직영)"
+      ],
+      [
+        "분양가상한제",
+        "제외 — 오피스텔"
+      ],
+      [
+        "토지거래허가구역",
+        "오피스텔은 허가 비대상 (지번별 확인 필요)"
+      ]
+    ],
+    "points": [
+      "서울드래곤시티가 외주 위탁 없이 직영 운영하며 컨시어지·발렛·하우스키핑 등 호텔식 서비스를 제공합니다. 전용 보행교 ‘코르디아 브릿지’로 호텔과 연결됩니다.",
+      "17층 인피니티 풀·사우나·다이닝 라운지, 18층 피트니스·스크린골프 등 약 520평 규모의 커뮤니티가 계획되어 있습니다.",
+      "프리미어 하우스부터 슈퍼 펜트하우스까지 4개 등급 88실 한정 공급 — 희소성이 핵심인 상품입니다.",
+      "전용 66.89㎡ 28.1억 원 기준 계약금 10%·중도금 60% 무이자·잔금 30% 구성(입주·계약 조건은 상담 시 최종 확인)이며, 전매제한은 미적용으로 소개되었습니다.",
+      "갤러리는 서울드래곤시티 노보텔 9층에서 사전예약제로 운영됩니다."
+    ],
+    "note": "분양가는 28.1억~253.0억 원(VAT 포함 · 타입·층별 상이)이며, 계약 조건은 공식 분양안내와 상담을 통해 확인하시기 바랍니다. (자료 기준 2026.12.19)",
+    "site": "../cordia/",
+    "img": "../images/cordia.jpg",
+    "type": "오피스텔",
+    "metric": "88",
+    "unit": "실",
+    "meta": "전용 66.89~273.66㎡ · 서울드래곤시티 직영",
+    "badge": "대표 현장"
+  },
+  {
+    "slug": "eterno-yongsan",
+    "eyebrow": "용산 · 공동주택+오피스텔 · 추가 안내",
+    "title": "에테르노 용산",
+    "en": "",
+    "summary": "서울 용산구 이태원동 34-69, 옛 크라운호텔 부지. 지하 4층~지상 14층 2개동, 공동주택 29세대와 오피스텔 4실로 구성된 총 33세대의 하이엔드 주거단지입니다. 용산공원과 가까운 입지에 현대건설이 책임준공을 확약하며, 2029년 10월 준공 예정입니다.",
+    "specs": [
+      [
+        "위치",
+        "서울특별시 용산구 이태원동 34-69 (옛 크라운호텔 부지, 용산공원 인근)"
+      ],
+      [
+        "유형",
+        "공동주택 29세대 + 오피스텔 4실"
+      ],
+      [
+        "규모",
+        "지하 4층~지상 14층 · 2개동 · 총 33세대"
+      ],
+      [
+        "전용면적",
+        "공동주택 전용 약 74·135평형(약 241~446㎡) · 오피스텔 전용 74·83평형"
+      ],
+      [
+        "분양가",
+        "비공개 · 세대·타입별 전담 상담 시 확인"
+      ],
+      [
+        "시행·시공",
+        "시행 케이스퀘어용산PFV · 시공 장학건설 · 책임준공 확약 현대건설"
+      ],
+      [
+        "입주 예정",
+        "2029년 10월 예정 (2026.06 실착공)"
+      ],
+      [
+        "규제",
+        "토지거래허가·취득세·전매 등은 계약 시점과 취득 주체에 따라 전담 상담 시 확인"
+      ]
+    ],
+    "points": [
+      "용산공원과 이태원, 남산과 한강 사이 — 옛 크라운호텔 부지에 들어서는 33세대 단지입니다.",
+      "현대건설이 책임준공을 확약하고 시행법인 최대주주로 참여합니다(시공 장학건설).",
+      "공동주택 29세대·오피스텔 4실로 세대 수가 적어 잔여 세대와 타입별 조건을 수시로 확인하는 것이 좋습니다.",
+      "2026년 9월 본PF 4,400억 원을 조달했고, 준공·입주는 2029년 10월 예정입니다."
+    ],
+    "note": "분양가·잔여 호실·계약 조건은 전담 상담을 통해 확인하시기 바랍니다. (자료 기준 2026-12-20)",
+    "site": "../eterno-yongsan/",
+    "img": "../eterno-yongsan/images/hero.jpg",
+    "type": "공동주택+오피스텔",
+    "metric": "33",
+    "unit": "세대",
+    "meta": "공동주택 29 + 오피스텔 4 · 2029.10 준공 예정",
+    "badge": "추가 안내"
+  },
+  {
+    "slug": "bosque-namsan",
+    "eyebrow": "용산 · 아파트(고급 레지던스) · 추가 안내",
+    "title": "보스크 남산",
+    "en": "",
+    "summary": "서울 용산구 이태원동 6-4번지 외 13필지. 지하 4층~지상 4층 1개동, 총 14세대의 남산뷰 하이엔드 레지던스입니다. 유현준 건축가가 설계하고 대명건설이 시공하며, 2029년 6월 준공 예정입니다. 분양가는 비공개로 세대·타입별 개별 안내합니다.",
+    "specs": [
+      [
+        "위치",
+        "서울특별시 용산구 이태원동 6-4번지 외 13필지 (남산공원과 그랜드하얏트 서울 사이)"
+      ],
+      [
+        "유형",
+        "아파트(고급 레지던스)"
+      ],
+      [
+        "규모",
+        "지하 4층~지상 4층 · 1개동 · 총 14세대"
+      ],
+      [
+        "전용면적",
+        "약 241~393㎡ (단층 6·복층 6·펜트 1·슈퍼펜트 1)"
+      ],
+      [
+        "분양가",
+        "비공개 · 세대·타입별 개별 안내"
+      ],
+      [
+        "시행·시공·설계",
+        "시행 ㈜브이리츠 · 시공 대명건설(책임준공) · 설계 유현준건축사사무소"
+      ],
+      [
+        "준공 예정",
+        "2029년 6월 예정 (2026.12 착공 계획)"
+      ],
+      [
+        "규제",
+        "토지거래허가·취득세·전매 등은 계약 시점과 취득 주체에 따라 전담 상담 시 확인"
+      ]
+    ],
+    "points": [
+      "남산공원과 그랜드하얏트 서울 사이, 소월로 인근의 14세대 한정 단지입니다.",
+      "유현준건축사사무소가 설계한 테라스형 레지던스로, 일부 세대에 3~5m 광폭 발코니와 개인정원이 계획됩니다.",
+      "2026년 11월 본PF 1,050억 원을 조달했고, 2026년 12월 착공 계획·2029년 6월 준공 예정입니다.",
+      "분양가는 공개하지 않고 세대·타입별로 안내하므로 잔여 세대와 조건을 상담으로 확인하시기 바랍니다."
+    ],
+    "note": "분양가·잔여 세대·계약 조건은 전담 상담을 통해 확인하시기 바랍니다. (자료 기준 2026-12-20)",
+    "site": "../bosque-namsan/",
+    "img": "../bosque-namsan/images/hero.jpg",
+    "type": "아파트(고급 레지던스)",
+    "metric": "14",
+    "unit": "세대",
+    "meta": "전용 약 241~393㎡ · 유현준 설계",
+    "badge": "추가 안내"
+  },
+  {
+    "slug": "soyo-hannam",
+    "eyebrow": "용산 · 노인복지주택(임대형) · 추가 안내",
+    "title": "소요 한남 by 파르나스",
+    "en": "",
+    "summary": "서울 용산구 한남대로 27길 14(한남동 730 일원). 지하 5층~지상 7층, 3개동, 총 111가구의 노인복지주택(시니어 레지던스)입니다. 파르나스호텔의 호텔 서비스와 차움·차헬스케어의 건강관리 서비스를 결합했습니다. 99㎡ 잔여 세대는 선착순 계약을 진행 중인 것으로 보도되었습니다.",
+    "specs": [
+      [
+        "위치",
+        "서울특별시 용산구 한남대로 27길 14 (한남동 730 일원)"
+      ],
+      [
+        "유형",
+        "노인복지주택(시니어 레지던스 · 임대형)"
+      ],
+      [
+        "규모",
+        "지하 5층~지상 7층 · 3개동 · 총 111가구"
+      ],
+      [
+        "전용면적",
+        "전용 99㎡ 105실 · 전용 108㎡ 6실"
+      ],
+      [
+        "보증금",
+        "99㎡ 48억~54억 원 · 108㎡ 52억~60억 원 (보도 기준 · 월 생활비 별도)"
+      ],
+      [
+        "시행·시공",
+        "시공 포스코이앤씨 · 운영 파르나스호텔 · 건강관리 차움·차헬스케어"
+      ],
+      [
+        "입주 예정",
+        "2029년 2월 예정"
+      ],
+      [
+        "규제·자격",
+        "노인복지주택(임대형) · 만 60세 이상 청약 대상(보도 기준)"
+      ]
+    ],
+    "points": [
+      "한남동 중심, 한강과 남산 사이에 들어서는 111가구 시니어 레지던스입니다.",
+      "파르나스호텔이 24시간 컨시어지·하우스키핑·다이닝을 운영하고, 차움·차헬스케어가 건강관리를 맡습니다.",
+      "임대형 노인복지주택으로 보증금과 월 생활비 구조입니다. 보증금 반환 조건과 계약 기간을 확인하시기 바랍니다.",
+      "108㎡는 계약 완료, 99㎡ 잔여 세대가 남아 있는 것으로 보도되었습니다(2026.09 기준)."
+    ],
+    "note": "보증금·월 생활비·잔여 세대는 보도·분양자료 기준이며 최종 조건은 전담 상담을 통해 확인하시기 바랍니다. (자료 기준 2026-12-20)",
+    "site": "../soyo-hannam/",
+    "img": "../soyo-hannam/images/hero.jpg",
+    "type": "노인복지주택(임대형)",
+    "metric": "111",
+    "unit": "가구",
+    "meta": "전용 99·108㎡ · 파르나스호텔 운영",
+    "badge": "추가 안내"
+  },
+  {
+    "slug": "hapjeong-ravium",
+    "eyebrow": "마포 · 오피스텔+도시형생활주택 · 추가 안내",
+    "title": "라비움 한강",
+    "en": "",
+    "summary": "서울 마포구 합정동 381-49번지 일원, 합정7재정비촉진구역. 지하 7층~지상 38층 1개동, 오피스텔 65실과 도시형생활주택 198세대(일반분양 165세대)로 구성된 주상복합입니다. 합정역 도보 약 2분 거리이며, 오피스텔은 일부 잔여 호실을 동·호수 지정으로 접수 중입니다.",
+    "specs": [
+      [
+        "위치",
+        "서울특별시 마포구 합정동 381-49번지 일원 (합정역 도보 약 2분)"
+      ],
+      [
+        "유형",
+        "오피스텔 + 도시형생활주택"
+      ],
+      [
+        "규모",
+        "지하 7층~지상 38층 · 1개동 · 오피스텔 65실 + 도시형생활주택 198세대"
+      ],
+      [
+        "전용면적",
+        "오피스텔 66~210㎡ (8개 타입) · 도시형생활주택 40~57㎡ (5개 타입)"
+      ],
+      [
+        "분양가",
+        "오피스텔 23.3억~83.1억 원 (VAT 포함 · 2025.12 공고 기준)"
+      ],
+      [
+        "시행·시공",
+        "시행위탁 ㈜디오로디엔씨 · 시행수탁 한국투자부동산신탁 · 시공 HL디앤아이한라"
+      ],
+      [
+        "입주 예정",
+        "2029년 3월 예정 (2025.03 착공)"
+      ],
+      [
+        "규제",
+        "마포구 투기과열지구 · 도시형생활주택 전매제한 3년 · 오피스텔 전매제한 없음"
+      ]
+    ],
+    "points": [
+      "2·6호선 합정역 도보 약 2분 거리로, 일부 세대에서 한강·여의도·밤섬·선유도 조망이 계획되어 있습니다.",
+      "오피스텔 65실은 일부 잔여 호실을 동·호수 지정으로 접수 중입니다. 층·조망·가격은 상담 시 확인하시기 바랍니다.",
+      "도시형생활주택은 청약 미달 후 0계약으로 2027년 재분양 예정이라고 보도되었습니다.",
+      "마포구 투기과열지구로 도시형생활주택은 전매제한 3년이 적용됩니다. 취득세·대출 조건은 상담으로 확인하시기 바랍니다."
+    ],
+    "note": "분양가·잔여 호실·계약 조건은 공고와 전담 상담을 통해 확인하시기 바랍니다. (자료 기준 2026-12-20)",
+    "site": "../hapjeong-ravium/",
+    "img": "../hapjeong-ravium/images/hero.jpg",
+    "type": "오피스텔+도시형생활주택",
+    "metric": "65",
+    "unit": "실",
+    "meta": "오피스텔 65실 + 도시형생활주택 198세대",
+    "badge": "추가 안내"
+  },
+  {
+    "slug": "leel-upperhouse",
+    "eyebrow": "서초 · 저층 고급주택(아파트) · 추가 안내",
+    "title": "르엘 어퍼하우스",
+    "en": "",
+    "summary": "서울 서초구 내곡동 374번지 일원, 헌인마을 도시개발구역. 지하 2~3층~지상 3층 1~10블록, 총 222세대의 저밀도 주거단지입니다. 롯데건설이 시공하고 2027년 6월 준공·입주를 목표로 공사 중이며, 공식 홈페이지에서 현장 전망대 운영과 방문 예약을 안내하고 있습니다.",
+    "specs": [
+      [
+        "위치",
+        "서울특별시 서초구 내곡동 374번지 일원 (헌인마을 도시개발구역)"
+      ],
+      [
+        "유형",
+        "저층 고급주택(아파트)"
+      ],
+      [
+        "규모",
+        "지하 2~3층~지상 3층 · 1~10블록 · 총 222세대"
+      ],
+      [
+        "전용면적",
+        "전용 약 117~270㎡ (공급 약 44~97평 · 9개 타입)"
+      ],
+      [
+        "분양가",
+        "비공개 · 블록·평형별 전담 상담 시 확인"
+      ],
+      [
+        "시행·시공",
+        "시행 한국토지신탁·대신자산신탁 외 · 시공 롯데건설"
+      ],
+      [
+        "입주 예정",
+        "2027년 6월 예정 (2026년 1분기 말 공정률 28.4%)"
+      ],
+      [
+        "규제",
+        "지상 3층 저층 고급주택으로 토지거래허가구역·분양가상한제 대상 제외 보도 · 전담 상담 확인"
+      ]
+    ],
+    "points": [
+      "서초 내곡 헌인마을, 강남권과 숲을 함께 누리는 저밀도 단지입니다.",
+      "1층 가든·2층 테라스·3층 루프탑 세대로 구성되는 9개 타입(전용 약 117~270㎡)입니다.",
+      "공식 홈페이지에서 현장 전망대 운영과 방문 예약을 안내하고 있습니다(사전 예약제).",
+      "분양가와 잔여 동·호수는 블록·평형에 따라 달라 전담 상담 시 확인하시기 바랍니다."
+    ],
+    "note": "분양가·잔여 세대·계약 조건은 공식 안내와 전담 상담을 통해 확인하시기 바랍니다. (자료 기준 2026-12-20)",
+    "site": "../leel-upperhouse/",
+    "img": "../leel-upperhouse/images/hero.jpg",
+    "type": "저층 고급주택(아파트)",
+    "metric": "222",
+    "unit": "세대",
+    "meta": "공급 약 44~97평 · 롯데건설 시공",
+    "badge": "추가 안내"
+  },
+  {
+    "slug": "eterno-apgujeong",
+    "eyebrow": "강남 · 공동주택(하이엔드 레지던스) · 추가 안내",
+    "title": "에테르노 압구정",
+    "en": "",
+    "summary": "서울 강남구 청담동 82-7번지(옛 효성빌라 B단지 부지). 지하 6층~지상 15층 1개동, 총 29세대의 하이엔드 레지던스입니다. 프리츠커상 수상 건축가 라파엘 모네오가 설계하고 장학건설이 시공합니다. 2026년 5월 보도 기준 29세대 중 27세대가 계약되어 일부 펜트하우스 잔여 세대만 상담 중입니다.",
+    "specs": [
+      [
+        "위치",
+        "서울특별시 강남구 청담동 82-7번지 (압구정로데오역·청담 명품거리 인근)"
+      ],
+      [
+        "유형",
+        "공동주택(하이엔드 레지던스)"
+      ],
+      [
+        "규모",
+        "지하 6층~지상 15층 · 1개동 · 총 29세대 · 5개 타입"
+      ],
+      [
+        "전용면적",
+        "타입별 상이 · 약 240~950㎡대 (보도·분양자료 기준)"
+      ],
+      [
+        "분양가",
+        "비공개 · 보도 기준 약 200억~700억 원"
+      ],
+      [
+        "설계·시공",
+        "설계 라파엘 모네오 · 시행 넥스플랜 · 시공 장학건설 · PM 현대건설"
+      ],
+      [
+        "준공 예정",
+        "2028년 8월 예정 (보도 기준)"
+      ],
+      [
+        "규제",
+        "30세대 미만 소규모 고급 주택으로 분양가상한제 적용 대상 아님(보도) · 전담 상담 확인"
+      ]
+    ],
+    "points": [
+      "청담동 언덕 위, 프리츠커상 수상 건축가 라파엘 모네오가 설계한 29세대 단지입니다.",
+      "수퍼 펜트하우스·그랜드 디럭스 펜트하우스·디럭스 펜트하우스·테라스 맨션·코트야드 맨션 5개 타입입니다.",
+      "2026년 5월 보도 기준 29세대 중 27세대가 계약(약 93%)되어 일부 펜트하우스 물량만 남아 있습니다.",
+      "분양가·잔여 세대·계약 절차는 전담 상담 시 확인하시기 바랍니다."
+    ],
+    "note": "분양가·잔여 세대·계약 조건은 보도 기준이며 전담 상담을 통해 확인하시기 바랍니다. (자료 기준 2026-12-20)",
+    "site": "../eterno-apgujeong/",
+    "img": "../eterno-apgujeong/images/hero.jpg",
+    "type": "공동주택(하이엔드 레지던스)",
+    "metric": "29",
+    "unit": "세대",
+    "meta": "전용 약 240~950㎡대 · 라파엘 모네오 설계",
+    "badge": "추가 안내"
+  },
+  {
+    "slug": "larbre27",
+    "eyebrow": "강남 · 공동주택(고급빌라) · 추가 안내",
+    "title": "라브르 27",
+    "en": "",
+    "summary": "서울 강남구 삼성동 90-20번지 일원(구 대웅제약 사택부지). 지하 5층~지상 7층 2개동, 총 27세대의 고급 공동주택입니다. 현대건설이 시공하고 2026년 12월 준공·입주를 목표로 공사 중이며, 잔여 세대 분양과 일부 세대 전매가 진행 중입니다.",
+    "specs": [
+      [
+        "위치",
+        "서울특별시 강남구 삼성동 90-20번지 일원 (구 대웅제약 사택부지)"
+      ],
+      [
+        "유형",
+        "공동주택(고급빌라)"
+      ],
+      [
+        "규모",
+        "지하 5층~지상 7층 · 2개동 · 총 27세대"
+      ],
+      [
+        "전용면적",
+        "전용 239~546㎡ (약 72~165평대 · 호실별 상이)"
+      ],
+      [
+        "분양가",
+        "비공개 · 보도 기준 140억~400억 원대"
+      ],
+      [
+        "시행·시공",
+        "시행 고려자산개발 · 시공 현대건설"
+      ],
+      [
+        "입주 예정",
+        "2026년 12월 예정 (1차 입주 2026.12.31~2027.02.28)"
+      ],
+      [
+        "규제",
+        "30세대 미만으로 분양가상한제 적용 대상 아님(보도) · 전매 조건은 계약서 확인"
+      ]
+    ],
+    "points": [
+      "삼성동 한복판, 영동대로·GBC 인접 입지에 들어서는 27세대 고급빌라입니다.",
+      "가든하우스 5세대·테라스하우스 20세대·펜트하우스 2세대 3가지 타입으로 구성됩니다.",
+      "2026년 12월 준공 예정이며 잔여 세대 분양과 일부 세대 전매가 진행 중입니다(2026.10 보도 기준).",
+      "분양가와 계약 가능한 동·호수, 전매 물량의 권리관계는 전담 상담 시 확인하시기 바랍니다."
+    ],
+    "note": "분양가·잔여 호실·계약 조건은 전담 상담을 통해 확인하시기 바랍니다. (자료 기준 2026-12-20)",
+    "site": "../larbre27/",
+    "img": "../larbre27/images/hero.jpg",
+    "type": "공동주택(고급빌라)",
+    "metric": "27",
+    "unit": "세대",
+    "meta": "전용 239~546㎡ · 현대건설 시공",
+    "badge": "추가 안내"
+  },
+  {
+    "slug": "upperhouse-cheongdam2",
+    "eyebrow": "강남 · 공동주택(고급빌라) · 추가 안내",
+    "title": "어퍼하우스 청담 2차",
+    "en": "",
+    "summary": "서울 강남구 청담동 64-2, 어퍼하우스 청담 1차 바로 옆 부지. 지하 3층~지상 7층, 총 18세대의 프라이빗 공동주택입니다. 스트락스가 시공하며 2027년 9월 준공 예정입니다. 잔여 세대는 1:1 상담·사전 예약제로 안내됩니다.",
+    "specs": [
+      [
+        "위치",
+        "서울특별시 강남구 청담동 64-2 (청담근린공원 인접)"
+      ],
+      [
+        "유형",
+        "공동주택(고급빌라)"
+      ],
+      [
+        "규모",
+        "지하 3층~지상 7층 · 1개동 · 총 18세대"
+      ],
+      [
+        "전용면적",
+        "약 182~271㎡ (약 55~82평) · 정원층 3·기준층 12·펜트하우스 3"
+      ],
+      [
+        "분양가",
+        "비공개 · 보도 기준 복층 약 200억 원대"
+      ],
+      [
+        "시공",
+        "스트락스(STRX Architects) · 시행 주체 전담 상담 확인"
+      ],
+      [
+        "입주 예정",
+        "2027년 9월 예정 (2025.04 착공)"
+      ],
+      [
+        "규제",
+        "30세대 미만으로 분양가상한제 적용 대상 아님(보도) · 전담 상담 확인"
+      ]
+    ],
+    "points": [
+      "청담근린공원 옆, 어퍼하우스 청담 1차의 곁을 잇는 18세대 단지입니다.",
+      "정원층(복층) 3세대·기준층 12세대·펜트하우스 3세대로 구성됩니다.",
+      "2027년 9월 준공 예정이며 잔여 세대는 1:1 상담·사전 예약제로 안내됩니다(2026.10 기준).",
+      "분양가와 시행 주체·계약 창구는 전담 상담 시 확인하시기 바랍니다."
+    ],
+    "note": "분양가·잔여 세대·계약 조건은 전담 상담을 통해 확인하시기 바랍니다. (자료 기준 2026-12-20)",
+    "site": "../upperhouse-cheongdam2/",
+    "img": "",
+    "type": "공동주택(고급빌라)",
+    "metric": "18",
+    "unit": "세대",
+    "meta": "전용 약 55~82평 · 스트락스 시공",
+    "badge": "추가 안내"
+  },
+  {
+    "slug": "seocho-ph1603",
+    "eyebrow": "서초 · 도시형생활주택 · 추가 안내",
+    "title": "서초 PH1603 프라이빗 오뜨 갤러리",
+    "en": "",
+    "summary": "서울 서초구 효령로 309(서초동 1603-56 외 5필지). 지하 5층~지상 16층 1개동, 도시형생활주택 124세대와 근린생활시설 77실입니다. 효성중공업이 시공하고 2025년 8월 사용승인을 받아 준공 후 분양·즉시 입주가 가능합니다. 일부 세대 한정 선착순 분양 중입니다.",
+    "specs": [
+      [
+        "위치",
+        "서울특별시 서초구 효령로 309 (서초동 1603-56 외 5필지 · 남부터미널역 인근)"
+      ],
+      [
+        "유형",
+        "도시형생활주택(근린생활시설 77실 포함)"
+      ],
+      [
+        "규모",
+        "지하 5층~지상 16층 · 1개동 · 도시형생활주택 124세대"
+      ],
+      [
+        "전용면적",
+        "전용 59.6~127.2㎡ (7개 타입)"
+      ],
+      [
+        "분양가",
+        "16억~71억 원 (타입별 · 보도·시행사 제공 자료 기준)"
+      ],
+      [
+        "시행·시공",
+        "시행 와이즈프라퍼티 · 시공 효성중공업(책임준공)"
+      ],
+      [
+        "입주 예정",
+        "2025년 8월 사용승인 (준공 후 분양 · 즉시 입주 가능)"
+      ],
+      [
+        "규제",
+        "서초구 토지거래허가 대상 제외 · 실거주 의무 미적용 · 전매 제한 없음(공식 홈페이지 기준)"
+      ]
+    ],
+    "points": [
+      "3호선 남부터미널역 인근, 도시형생활주택 124세대와 근린생활시설 77실의 후분양 단지입니다.",
+      "전용 59.6~127.2㎡ 7개 타입으로, 15~16층 복층과 펜트하우스가 포함됩니다.",
+      "2025년 8월 사용승인을 받아 계약 후 잔금을 내면 즉시 입주할 수 있습니다.",
+      "청약통장 없이 동·호 지정 상담이 가능하며, 잔여 세대 소진 시 조기 마감될 수 있습니다."
+    ],
+    "note": "분양가·잔여 세대·계약 조건은 공식 홈페이지와 전담 상담을 통해 확인하시기 바랍니다. (자료 기준 2026-12-20)",
+    "site": "../seocho-ph1603/",
+    "img": "../seocho-ph1603/images/hero.jpg",
+    "type": "도시형생활주택",
+    "metric": "124",
+    "unit": "세대",
+    "meta": "전용 59.6~127.2㎡ · 효성중공업 시공",
+    "badge": "추가 안내"
+  },
+  {
+    "slug": "the-peak-dosan",
+    "eyebrow": "강남 · 공동주택(개발 추진) · 추가 안내",
+    "title": "더 피크 도산",
+    "en": "",
+    "summary": "서울 강남구 신사동 633-3번지 일원, 도산공원 인근. 원래 지하 5층~지상 20층 26세대의 초고가 주거단지로 추진되었으나 2024년 EOD 후 2026년 7월 공매로 한화갤러리아에 낙찰되었습니다. 현재는 하이엔드도산PFV가 2031년 준공을 목표로 신규 개발을 추진 중이며, 세대수와 분양 일정은 미정입니다.",
+    "specs": [
+      [
+        "위치",
+        "서울특별시 강남구 신사동 633-3번지 일원 (도산공원 인근 · 제3종일반주거지역)"
+      ],
+      [
+        "유형",
+        "공동주택(개발 추진)"
+      ],
+      [
+        "규모",
+        "구 계획 지하 5층~지상 20층 · 26세대 (신규 계획 미정)"
+      ],
+      [
+        "전용면적",
+        "미정 (신규 개발 계획 확정 전)"
+      ],
+      [
+        "분양가",
+        "미정 · 현재 분양 진행 없음"
+      ],
+      [
+        "사업 주체",
+        "하이엔드도산피에프브이㈜ (한화갤러리아 PFV)"
+      ],
+      [
+        "향후 일정",
+        "2031년 준공 목표 · 세대수·분양 일정 미정"
+      ],
+      [
+        "규제",
+        "제3종일반주거지역 · 향후 사업 계획에 따라 규제·세제 상이"
+      ]
+    ],
+    "points": [
+      "현재 분양은 진행되지 않습니다. 부지 매각 이후 신규 개발 계획이 확정되지 않았습니다.",
+      "2026년 7월 한화갤러리아가 2,367억 원에 낙찰받아 9월 소유권 이전을 마쳤습니다.",
+      "하이엔드도산피에프브이㈜가 설계·시공사 선정과 인허가, 본PF 전환을 거쳐 2031년 준공을 목표로 추진 중입니다.",
+      "구 사업 계획 이미지는 참고용이며, 향후 분양 일정은 공식 발표를 통해 확인하시기 바랍니다."
+    ],
+    "note": "현재 분양 진행 없음 — 향후 일정은 공식 발표 기준으로 확인하시기 바랍니다. (자료 기준 2026-12-20)",
+    "site": "../the-peak-dosan/",
+    "img": "../the-peak-dosan/images/hero.jpg",
+    "type": "공동주택(개발 추진)",
+    "metric": "26",
+    "unit": "세대 (구 계획)",
+    "meta": "구 계획 26세대 · 현재 분양 진행 없음",
+    "badge": "추가 안내"
+  }
+];
+
+  var modal = document.getElementById('detailModal');
+  var dialog = modal ? modal.querySelector('.modal__dialog') : null;
+  var lastFocus = null;
+
+  function openModal(id) {
+    var p = MODAL_DATA.filter(function (x) { return x.slug === id; })[0];
+    if (!p || !modal) return;
+    lastFocus = document.activeElement;
+    document.getElementById('modalEyebrow').textContent = p.eyebrow;
+    document.getElementById('modalTitle').textContent = p.title;
+    var en = document.getElementById('modalEn');
+    en.textContent = p.en || '';
+    en.hidden = !p.en;
+    document.getElementById('modalSummary').textContent = p.summary;
+
+    var specsEl = document.getElementById('modalSpecs');
+    specsEl.innerHTML = '';
+    p.specs.forEach(function (pair) {
+      var row = document.createElement('div');
+      var dt = document.createElement('dt');
+      var dd = document.createElement('dd');
+      dt.textContent = pair[0];
+      dd.textContent = pair[1];
+      row.appendChild(dt);
+      row.appendChild(dd);
+      specsEl.appendChild(row);
+    });
+
+    var pointsEl = document.getElementById('modalPoints');
+    pointsEl.innerHTML = '';
+    p.points.forEach(function (text) {
+      var li = document.createElement('li');
+      li.textContent = text;
+      pointsEl.appendChild(li);
+    });
+
+    document.getElementById('modalNote').textContent = p.note;
+
+    var site = document.getElementById('modalSite');
+    site.href = p.site;
+    site.setAttribute('target', '_blank');
+    site.setAttribute('rel', 'noopener');
+    site.innerHTML = '현장 홈페이지 <span aria-hidden="true">↗</span>';
+    site.hidden = false;
+
+    var img = document.getElementById('modalArtImg');
+    if (p.img) {
+      img.src = p.img;
+      img.alt = p.title + ' 조감도';
+      img.hidden = false;
+    } else {
+      img.removeAttribute('src');
+      img.alt = '';
+      img.hidden = true;
+    }
+    document.getElementById('modalArtType').textContent = p.type;
+    document.getElementById('modalArtMetric').textContent = p.metric;
+    document.getElementById('modalArtUnit').textContent = p.unit;
+    document.getElementById('modalArtMeta').textContent = p.meta;
+
+    modal.hidden = false;
+    document.body.classList.add('modal-open');
+    dialog.scrollTop = 0;
+    window.requestAnimationFrame(function () { dialog.focus(); });
+  }
+
+  function closeModal() {
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    document.body.classList.remove('modal-open');
+    if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+  }
+
+  if (modal) {
+    document.querySelectorAll('[data-open]').forEach(function (btn) {
+      btn.addEventListener('click', function () { openModal(btn.getAttribute('data-open')); });
+    });
+    document.querySelectorAll('[data-close="modal"]').forEach(function (el) {
+      el.addEventListener('click', closeModal);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (modal.hidden) return;
+      if (e.key === 'Escape') { closeModal(); return; }
+      if (e.key === 'Tab') {
+        var focusables = Array.prototype.slice.call(dialog.querySelectorAll('button, a[href], input, [tabindex]:not([tabindex="-1"])')).filter(function (el) {
+          return !el.disabled && el.offsetParent !== null && !el.hidden;
+        });
+        if (!focusables.length) return;
+        var first = focusables[0];
+        var last = focusables[focusables.length - 1];
+        if (e.shiftKey && (document.activeElement === first || document.activeElement === dialog)) {
+          e.preventDefault(); last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault(); first.focus();
+        }
+      }
     });
   }
 })();
