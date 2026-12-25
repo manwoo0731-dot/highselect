@@ -1824,7 +1824,7 @@ input,textarea,select,option{-webkit-user-drag:auto}
       site.href = p.site;
       site.setAttribute('target', '_blank');
       site.setAttribute('rel', 'noopener');
-      site.innerHTML = '공식 홈페이지 <span aria-hidden="true">↗</span>';
+      site.innerHTML = (p.lead ? '현장 안내' : '공식 홈페이지') + ' <span aria-hidden="true">↗</span>';
       site.hidden = false;
     } else {
       site.hidden = true;
