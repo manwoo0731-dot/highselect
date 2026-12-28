@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-20",
-  "dataAsOf": "2026-12-20",
+  "updated": "2026-12-28",
+  "dataAsOf": "2026-12-28",
   "note": "하이셀렉트 현장 목록 메타. 새 현장 추가 시 이 파일을 먼저 갱신하고 docs/site-registry.md 체크리스트를 따릅니다. (이번 단계에서는 페이지가 이 파일을 직접 읽지 않고, 수동 동기화 대상 목록의 기준으로 사용합니다.) hiddenOnMain: true 인 현장은 메인 index.html에 노출하지 않고 개별 URL·사이트맵·llms.txt로만 제공합니다.",
   "categories": [
     {
