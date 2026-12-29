@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-28",
-  "dataAsOf": "2026-12-28",
+  "updated": "2026-12-30",
+  "dataAsOf": "2026-12-30",
   "note": "하이셀렉트 현장 목록 메타. 새 현장 추가 시 이 파일을 먼저 갱신하고 docs/site-registry.md 체크리스트를 따릅니다. (이번 단계에서는 페이지가 이 파일을 직접 읽지 않고, 수동 동기화 대상 목록의 기준으로 사용합니다.) hiddenOnMain: true 인 현장은 메인 index.html에 노출하지 않고 개별 URL·사이트맵·llms.txt로만 제공합니다.",
   "categories": [
     {
@@ -18,6 +18,10 @@
     {
       "key": "mapo",
       "label": "마포"
+    },
+    {
+      "key": "dongtan",
+      "label": "동탄·화성"
     }
   ],
   "sites": [
@@ -41,6 +45,25 @@
       "galleryFolder": "images/parkside/"
     },
     {
+      "slug": "acmer-dongtan",
+      "name": "아크메르 동탄",
+      "short": "아크메르 동탄",
+      "region": "dongtan",
+      "regionLabel": "동탄",
+      "type": "apartment",
+      "priceRange": "16.5억~40.1억 원 (84㎡ 16억 5,120만~17억 1,680만)",
+      "priceNote": "공급금액 · 2026.11.29 자료 기준",
+      "listingStatus": "분양 중 (2026.10.26~28 청약 · 11.16~18 정당계약)",
+      "page": "./acmer-dongtan/",
+      "insight": null,
+      "insightCategory": [
+        "dongtan"
+      ],
+      "simulatorKey": null,
+      "image": "images/acmer-dongtan.jpg",
+      "galleryFolder": "acmer-dongtan/images/"
+    },
+    {
       "slug": "clav60",
       "name": "더클라브60 워크앤 스테이 여의도",
       "short": "더클라브60 여의도",
@@ -57,7 +80,8 @@
       ],
       "simulatorKey": "clav60",
       "image": "images/clav60.jpg",
-      "galleryFolder": "images/clav60/"
+      "galleryFolder": "images/clav60/",
+      "hiddenOnMain": true
     },
     {
       "slug": "banpo124",
