@@ -59,7 +59,7 @@
       "insightCategory": [
         "dongtan"
       ],
-      "simulatorKey": null,
+      "simulatorKey": "acmer",
       "image": "images/acmer-dongtan.jpg",
       "galleryFolder": "acmer-dongtan/images/"
     },
@@ -78,7 +78,7 @@
       "insightCategory": [
         "strategy"
       ],
-      "simulatorKey": "clav60",
+      "simulatorKey": null,
       "image": "images/clav60.jpg",
       "galleryFolder": "images/clav60/",
       "hiddenOnMain": true
