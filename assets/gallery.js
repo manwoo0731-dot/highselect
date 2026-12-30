@@ -33,7 +33,7 @@
     lbDialog.setAttribute('tabindex', '-1');
 
     lbImg = el('img', 'hs-lightbox__img');
-    lbImg.alt = '';
+    lbImg.alt = '현장 사진 크게 보기';
     lbImg.decoding = 'async';
 
     lbClose = el('button', 'hs-lightbox__close');
@@ -181,7 +181,7 @@
         if (i === 0) b.setAttribute('aria-current', 'true');
         var im = el('img');
         im.src = p.src;
-        im.alt = '';
+        im.alt = p.alt || (site + ' 사진');
         im.loading = 'lazy';
         im.decoding = 'async';
         if (p.w) im.setAttribute('width', String(p.w));

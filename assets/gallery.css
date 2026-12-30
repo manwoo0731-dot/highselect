@@ -25,6 +25,14 @@
 .hs-gallery__thumb:focus-visible{outline:3px solid var(--g-accent,#144d38);outline-offset:2px}
 .hs-gallery__thumb.is-active{border-color:var(--g-accent,#144d38);opacity:1}
 
+/* 한 섹션에 여러 현장 갤러리를 쌓을 때 (메인 페이지: 더 파크사이드 스위트 · 아크메르 동탄) */
+.hs-gallery-block + .hs-gallery-block{margin-top:52px;padding-top:52px;border-top:1px solid var(--g-line,#e4e7eb)}
+.hs-gallery-block__head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;margin-bottom:14px}
+.hs-gallery__sub{margin:0;font-size:clamp(20px,2vw,26px);font-weight:700;line-height:1.36;letter-spacing:-.03em;color:var(--g-ink,inherit);word-break:keep-all}
+.hs-gallery__link{flex:none;font-size:13px;font-weight:700;line-height:1.5;color:var(--g-accent,#144d38);text-decoration:none;border-bottom:1px solid currentColor;white-space:nowrap}
+.hs-gallery__link:hover{opacity:.75}
+.hs-gallery__link:focus-visible{outline:3px solid var(--g-accent,#144d38);outline-offset:3px}
+
 /* 인사이트 칼럼 안에 들어가는 인라인 갤러리 */
 .hs-gallery-sec--insight{padding:0;margin:0 0 32px;background:none!important;color:inherit}
 .hs-gallery-sec--insight .hs-gallery__inner{max-width:none;padding:0}
@@ -55,6 +63,8 @@ body.hs-lightbox-open{overflow:hidden}
   .hs-gallery__zoom img{max-height:320px}
   .hs-gallery-sec--insight .hs-gallery__zoom img{max-height:300px}
   .hs-gallery__thumb{width:104px;height:68px}
+  .hs-gallery-block + .hs-gallery-block{margin-top:38px;padding-top:38px}
+  .hs-gallery__sub{font-size:20px}
   .hs-lightbox{padding:10px}
   .hs-lightbox__close{top:-46px;right:0}
   .hs-lightbox__nav{width:38px;height:38px;margin-top:-19px}

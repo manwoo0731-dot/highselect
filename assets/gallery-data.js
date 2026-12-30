@@ -40,6 +40,27 @@ window.HS_GALLERIES = {
     ]
   },
 
+  /* 아크메르 동탄 — 현장 페이지 사진(acmer-dongtan/images/)을 그대로 재사용, 중복 업로드 없음 (2026-12-30) */
+  acmer: {
+    site: '아크메르 동탄',
+    photos: [
+      { src: 'acmer-dongtan/images/hero.jpg', alt: '아크메르 동탄 단지 석경 투시도 — 반송동 95·99번지 최고 49층 고층 주거동의 저녁 모습', w: 1800, h: 1255, credit: '사업 주체 분양 자료 공개 투시도(CG)' },
+      { src: 'acmer-dongtan/images/perspective-day.jpg', alt: '아크메르 동탄 단지 주경 투시도 — 낮 시간대 고층 주거동과 저층 상가 전경', w: 1600, h: 1115, credit: '사업 주체 분양 자료 공개 투시도(CG)' },
+      { src: 'acmer-dongtan/images/aerial.jpg', alt: '아크메르 동탄 조감도 — 중앙 공원을 사이에 둔 95·99번지 주거동과 도심 전경', w: 1600, h: 1111, credit: '사업 주체 분양 자료 공개 투시도(CG)' },
+      { src: 'acmer-dongtan/images/view-centralpark.jpg', alt: '아크메르 동탄 고층 세대에서 내려다본 동탄 센트럴파크 조망', w: 1600, h: 1113, credit: '사업 주체 분양 자료 공개 투시도(CG)' },
+      { src: 'acmer-dongtan/images/view-parkview.jpg', alt: '아크메르 동탄 고층 세대에서 바라본 반석산 근린공원 조망', w: 1600, h: 1114, credit: '사업 주체 분양 자료 공개 투시도(CG)' },
+      { src: 'acmer-dongtan/images/sauna.jpg', alt: '아크메르 동탄 95번지 2층 사우나 내부 투시도', w: 1500, h: 777, credit: '사업 주체 분양 자료 공개 투시도(CG)' },
+      { src: 'acmer-dongtan/images/teahouse.jpg', alt: '아크메르 동탄 99번지 3층 티하우스 라운지 투시도', w: 1500, h: 777, credit: '사업 주체 분양 자료 공개 투시도(CG)' },
+      { src: 'acmer-dongtan/images/guesthouse.jpg', alt: '아크메르 동탄 게스트하우스 거실 투시도 — 95·99번지 각 2개소, 총 4개소', w: 1500, h: 777, credit: '사업 주체 분양 자료 공개 투시도(CG)' },
+      { src: 'acmer-dongtan/images/edu-lounge.jpg', alt: '아크메르 동탄 99번지 지하 1층 프라이빗 에듀 라운지 투시도', w: 1500, h: 778, credit: '사업 주체 분양 자료 공개 투시도(CG)' },
+      { src: 'acmer-dongtan/images/layout-95.jpg', alt: '아크메르 동탄 95번지 단지배치도 — 101~103동과 84C·84F·116A·116B·128A·129B·PH184B·PH188A 세대 구성', w: 1400, h: 1074, credit: '사업 주체 분양 자료(단지배치도)' },
+      { src: 'acmer-dongtan/images/layout-99.jpg', alt: '아크메르 동탄 99번지 단지배치도 — 201~204동과 84A~84E·99A·PH148E·PH158D·PH162C 세대 구성', w: 1400, h: 1067, credit: '사업 주체 분양 자료(단지배치도)' },
+      { src: 'acmer-dongtan/images/community-95-b1f.jpg', alt: '아크메르 동탄 95번지 지하 1층 커뮤니티 평면도 — 프리미엄 독서실, 작은도서관, 골프연습장, 스크린골프, 퍼팅존', w: 1400, h: 1198, credit: '사업 주체 분양 자료(커뮤니티 평면도)' },
+      { src: 'acmer-dongtan/images/community-99-b2f.jpg', alt: '아크메르 동탄 99번지 지하 2층 커뮤니티 평면도 — 스크린골프 1·2, 골프연습장, 퍼팅존, 벙커존, 건식사우나 남·여', w: 1400, h: 1029, credit: '사업 주체 분양 자료(커뮤니티 평면도)' },
+      { src: 'acmer-dongtan/images/location-map.jpg', alt: '아크메르 동탄 위치도 — 반송역(공사 중) 직결 추진 단지, 동탄~인덕원선·동탄도시철도(트램)·동탄역(KTX·GTX-A) 인접 지도', w: 1200, h: 933, credit: '사업 주체 분양 자료(위치도)' }
+    ]
+  },
+
   /* 디에이치 반포124 — 새 사진 폴더: images/banpo124/ */
   banpo124: {
     site: '디에이치 반포124',

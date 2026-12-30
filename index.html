@@ -249,6 +249,7 @@ img,svg{display:block;max-width:100%}
 .art__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 50%;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .card:hover .art__img{transform:scale(1.045)}
 .card[data-id="parkside"] .art__img{object-position:center 46%}
+.card[data-id="acmer"] .art__img{object-position:center 30%}
 .card[data-id="banpo124"] .art__img{object-position:center 52%}
 .card[data-id="cordia"] .art__img{object-position:center 62%}
 .art__top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -593,6 +594,7 @@ body.modal-open{overflow:hidden}
   .modal__dialog{width:100%;max-height:92vh;border-radius:16px 16px 0 0}
   .modal__art .card__art{height:168px;padding:14px 20px 16px}
   .card__art{height:216px}
+  .card[data-id="acmer"] .art__img{object-position:center 50%}
   .modal__body{padding:20px 20px 26px}
   .modal__title{font-size:24px}
   .modal__specs{grid-template-columns:1fr}
@@ -1074,23 +1076,45 @@ input,textarea,select,option{-webkit-user-drag:auto}
 </section>
 
 <!-- =====================================================================
-     SITE GALLERY — 더 파크사이드 스위트
+     SITE GALLERY — 더 파크사이드 스위트 · 아크메르 동탄 (2026-12-30)
      ===================================================================== -->
 <section class="hs-gallery-sec" id="gallery" aria-labelledby="galleryTitle" style="--g-bg:#ffffff;--g-ink:#111315;--g-line:#e4e7eb;--g-muted:#4b525c;--g-accent:#144d38;--g-card:#0f3b2b;--g-cap-bg:#ffffff;border-top:1px solid var(--line)">
   <div class="hs-gallery__inner">
     <div class="hs-gallery__head">
       <p class="hs-gallery__eyebrow">현장 갤러리</p>
-      <h2 class="hs-gallery__title" id="galleryTitle">더 파크사이드 스위트, 사진으로 먼저 봅니다</h2>
-      <p class="hs-gallery__note">공식 투시도(CG)와 어메니티·리테일 공간 이미지를 한데 모았습니다. 실제 시공과 다를 수 있습니다.</p>
+      <h2 class="hs-gallery__title" id="galleryTitle">더 파크사이드 스위트 · 아크메르 동탄, 사진으로 먼저 봅니다</h2>
+      <p class="hs-gallery__note">공식 투시도(CG)와 어메니티·커뮤니티·배치도 이미지를 한데 모았습니다. 사진을 누르면 크게 볼 수 있으며 실제 시공과 다를 수 있습니다.</p>
     </div>
-    <div class="hs-gallery" data-gallery="parkside" data-root="">
-      <figure class="hs-gallery__main">
-        <button class="hs-gallery__zoom" type="button" aria-label="더 파크사이드 스위트 파크프론트 테라스에서 바라본 용산공원 조망 크게 보기">
-          <img src="images/parkside/parkside-terrace-01.jpg" alt="더 파크사이드 스위트 파크프론트 테라스에서 바라본 용산공원 조망" width="1600" height="539" loading="lazy" decoding="async">
-        </button>
-        <figcaption class="hs-gallery__caption"><b>더 파크사이드 스위트</b><span class="hs-gallery__credit">공식 투시도(CG)</span></figcaption>
-      </figure>
-      <div class="hs-gallery__thumbs" aria-label="더 파크사이드 스위트 사진 목록" hidden></div>
+
+    <div class="hs-gallery-block">
+      <div class="hs-gallery-block__head">
+        <h3 class="hs-gallery__sub">더 파크사이드 스위트</h3>
+      </div>
+      <div class="hs-gallery" data-gallery="parkside" data-root="">
+        <figure class="hs-gallery__main">
+          <button class="hs-gallery__zoom" type="button" aria-label="더 파크사이드 스위트 파크프론트 테라스에서 바라본 용산공원 조망 크게 보기">
+            <img src="images/parkside/parkside-terrace-01.jpg" alt="더 파크사이드 스위트 파크프론트 테라스에서 바라본 용산공원 조망" width="1600" height="539" loading="lazy" decoding="async">
+          </button>
+          <figcaption class="hs-gallery__caption"><b>더 파크사이드 스위트</b><span class="hs-gallery__credit">공식 투시도(CG)</span></figcaption>
+        </figure>
+        <div class="hs-gallery__thumbs" aria-label="더 파크사이드 스위트 사진 목록" hidden></div>
+      </div>
+    </div>
+
+    <div class="hs-gallery-block">
+      <div class="hs-gallery-block__head">
+        <h3 class="hs-gallery__sub">아크메르 동탄</h3>
+        <a class="hs-gallery__link" href="./acmer-dongtan/">아크메르 동탄 현장 안내 페이지 <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="hs-gallery" data-gallery="acmer" data-root="">
+        <figure class="hs-gallery__main">
+          <button class="hs-gallery__zoom" type="button" aria-label="아크메르 동탄 단지 석경 투시도 — 반송동 95·99번지 최고 49층 고층 주거동의 저녁 모습 크게 보기">
+            <img src="acmer-dongtan/images/hero.jpg" alt="아크메르 동탄 단지 석경 투시도 — 반송동 95·99번지 최고 49층 고층 주거동의 저녁 모습" width="1800" height="1255" loading="lazy" decoding="async">
+          </button>
+          <figcaption class="hs-gallery__caption"><b>아크메르 동탄</b><span class="hs-gallery__credit">사업 주체 분양 자료 공개 투시도(CG)</span></figcaption>
+        </figure>
+        <div class="hs-gallery__thumbs" aria-label="아크메르 동탄 사진 목록" hidden></div>
+      </div>
     </div>
   </div>
 </section>
